@@ -51,7 +51,6 @@ test("guest learns the first London segment: arrow first, then from memory until
   // Three intro slides, then the first pass: new moves shown by the arrow, the player moves every piece.
   for (const label of ["التالي", "التالي", "ابدأ"]) await lesson.getByRole("button", { name: label }).click();
   await at("move");
-  await expect(lesson.getByText("دورك: العب النقلة المشار إليها")).toBeVisible();
   await playLine();
 
   // Then again from the first move, from memory, until a pass without mistakes.

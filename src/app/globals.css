@@ -151,10 +151,17 @@ body {
     unicode-bidi: isolate;
   }
 
+  /* Piece drawing + square: one unit that never breaks apart. */
+  .san {
+    white-space: nowrap;
+  }
+
   .san-piece {
     display: inline-block;
     width: 1.2em;
     height: 1.2em;
+    /* The drawing has empty space around it: pull the neighbours in, so "♗f4." has no gap. */
+    margin-inline-start: -0.2em;
     margin-inline-end: -0.08em;
     vertical-align: -0.24em;
     background-size: contain;

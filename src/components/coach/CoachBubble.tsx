@@ -23,6 +23,7 @@ const TONE: Record<CoachTone, { box: string; fill: string; stroke: string; title
 export function CoachBubble({
   text,
   title,
+  eyebrow,
   tone = "default",
   animate = true,
   speed = 28,
@@ -33,6 +34,8 @@ export function CoachBubble({
   text: string;
   /** Bold first line (slide title, or the feedback in a lesson). */
   title?: string;
+  /** Small caption above the title. */
+  eyebrow?: string;
   /** Feedback tone: the icon next to the title carries the meaning too (colorblind mode). */
   tone?: CoachTone;
   animate?: boolean;
@@ -47,7 +50,7 @@ export function CoachBubble({
   // Moves in the text are drawn with their piece; `plain` drives the word-by-word reveal.
   const tokens = useMemo(() => tokenize(text, locale), [text, locale]);
   const titleTokens = useMemo(() => (title ? tokenize(title, locale) : []), [title, locale]);
-  const plain = useMemo(() => tokens.map((t) => t.text).join(""), [tokens]);
+  const plain = useMemo(() => tokens.map((t) => t.text + (t.trail ?? "")).join(""), [tokens]);
   const Icon = tone === "success" ? Check : tone === "danger" ? X : tone === "hint" ? Lightbulb : null;
   const [shown, setShown] = useState(animate ? 0 : Infinity);
 
@@ -85,6 +88,7 @@ export function CoachBubble({
           <path d="M12 1 L1 15 L12 11" fill={look.fill} stroke={look.stroke} strokeWidth="1" strokeLinejoin="round" />
           <rect x="11" y="0" width="2" height="18" fill={look.fill} />
         </svg>
+        {eyebrow && <p className="text-xs font-bold text-accent-text">{eyebrow}</p>}
         {title && (
           <p className={`flex items-center gap-1.5 font-heading text-base font-extrabold leading-snug ${look.title}`}>
             {Icon && <Icon className="size-[1.1em] shrink-0" strokeWidth={3} aria-hidden="true" />}

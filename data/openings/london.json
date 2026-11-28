@@ -4,7 +4,7 @@
  "root": [
   "d4"
  ],
- "builtAt": "2026-11-28T13:40:47.745Z",
+ "builtAt": "2026-11-28T14:52:34.738Z",
  "source": {
   "explorer": "lichess",
   "speeds": "blitz,rapid,classical",
@@ -42,7 +42,11 @@
    "shapes": [
     "f3e5:best",
     "d3h7:hint"
-   ]
+   ],
+   "label": {
+    "ar": "مثال من وسط اللعب",
+    "fr": "Exemple de milieu de partie"
+   }
   },
   {
    "title": {

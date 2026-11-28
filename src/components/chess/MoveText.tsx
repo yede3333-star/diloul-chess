@@ -7,7 +7,7 @@ import { San } from "./San";
  * - Moves written straight in a note are found too: English letters in Arabic text, French letters
  *   (R D T F C) in French text, plus pawn moves and castling.
  */
-export type Token = { move: boolean; text: string };
+export type Token = { move: boolean; text: string; /** Punctuation glued to a move (". ، :"), kept on its line. */ trail?: string };
 
 const SQ = "[a-h][1-8]";
 const EN = new RegExp(`(?<![\\p{L}\\d])(?:\\.\\.\\.)?(O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?${SQ}(?:=[QRBN])?[+#]?|[a-h]x${SQ}(?:=[QRBN])?[+#]?|${SQ}(?:=[QRBN])?[+#]?)(?![\\p{L}\\d])`, "gu");
@@ -31,7 +31,16 @@ export function tokenize(text: string, locale: "ar" | "fr"): Token[] {
     }
     if (last < part.length) out.push({ move: false, text: part.slice(last) });
   });
-  return out;
+  // Glue punctuation right after a move to it, so a line never starts with ". " after the move.
+  for (let i = 0; i < out.length - 1; i++) {
+    const next = out[i + 1];
+    const punct = out[i].move && !next.move ? next.text.match(/^[.,،:؛!?؟)]+/) : null;
+    if (punct) {
+      out[i].trail = punct[0];
+      next.text = next.text.slice(punct[0].length);
+    }
+  }
+  return out.filter((t) => t.move || t.text);
 }
 
 /** Plain text for screen readers and length checks (markers removed). */
@@ -40,13 +49,20 @@ export const plainText = (text: string) => text.replace(/\[\[|\]\]/g, "");
 /** Renders the tokens; with `shown`, only the first `shown` characters (a move appears once whole). */
 export function MoveText({ tokens, shown = Infinity }: { tokens: Token[]; shown?: number }) {
   // Where each token starts in the plain text.
-  const starts = tokens.reduce<number[]>((acc, _, i) => [...acc, i === 0 ? 0 : acc[i - 1] + tokens[i - 1].text.length], []);
+  const size = (t: Token) => t.text.length + (t.trail?.length ?? 0);
+  const starts = tokens.reduce<number[]>((acc, _, i) => [...acc, i === 0 ? 0 : acc[i - 1] + size(tokens[i - 1])], []);
   return (
     <>
       {tokens.map((t, i) => {
-        const visible = Math.max(0, Math.min(t.text.length, shown - starts[i]));
+        const visible = Math.max(0, Math.min(size(t), shown - starts[i]));
         if (!visible) return null;
-        if (t.move) return visible === t.text.length ? <San key={i} san={t.text} /> : null;
+        if (t.move)
+          return visible === size(t) ? (
+            <span key={i} className="whitespace-nowrap">
+              <San san={t.text} />
+              {t.trail}
+            </span>
+          ) : null;
         return <Fragment key={i}>{t.text.slice(0, visible)}</Fragment>;
       })}
     </>

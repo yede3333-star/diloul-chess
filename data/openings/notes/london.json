@@ -30,7 +30,11 @@
       "shapes": [
         "f3e5:best",
         "d3h7:hint"
-      ]
+      ],
+      "label": {
+        "ar": "مثال من وسط اللعب",
+        "fr": "Exemple de milieu de partie"
+      }
     },
     {
       "title": {

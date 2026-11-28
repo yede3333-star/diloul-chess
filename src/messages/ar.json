@@ -355,7 +355,6 @@
     "endNext": "التالي: تمرين",
     "endRetry": "أعد الدرس",
     "stars": "{count, plural, one {نجمة واحدة من 3} two {نجمتان من 3} other {# نجوم من 3}}",
-    "yourTurn": "دورك: العب النقلة المشار إليها",
     "endPositions": "{count, plural, one {موقف واحد من الذاكرة} two {موقفان من الذاكرة} few {# مواقف من الذاكرة} many {# موقفًا من الذاكرة} other {# موقف من الذاكرة}}",
     "endDrillTitle": "أحسنت! أنهيت التمرين",
     "continue": "متابعة",

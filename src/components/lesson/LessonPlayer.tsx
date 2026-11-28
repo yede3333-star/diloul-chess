@@ -17,7 +17,7 @@ import { LessonEnd } from "./LessonEnd";
 import type { LessonResult, LessonScript, Mistake } from "./types";
 
 type View = { fen: string; lastMove?: [Square, Square] };
-type Bubble = { title?: string; text: string; tone: CoachTone };
+type Bubble = { title?: string; eyebrow?: string; text: string; tone: CoachTone };
 type Badge = { square: Square; ok: boolean; key: number };
 /** A pause between two parts, with one button. */
 type Gate = Bubble & { label: string; go: () => void };
@@ -399,7 +399,7 @@ export function LessonPlayer({
 
   // The coach's words.
   let bubble: Bubble | null = null;
-  if (stage === "slide") bubble = { title: slides[slide].title[locale], text: slides[slide].text[locale], tone: "default" };
+  if (stage === "slide") bubble = { title: slides[slide].title[locale], eyebrow: slides[slide].label?.[locale], text: slides[slide].text[locale], tone: "default" };
   else if (stage === "gate" && gate) bubble = gate;
   else if (feedback) bubble = feedback;
   else if (stage === "warm" || stage === "fix") bubble = { title: t(stage === "warm" ? "warmTitle" : "fixTitle"), text: t(stage === "warm" ? "warmText" : "fixText"), tone: "default" };
@@ -433,7 +433,8 @@ export function LessonPlayer({
       </button>
     );
   } else if (learnMove) {
-    footer = quiet(t("yourTurn"));
+    // The arrow says it all. This slot will hold "Explore this position" (phase 1.4).
+    footer = quiet();
   } else if ((stage === "play" && current?.side === "user") || stage === "warm" || stage === "fix") {
     footer = (
       <button type="button" className="btn btn-secondary btn-lg flex-1" disabled={busy || wrongHere >= 2} onClick={showHint}>
@@ -516,6 +517,7 @@ export function LessonPlayer({
               <CoachBubble
                 key={`${stage}-${slide}-${u}-${pass}-${ply}-${fixI}-${bubble.title ?? ""}-${bubble.text}`}
                 title={bubble.title}
+                eyebrow={bubble.eyebrow}
                 text={bubble.text}
                 tone={bubble.tone}
                 mascotSize={44}

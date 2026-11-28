@@ -32,7 +32,7 @@ export type OpeningTree = {
   builtAt: string;
   source: { explorer: string; speeds: string; depth: number; upTo: RankKey };
   /** Intro slides of the first lesson: a position (moves from the start), marks like "f3e5:best" or "d4". */
-  intro?: { title: Bi; text: Bi; moves: string; shapes?: string[] }[];
+  intro?: { title: Bi; text: Bi; moves: string; shapes?: string[]; /** Small caption, e.g. "Example from the middlegame". */ label?: Bi }[];
   idea?: Bi;
   plans?: Bi[];
   mistakes?: Bi[];

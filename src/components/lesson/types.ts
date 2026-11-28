@@ -11,7 +11,7 @@ import type { Bi } from "@/lib/openings/types";
  */
 
 /** Intro slide: a title and one or two sentences over an illustrative position. */
-export type Slide = { fen: string; title: Bi; text: Bi; shapes?: BoardShape[] };
+export type Slide = { fen: string; title: Bi; text: Bi; shapes?: BoardShape[]; /** Small caption above the title. */ label?: Bi };
 
 /** One half-move of a unit's line. */
 export type Ply = {

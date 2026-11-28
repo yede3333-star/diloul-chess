@@ -42,7 +42,7 @@ type OpeningFile = {
   id: string;
   color: "white" | "black";
   startFen?: string;
-  intro?: { title: Bi; text: Bi; moves: string; shapes?: string[] }[];
+  intro?: { title: Bi; text: Bi; moves: string; shapes?: string[]; label?: Bi }[];
   idea?: Bi;
   plans?: Bi[];
   mistakes?: Bi[];
@@ -139,6 +139,7 @@ function checkOpening(file: string) {
       data.intro.forEach((slide, i) => {
         const at = `${file}: intro[${i}]`;
         if (!isBi(slide.title) || !isBi(slide.text)) errors.push(`${at}: title and text must be bilingual`);
+        if (slide.label !== undefined && !isBi(slide.label)) errors.push(`${at}: label must be bilingual`);
         else if (slide.text.ar.length > BUBBLE_MAX.ar || slide.text.fr.length > BUBBLE_MAX.fr) errors.push(`${at}: text too long for the lesson bubble`);
         const game = new Chess();
         for (const san of slide.moves.split(" ").filter(Boolean)) {

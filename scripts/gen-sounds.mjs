@@ -1,4 +1,6 @@
-// Generates the board and feedback sounds as small WAV files in public/sounds/.
+// Generates the check, feedback and promotion sounds as small WAV files in public/sounds/.
+// (move.wav and capture.wav are CC0 recordings chosen by Yede; see public/sounds/README.md.
+//  This script no longer writes them.)
 //
 // Original sounds made here from a physical model (damped wood resonances plus a short contact noise),
 // so they belong to the project and are released under CC0 1.0 (see public/sounds/README.md).
@@ -141,7 +143,13 @@ const sounds = {
 };
 
 mkdirSync(OUT, { recursive: true });
+const RECORDED = new Set(["move", "capture"]);
 for (const [name, make] of Object.entries(sounds)) {
+  // Still computed for the recorded ones, so the noise sequence (and every other file) stays the same.
+  if (RECORDED.has(name)) {
+    make();
+    continue;
+  }
   const file = new URL(`${name}.wav`, OUT);
   const bytes = wav(make());
   writeFileSync(file, bytes);

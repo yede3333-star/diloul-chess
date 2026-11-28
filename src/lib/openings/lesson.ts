@@ -119,7 +119,7 @@ export function nodeScript(tree: OpeningTree, node: CourseNode, name: Bi, tpl: T
             .split(" ")
             .filter(Boolean)
             .forEach((san) => game.move(san));
-          return { fen: game.fen(), title: slide.title, text: slide.text, shapes: (slide.shapes ?? []).map(parseShape) };
+          return { fen: game.fen(), title: slide.title, text: slide.text, label: slide.label, shapes: (slide.shapes ?? []).map(parseShape) };
         })
       : [];
 

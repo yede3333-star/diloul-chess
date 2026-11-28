@@ -355,7 +355,6 @@
     "endNext": "Suivant : entraînement",
     "endRetry": "Refaire la leçon",
     "stars": "{count, plural, one {# étoile sur 3} other {# étoiles sur 3}}",
-    "yourTurn": "À toi : joue le coup indiqué",
     "endPositions": "{count, plural, one {# position de mémoire} other {# positions de mémoire}}",
     "endDrillTitle": "Bravo ! Entraînement terminé",
     "continue": "Continuer",

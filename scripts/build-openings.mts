@@ -73,7 +73,7 @@ type OpeningNode = {
   children: OpeningNode[];
 };
 /** Intro slide of the first lesson: a position (moves from the start), marks and one or two sentences. */
-type IntroSlide = { title: Bi; text: Bi; moves: string; shapes?: string[] };
+type IntroSlide = { title: Bi; text: Bi; moves: string; shapes?: string[]; label?: Bi };
 type Notes = {
   intro?: IntroSlide[];
   idea?: Bi;
