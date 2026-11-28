@@ -7,8 +7,8 @@ import { createTranslator } from "next-intl";
 import { OPENING_BY_ID, type OpeningDef } from "@/config/openings";
 import ar from "@/messages/ar.json";
 import fr from "@/messages/fr.json";
-import { buildCourse, findNode, summarize, type Course, type CourseSummary } from "./course";
-import { nodeScript, testScript, type GenKey, type Tpl } from "./lesson";
+import { buildCourse, courseLines, findNode, summarize, type Course, type CourseSummary } from "./course";
+import { lineScript, nodeScript, sparPool, testScript, type GenKey, type Tpl } from "./lesson";
 import type { Bi, OpeningTree } from "./types";
 import type { LessonScript } from "@/components/lesson/types";
 
@@ -53,6 +53,12 @@ export const lessonTpl: Tpl = (key: GenKey, vars = {}) => {
 export async function lessonFor(id: string, nodeId: string): Promise<{ def: OpeningDef; script: LessonScript; nextId?: string; covers?: string[] } | null> {
   const loaded = await loadCourse(id);
   if (!loaded) return null;
+  // "Practise this line" from the Lines tab ("line-{index}").
+  if (nodeId.startsWith("line-")) {
+    const info = courseLines(loaded.course)[Number(nodeId.slice("line-".length))];
+    if (!info) return null;
+    return { def: loaded.def, script: lineScript(loaded.tree, info.line, lessonTpl("practiceTitle", { name: loaded.def.name }), lessonTpl, nodeId) };
+  }
   // "This is easy for me": a test of a section ("test-{sectionId}").
   if (nodeId.startsWith("test-")) {
     const section = loaded.course.sections.find((s) => s.id === nodeId.slice("test-".length));
@@ -63,4 +69,26 @@ export async function lessonFor(id: string, nodeId: string): Promise<{ def: Open
   if (!found) return null;
   const script = nodeScript(loaded.tree, found.node, loaded.def.name, lessonTpl, found.first);
   return { def: loaded.def, script, nextId: found.next?.id };
+}
+
+/** The spar of a section ("spar-{sectionId}"): every line taught up to that section, with weights. */
+export async function sparFor(id: string, sectionId: string) {
+  const loaded = await loadCourse(id);
+  if (!loaded) return null;
+  const order = loaded.course.sections.map((s) => s.id);
+  const upTo = order.indexOf(sectionId);
+  if (upTo < 0) return null;
+  const allowed = new Set(loaded.course.sections.slice(0, upTo + 1).flatMap((s) => s.nodes.map((n) => n.id)));
+  const lines = courseLines(loaded.course).filter((l) => l.lessons.every((n) => allowed.has(n)));
+  if (!lines.length) return null;
+  return {
+    def: loaded.def,
+    color: loaded.tree.color,
+    title: lessonTpl("sparTitle", { name: loaded.def.name }),
+    pool: sparPool(
+      loaded.tree,
+      lines.map((l) => l.line),
+      lessonTpl,
+    ),
+  };
 }

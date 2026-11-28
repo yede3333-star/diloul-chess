@@ -179,3 +179,29 @@ export function findNode(course: Course, nodeId: string): { node: CourseNode; ne
   if (i < 0) return null;
   return { node: all[i], next: all[i + 1], first: i === 0 };
 }
+
+/** A line of the course for the "Lines" tab: its moves and the lessons that teach it. */
+export type CourseLineInfo = {
+  /** Position of the line in the course order (stable for a given tree). */
+  index: number;
+  line: CourseLine;
+  /** Lesson nodes teaching it, in order; the line is learned when the last one is done. */
+  lessons: string[];
+  rank: CourseNode["rank"];
+};
+
+/** Every line of the course, in teaching order, without duplicates. */
+export function courseLines(course: Course): CourseLineInfo[] {
+  const byKey = new Map<string, CourseLineInfo>();
+  for (const section of course.sections)
+    for (const node of section.nodes) {
+      if (node.type !== "lesson") continue;
+      for (const unit of node.units) {
+        const key = pathKey(unit.line.path);
+        const info = byKey.get(key) ?? { index: byKey.size, line: unit.line, lessons: [], rank: node.rank };
+        if (!info.lessons.includes(node.id)) info.lessons.push(node.id);
+        byKey.set(key, info);
+      }
+    }
+  return [...byKey.values()];
+}

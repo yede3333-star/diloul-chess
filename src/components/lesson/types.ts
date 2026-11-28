@@ -54,7 +54,7 @@ export type LessonScript = {
    * "lesson": new moves; "drill": whole lines from memory; "review": due positions (spaced repetition);
    * "test": "this is easy for me", a few positions of a section, one try each.
    */
-  kind: "lesson" | "drill" | "review" | "test";
+  kind: "lesson" | "drill" | "review" | "test" | "spar";
   /** Test only: the questions, the share of right answers needed (0–1), and every position the test covers. */
   test?: { questions: Question[]; pass: number; positions: Mistake[] };
   title: Bi;
@@ -71,6 +71,8 @@ export type LessonResult = {
   mistakes: number;
   /** Every answer, in order (graded into spaced-repetition cards by the page). */
   attempts: Attempt[];
+  /** The position on the board at the end (spar: to go on against the computer). */
+  lastFen?: string;
   /** Test only: right answers out of the questions, and whether it passed. */
   score?: { right: number; total: number; passed: boolean };
 };

@@ -168,3 +168,41 @@ test('"this is easy for me": passing the first section\'s test opens the next on
   await page.waitForURL("**/ar/openings/london");
   await expect(page.locator("a:visible", { hasText: "تابع" })).toHaveAttribute("href", "/ar/openings/london/novice-1-l1");
 });
+
+test("after a section: its lines can be viewed and practised, and its spar opens", async ({ page }) => {
+  await page.goto("/ar/onboarding");
+  await page.getByRole("button", { name: "التالي" }).click();
+  await page.getByRole("radio", { name: /حوالي 1200/ }).click();
+  await page.getByRole("button", { name: "التالي" }).click();
+  await page.locator("#lichess").fill("tester_5");
+  await page.getByRole("button", { name: "ابدأ التعلّم" }).click();
+  await page.waitForURL("**/ar/learn/**");
+
+  // Pass the first section's test (quickest way to "learn" it).
+  await page.goto("/ar/openings/london/test-start-1");
+  const lesson = page.locator(".lesson");
+  await lesson.getByRole("button", { name: "ابدأ" }).click();
+  for (const [from, to] of [["d2", "d4"], ["c1", "f4"], ["e2", "e3"], ["g1", "f3"], ["c2", "c3"], ["b1", "d2"]] as const) {
+    await page.waitForTimeout(900);
+    await expect(page.locator('.lesson[data-phase="move"]')).toBeVisible();
+    await move(page, from, to);
+  }
+  await expect(lesson.getByRole("heading", { name: "نجحت في الاختبار!" })).toBeVisible();
+
+  // Lines tab: the main line is learned; its viewer steps through the moves.
+  await page.goto("/ar/openings/london/lines");
+  const card = page.locator("a:visible", { hasText: "الخط الرئيسي" });
+  await expect(card).toContainText("تعلّمته");
+  await card.click();
+  await page.waitForURL("**/openings/london/lines/0");
+  await page.getByRole("button", { name: "البداية" }).click();
+  await expect(page.getByText("موقف البداية")).toBeVisible();
+  await page.getByRole("button", { name: "التالية" }).click();
+  await expect(page.locator("a:visible", { hasText: "تدرّب على هذا الخط" })).toHaveAttribute("href", "/ar/openings/london/line-0");
+
+  // Spar tab: the first spar is open and starts with its first round.
+  await page.goto("/ar/openings/london/spar");
+  await page.locator('a:visible[href="/ar/openings/london/spar-start-1"]').first().click();
+  await page.waitForURL("**/openings/london/spar-start-1");
+  await expect(lesson.getByText("الجولة 1 من", { exact: false }).first()).toBeVisible();
+});

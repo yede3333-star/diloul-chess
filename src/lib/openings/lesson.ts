@@ -22,7 +22,9 @@ export type GenKey =
   | "hintCastle"
   | "lessonTitle"
   | "drillTitle"
-  | "testTitle";
+  | "testTitle"
+  | "practiceTitle"
+  | "sparTitle";
 
 /** Message lookup in both languages (lessonGen namespace). A Bi value is used in its own language. */
 export type Tpl = (key: GenKey, vars?: Record<string, string | number | Bi>) => Bi;
@@ -177,4 +179,41 @@ export function testScript(tree: OpeningTree, nodes: CourseNode[], title: Bi, id
     count: picks.length,
     test: { questions: picks.map((i) => all[i]), pass: TEST_PASS, positions: all.map(({ fen, san }) => ({ fen, san })) },
   };
+}
+
+/** "Practise this line" (Lines tab): the whole line from memory, twice, like a drill. */
+export function lineScript(tree: OpeningTree, line: CourseNode["units"][number]["line"], title: Bi, tpl: Tpl, id: string): LessonScript {
+  const opp = tree.color === "white" ? "black" : "white";
+  const unit = unitScript({ line, end: line.path.length, newFrom: line.path.length }, false, opp, repertoirePositions(tree), tpl);
+  const moves = line.path.filter((n) => n.side === "user").length;
+  return { id: `${tree.id}:${id}`, kind: "drill", title, orientation: tree.color, slides: [], units: [unit], count: moves };
+}
+
+/** Rounds in a spar node. */
+export const SPAR_ROUNDS = 4;
+
+/**
+ * Spar (SPEC §7.6): every line taught up to a section, ready to be played from memory, with its weight
+ * (how often the opponent's replies lead there). The browser draws the rounds from this pool, so the
+ * opponent answers like real players, at random but by frequency.
+ */
+export function sparPool(tree: OpeningTree, lines: CourseNode["units"][number]["line"][], tpl: Tpl): { units: LessonUnit[]; weights: number[] } {
+  const opp = tree.color === "white" ? "black" : "white";
+  const repertoire = repertoirePositions(tree);
+  return {
+    units: lines.map((line) => ({ ...unitScript({ line, end: line.path.length, newFrom: line.path.length }, false, opp, repertoire, tpl), minPasses: 1, maxPasses: 1 })),
+    weights: lines.map((l) => l.reach),
+  };
+}
+
+/** Draws `count` different lines, each with a chance proportional to its weight. `random` is injectable for tests. */
+export function drawRounds<T>(items: T[], weights: number[], count: number, random = Math.random): T[] {
+  const pool = items.map((item, i) => ({ item, w: Math.max(weights[i], 1e-6) }));
+  const out: T[] = [];
+  while (out.length < count && pool.length) {
+    let r = random() * pool.reduce((s, p) => s + p.w, 0);
+    const k = pool.findIndex((p) => (r -= p.w) <= 0);
+    out.push(pool.splice(k < 0 ? pool.length - 1 : k, 1)[0].item);
+  }
+  return out;
 }

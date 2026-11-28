@@ -29,3 +29,8 @@ export async function fetchExplorer(fen: string, ratings: number[], signal?: Abo
     return null;
   }
 }
+
+/** About the player's playing strength, for the computer opponent (Elo-like). */
+export function strengthFor(level: OnboardingLevel | undefined): number {
+  return { none: 600, rules: 700, r800: 900, r1200: 1250, r1600: 1600 }[level ?? "r1200"] ?? 1250;
+}

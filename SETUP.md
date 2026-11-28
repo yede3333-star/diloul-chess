@@ -9,7 +9,7 @@
 | 2 | إنشاء مشروعَي Supabase | 🟡 `diloul-dev` ✅ (eu-west-1)، و`diloul-prod` ⬜ (قبل الدمج في `main`) |
 | 3 | مفاتيح Supabase في Vercel | 🟡 Preview (dev) ✅، وProduction (prod) ⬜ |
 | 4 | رابط قاعدة البيانات في GitHub Secrets | 🟡 `DEV` ✅، و`PROD` ⬜ |
-| 5 | تطبيق الـ migrations | 🟡 dev: 7 جداول ✅، و`review_logs` (المرحلة 1.3) ⬜؛ وprod ⬜ |
+| 5 | تطبيق الـ migrations | 🟡 dev ✅ (8 جداول، منها `review_logs`)، وprod ⬜ |
 | 6 | روابط تسجيل الدخول في Supabase | 🟡 dev ✅، وprod ⬜ |
 | 7 | جعل حسابك مسؤولًا (admin) | 🟡 dev ✅ (`/admin` تعمل)، وprod ⬜ |
 | 8 | حماية فرع `main` | ✅ |
@@ -188,6 +188,11 @@
 3. انسخ الرمز (يظهر مرة واحدة)، وضعه في GitHub Secrets باسم `LICHESS_TOKEN`، بالطريقة نفسها في الخطوة 4.
 4. حتى تستطيع مهمة **Build openings** فتح Pull Request بالنتائج: افتح **Settings**، ثم **Actions**، ثم **General**، ثم **Workflow permissions**، وفعّل **Allow GitHub Actions to create and approve pull requests**، ثم **Save**.
 5. للتشغيل: افتح **Actions**، ثم **Build openings**، ثم **Run workflow**. اختر الافتتاحات والرتبة، وعند الانتهاء يفتح Pull Request بالأشجار الجديدة.
+6. **الرمز نفسه في Vercel** (المرحلة 1.4: «استكشف هذا الموقف» يعرض نسب اللعب من المستكشف عبر خادمنا):
+   1. في Vercel افتح المشروع، ثم **Settings**، ثم **Environment Variables**.
+   2. أضف `LICHESS_TOKEN` بقيمة الرمز نفسه، واختر **Production** و**Preview** معًا. لا تضع قبل اسمه `NEXT_PUBLIC_`: الرمز يبقى في الخادم ولا يصل إلى المتصفح.
+   3. أعد النشر (Redeploy) آخر نشر في المعاينة.
+   - بدون هذا المتغيّر يعمل كل شيء، لكن نسب اللعب لا تظهر، فيعرض المحرك وحده.
 
 ## 14. نطاق خاص (اختياري)
 - مثل `diloul.com` أو `diloul.app` (حوالي 10–15 دولارًا في السنة)، وهي التكلفة الوحيدة المحتملة في المشروع.

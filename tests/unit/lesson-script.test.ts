@@ -61,3 +61,37 @@ describe('"this is easy for me" test', () => {
     }
   });
 });
+
+describe("spar and lines", () => {
+  it("lists each course line once, in teaching order", async () => {
+    const { courseLines } = await import("@/lib/openings/course");
+    const lines = courseLines(course);
+    const keys = lines.map((l) => l.line.path.map((n) => n.san).join(" "));
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(lines[0].lessons[0]).toBe(nodes[0].id);
+  });
+
+  it("draws different rounds, the common lines more often", async () => {
+    const { drawRounds } = await import("@/lib/openings/lesson");
+    let seed = 1;
+    const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const counts = { a: 0, b: 0, c: 0 };
+    for (let i = 0; i < 3000; i++) {
+      const [first] = drawRounds(["a", "b", "c"] as const, [0.7, 0.2, 0.1], 1, random);
+      counts[first]++;
+    }
+    expect(counts.a).toBeGreaterThan(counts.b);
+    expect(counts.b).toBeGreaterThan(counts.c);
+    expect(new Set(drawRounds([1, 2, 3, 4], [1, 1, 1, 1], 3, random)).size).toBe(3);
+    expect(drawRounds([1, 2], [1, 1], 4, random)).toHaveLength(2);
+  });
+
+  it("a spar pool plays whole lines from memory, once each", async () => {
+    const { sparPool } = await import("@/lib/openings/lesson");
+    const { courseLines } = await import("@/lib/openings/course");
+    const lines = courseLines(course).slice(0, 5);
+    const pool = sparPool(tree, lines.map((l) => l.line), tpl);
+    expect(pool.units).toHaveLength(5);
+    for (const u of pool.units) expect([u.learn, u.minPasses, u.maxPasses]).toEqual([false, 1, 1]);
+  });
+});

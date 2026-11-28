@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { BackArrow } from "@/components/ui/icons";
 import { OpeningCourse } from "@/components/openings/OpeningCourse";
+import { OpeningHeader } from "@/components/openings/OpeningHeader";
 import { OPENING_BY_ID, OPENINGS } from "@/config/openings";
-import { Link } from "@/i18n/navigation";
 import { summarize } from "@/lib/openings/course";
 import { loadCourse } from "@/lib/openings/server";
 
@@ -19,8 +18,6 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/openings
   return { title: def?.name[locale] };
 }
 
-const TABS = ["course", "spar", "lines"] as const;
-
 export default async function OpeningPage({ params }: PageProps<"/[locale]/openings/[id]">) {
   const { id } = await params;
   const loaded = await loadCourse(id);
@@ -32,34 +29,7 @@ export default async function OpeningPage({ params }: PageProps<"/[locale]/openi
 
   return (
     <div className="flex flex-col gap-5">
-      <header className="flex flex-col gap-2">
-        <Link href="/learn/openings" className="flex items-center gap-1.5 self-start text-sm font-semibold text-fg-muted hover:text-fg">
-          <BackArrow className="size-4" />
-          {t("back")}
-        </Link>
-        <h1 className="font-heading text-2xl font-extrabold">{def.name[locale]}</h1>
-        <p className="text-fg-muted">{def.description[locale]}</p>
-        <span className="chip self-start text-sm">{t(def.side === "white" ? "asWhite" : "asBlack")}</span>
-      </header>
-
-      <nav aria-label={t("tabs.label")} className="rounded-full bg-surface p-1">
-        <ul className="flex gap-1">
-          {TABS.map((tab) => (
-            <li key={tab} className="flex-1">
-              <span
-                aria-current={tab === "course" ? "page" : undefined}
-                aria-disabled={tab !== "course" || undefined}
-                title={tab !== "course" ? t("soonTab") : undefined}
-                className={`flex min-h-10 items-center justify-center rounded-full px-2 text-sm font-semibold ${
-                  tab === "course" ? "bg-surface-3 text-fg" : "text-fg-subtle"
-                }`}
-              >
-                {t(`tabs.${tab}`)}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <OpeningHeader def={def} tab="course" />
 
       {!loaded ? (
         <p className="card p-4 text-center text-fg-muted">{t("notBuilt")}</p>

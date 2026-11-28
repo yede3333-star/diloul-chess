@@ -66,7 +66,8 @@ export function OpeningLesson({
 }) {
   const t = useTranslations("lesson");
   const { data, status, update } = useStorage();
-  const saveLesson = useSaveSession(openingId, script.test ? undefined : nodeId);
+  // A test or "practise this line" is not a path node: no progress row for it (the test adds its own).
+  const saveLesson = useSaveSession(openingId, script.test || nodeId.startsWith("line-") ? undefined : nodeId);
   const cardsRef = useRef(data.cards);
   useEffect(() => {
     cardsRef.current = data.cards;

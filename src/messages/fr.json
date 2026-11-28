@@ -406,7 +406,9 @@
     "hintCastle": "Roque.",
     "lessonTitle": "{name} · Leçon {n}",
     "drillTitle": "{name} · Entraînement {n}",
-    "testTitle": "{name} · Test rapide"
+    "testTitle": "{name} · Test rapide",
+    "practiceTitle": "{name} · Entraînement sur une ligne",
+    "sparTitle": "{name} · Duel"
   },
   "openingsHome": {
     "white": "Avec les Blancs",
@@ -486,5 +488,43 @@
     "mateWhite": "Mat pour les Blancs en {n}",
     "mateBlack": "Mat pour les Noirs en {n}",
     "gameOver": "La partie est terminée dans cette position."
+  },
+  "lines": {
+    "mainLine": "Ligne principale",
+    "against": "Contre [[{san}]] (coup {n})",
+    "learned": "Apprise",
+    "notYet": "Pas encore apprise",
+    "viewerStart": "Position de départ",
+    "first": "Début",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "last": "Fin",
+    "practice": "S’entraîner sur cette ligne",
+    "analyse": "Analyser avec le moteur",
+    "freq": "{percent} % des joueurs de ton niveau jouent cette réponse",
+    "eval": "Évaluation : {value}",
+    "back": "Toutes les lignes",
+    "empty": "Les lignes apparaissent ici dès que tu commences les leçons de cette ouverture.",
+    "practiceTitle": "{name} · Entraînement sur une ligne"
+  },
+  "spar": {
+    "title": "Duel",
+    "intro": "Joue l’ouverture depuis le début contre un adversaire qui répond comme les joueurs de ton niveau. Chaque nœud : 4 manches.",
+    "node": "Duel de la section {n}",
+    "roundText": "Manche {n} sur {total} : l’adversaire répond comme les joueurs de ton niveau.",
+    "endTitle": "Bravo ! Duel terminé",
+    "endRounds": "{count, plural, one {# manche} other {# manches}}",
+    "locked": "S’ouvre après les leçons de la section",
+    "vsComputer": "Continuer la partie contre l’ordinateur",
+    "vsTitle": "Contre l’ordinateur",
+    "vsIntro": "Continue depuis cette position contre l’ordinateur, à ton niveau : {count} coups pour toi.",
+    "vsThinking": "L’ordinateur réfléchit…",
+    "vsYourMove": "À toi. Encore {count} coups.",
+    "vsDone": "Les dix coups sont joués. La position : {verdict}",
+    "vsOver": "La partie est terminée.",
+    "again": "Rejouer",
+    "close": "Fermer",
+    "empty": "Les duels s’ouvrent quand tu as fini les leçons de la première section.",
+    "retry": "Nouveau duel"
   }
 }

@@ -64,6 +64,7 @@ export function LessonPlayer({
   nextHref,
   nextLabel,
   onComplete,
+  endExtra,
 }: {
   script: LessonScript;
   /** Earlier mistakes of this opening to play again first. */
@@ -72,9 +73,12 @@ export function LessonPlayer({
   nextHref?: string;
   nextLabel?: string;
   onComplete?: (result: LessonResult) => void;
+  /** Something more on the end screen (spar: "go on against the computer"). */
+  endExtra?: (result: LessonResult) => ReactNode;
 }) {
   const t = useTranslations("lesson");
   const te = useTranslations("explore");
+  const ts = useTranslations("spar");
   const locale = useLocale() as "ar" | "fr";
   const router = useRouter();
   const { slides, units } = script;
@@ -91,6 +95,11 @@ export function LessonPlayer({
   const [gate, setGate] = useState<Gate | null>(null);
 
   const [view, setView] = useState<View>({ fen: slides.length ? START : START });
+  // The latest board position, for the result (finish() may run from a timer).
+  const viewRef = useRef(view);
+  useEffect(() => {
+    viewRef.current = view;
+  }, [view]);
   const [busy, setBusy] = useState(false);
   const [waitNext, setWaitNext] = useState(false);
   const [wrongHere, setWrongHere] = useState(0);
@@ -192,7 +201,7 @@ export function LessonPlayer({
       score = { right, total: count, passed };
       stars = !passed ? 0 : right === count ? 3 : 2;
     }
-    const res: LessonResult = { stars, mistakes: total, attempts: attempts.current, score };
+    const res: LessonResult = { stars, mistakes: total, attempts: attempts.current, score, lastFen: viewRef.current.fen };
     setResult(res);
     setStage("end");
     onComplete?.(res);
@@ -218,9 +227,14 @@ export function LessonPlayer({
   function openDrillGate(unitIndex: number, n: number) {
     setStage("gate");
     const review = script.kind === "review";
+    const spar = script.kind === "spar";
     setGate({
-      title: t(review ? "reviewTitle" : "drillTitle"),
-      text: review ? t("reviewText", { n: unitIndex + 1, total: units.length }) : t("drillText", { n, max: units[unitIndex].maxPasses }),
+      title: spar ? ts("title") : t(review ? "reviewTitle" : "drillTitle"),
+      text: spar
+        ? ts("roundText", { n: unitIndex + 1, total: units.length })
+        : review
+          ? t("reviewText", { n: unitIndex + 1, total: units.length })
+          : t("drillText", { n, max: units[unitIndex].maxPasses }),
       tone: "default",
       label: t("start"),
       go: () => startPass(unitIndex, n),
@@ -582,6 +596,7 @@ export function LessonPlayer({
           mistakes={result.mistakes}
           stars={result.stars}
           score={result.score}
+          extra={endExtra?.(result)}
           nextLabel={nextLabel ?? t("continue")}
           onRetry={() => window.location.reload()}
           onNext={() => router.push(nextHref ?? exitHref)}
