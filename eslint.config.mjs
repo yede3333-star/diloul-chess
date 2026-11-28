@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "playwright-report/**",
     "test-results/**",
     "coverage/**",
+    // Copied third-party builds (scripts/copy-engine.mjs)
+    "public/engine/**",
   ]),
 ]);
 

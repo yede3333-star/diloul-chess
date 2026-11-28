@@ -137,3 +137,8 @@
     display: none;
   }
 }
+
+/* "Explore this position": the engine lines keep a fixed height under the board. */
+.explore-lines {
+  height: 170px;
+}

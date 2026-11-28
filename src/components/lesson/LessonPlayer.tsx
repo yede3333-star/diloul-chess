@@ -3,11 +3,12 @@
 import "./lesson.css";
 
 import { Chess, type Square } from "chess.js";
-import { Volume2, VolumeX, X } from "lucide-react";
+import { Telescope, Volume2, VolumeX, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Board, type BoardMove, type BoardShape, type SquareMark } from "@/components/board/Board";
 import { CoachBubble, type CoachTone } from "@/components/coach/CoachBubble";
+import { ExplorePanel } from "@/components/explore/ExplorePanel";
 import { BackArrow } from "@/components/ui/icons";
 import { useRouter } from "@/i18n/navigation";
 import { fenKey } from "@/lib/openings/types";
@@ -73,6 +74,7 @@ export function LessonPlayer({
   onComplete?: (result: LessonResult) => void;
 }) {
   const t = useTranslations("lesson");
+  const te = useTranslations("explore");
   const locale = useLocale() as "ar" | "fr";
   const router = useRouter();
   const { slides, units } = script;
@@ -98,6 +100,7 @@ export function LessonPlayer({
   const [sound, setSound] = useSoundOn();
   const [quit, setQuit] = useState(false);
   const [result, setResult] = useState<LessonResult | null>(null);
+  const [exploring, setExploring] = useState<string | null>(null);
 
   // Bookkeeping that the handlers read synchronously.
   const passMistakes = useRef(0);
@@ -521,8 +524,13 @@ export function LessonPlayer({
       </button>
     );
   } else if (learnMove) {
-    // The arrow says it all. This slot will hold "Explore this position" (phase 1.4).
-    footer = quiet();
+    // The arrow says it all; this slot offers "Explore this position" (an analysis board).
+    footer = (
+      <button type="button" className="btn btn-secondary btn-lg flex-1" onClick={() => setExploring(view.fen)}>
+        <Telescope className="size-5" aria-hidden="true" />
+        {te("open")}
+      </button>
+    );
   } else if ((stage === "play" && current?.side === "user") || stage === "warm" || stage === "fix") {
     footer = (
       <button type="button" className="btn btn-secondary btn-lg flex-1" disabled={busy || wrongHere >= 2} onClick={showHint}>
@@ -626,6 +634,8 @@ export function LessonPlayer({
           <div className="lesson-spare" />
         </>
       )}
+
+      {exploring && <ExplorePanel fen={exploring} orientation={script.orientation} onClose={() => setExploring(null)} />}
 
       {quit && (
         <div className="absolute inset-0 z-30 flex flex-col justify-end bg-overlay" onClick={(e) => e.target === e.currentTarget && setQuit(false)}>

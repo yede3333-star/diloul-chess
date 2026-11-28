@@ -459,5 +459,32 @@
     "promoCta": "Génial !",
     "lockedUntil": "S’ouvre au rang « {rank} »",
     "last": "Tu as atteint le rang le plus haut !"
+  },
+  "explore": {
+    "open": "Explorer cette position",
+    "title": "Explorer la position",
+    "close": "Fermer l’exploration",
+    "thinking": "Le moteur réfléchit…",
+    "depth": "profondeur {depth}",
+    "back": "Coup précédent",
+    "forward": "Coup suivant",
+    "reset": "Revenir à la position de départ",
+    "playBest": "Jouer la réponse conseillée",
+    "flip": "Retourner l’échiquier",
+    "played": "{percent} % chez les joueurs de ton niveau",
+    "notPlayed": "Rare chez les joueurs de ton niveau",
+    "noExplorer": "Fréquences indisponibles pour l’instant",
+    "engineLabel": "Meilleurs coups selon le moteur",
+    "freeHint": "Joue librement pour les deux camps ; le moteur propose les meilleurs coups.",
+    "even": "À peu près égal",
+    "slightWhite": "Léger avantage blanc",
+    "slightBlack": "Léger avantage noir",
+    "clearWhite": "Net avantage blanc",
+    "clearBlack": "Net avantage noir",
+    "bigWhite": "Les Blancs sont nettement mieux",
+    "bigBlack": "Les Noirs sont nettement mieux",
+    "mateWhite": "Mat pour les Blancs en {n}",
+    "mateBlack": "Mat pour les Noirs en {n}",
+    "gameOver": "La partie est terminée dans cette position."
   }
 }

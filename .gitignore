@@ -173,3 +173,4 @@ next-env.d.ts
 
 # Generated from data/openings by scripts/split-openings.mts
 /public/data/openings/
+/public/engine/

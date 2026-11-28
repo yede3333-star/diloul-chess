@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
         source: "/data/openings/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
+      {
+        // The browser engine (Stockfish 19 lite): the file names carry the version, so cache for long.
+        source: "/engine/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, immutable" }],
+      },
     ];
   },
   turbopack: {

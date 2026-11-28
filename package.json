@@ -12,8 +12,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "validate-content": "node scripts/validate-content.mts",
     "test:e2e": "playwright test --trace off",
-    "prebuild": "node scripts/split-openings.mts",
-    "split-openings": "node scripts/split-openings.mts"
+    "prebuild": "node scripts/split-openings.mts && node scripts/copy-engine.mjs",
+    "split-openings": "node scripts/split-openings.mts",
+    "copy-engine": "node scripts/copy-engine.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
