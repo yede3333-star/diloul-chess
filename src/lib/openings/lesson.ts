@@ -4,7 +4,7 @@
  */
 import { Chess, type Square } from "chess.js";
 import type { BoardShape } from "@/components/board/Board";
-import type { LessonScript, LessonUnit, Ply, Slide } from "@/components/lesson/types";
+import type { LessonScript, LessonUnit, Ply, Question, Slide } from "@/components/lesson/types";
 import type { CourseNode, CourseUnit } from "./course";
 import { fenKey, type Bi, type OpeningNode, type OpeningTree } from "./types";
 
@@ -21,7 +21,8 @@ export type GenKey =
   | "hintPiece"
   | "hintCastle"
   | "lessonTitle"
-  | "drillTitle";
+  | "drillTitle"
+  | "testTitle";
 
 /** Message lookup in both languages (lessonGen namespace). A Bi value is used in its own language. */
 export type Tpl = (key: GenKey, vars?: Record<string, string | number | Bi>) => Bi;
@@ -131,5 +132,49 @@ export function nodeScript(tree: OpeningTree, node: CourseNode, name: Bi, tpl: T
     slides,
     units: node.units.map((u) => unitScript(u, !drill, opp, repertoire, tpl)),
     count: node.moves,
+  };
+}
+
+/** Questions in a "this is easy for me" test. */
+export const TEST_SIZE = 10;
+/** Share of right answers to pass. */
+export const TEST_PASS = 0.8;
+
+/**
+ * "This is easy for me" (SPEC §5.4): a short test on the positions taught in some course nodes (a
+ * section). Up to TEST_SIZE of them, spread over the section, shown directly, from memory.
+ */
+export function testScript(tree: OpeningTree, nodes: CourseNode[], title: Bi, id: string): LessonScript | null {
+  const seen = new Set<string>();
+  const all: Question[] = [];
+  for (const node of nodes.filter((n) => n.type === "lesson"))
+    for (const unit of node.units) {
+      const game = new Chess();
+      let last: [Square, Square] | undefined;
+      let reply: string | undefined;
+      unit.line.path.slice(0, unit.end).forEach((n, i) => {
+        const fen = game.fen();
+        if (n.side === "user" && i >= unit.newFrom && !seen.has(fenKey(fen))) {
+          seen.add(fenKey(fen));
+          all.push({ fen, san: n.san, lastMove: last, reply });
+        }
+        const m = game.move(n.san);
+        last = [m.from, m.to];
+        reply = n.side === "opponent" ? n.san : undefined;
+      });
+    }
+  if (!all.length) return null;
+  // Spread the questions over the section (first, last and evenly in between).
+  const count = Math.min(TEST_SIZE, all.length);
+  const picks = count === 1 ? [0] : [...new Set(Array.from({ length: count }, (_, k) => Math.round((k * (all.length - 1)) / (count - 1))))];
+  return {
+    id: `${tree.id}:${id}`,
+    kind: "test",
+    title,
+    orientation: tree.color,
+    slides: [],
+    units: [],
+    count: picks.length,
+    test: { questions: picks.map((i) => all[i]), pass: TEST_PASS, positions: all.map(({ fen, san }) => ({ fen, san })) },
   };
 }

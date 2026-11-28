@@ -45,10 +45,18 @@ export type LessonUnit = {
 /** A position where the player went wrong, to be played again correctly. */
 export type Mistake = { fen: string; san: string; lastMove?: [Square, Square] };
 
+/** A test question ("this is easy for me"): a position shown directly, answered once, without arrow. */
+export type Question = Mistake & { /** The opponent's last move, for the prompt. */ reply?: string };
+
 export type LessonScript = {
   id: string;
-  /** "lesson": new moves; "drill": whole lines from memory; "review": due positions (spaced repetition). */
-  kind: "lesson" | "drill" | "review";
+  /**
+   * "lesson": new moves; "drill": whole lines from memory; "review": due positions (spaced repetition);
+   * "test": "this is easy for me", a few positions of a section, one try each.
+   */
+  kind: "lesson" | "drill" | "review" | "test";
+  /** Test only: the questions, the share of right answers needed (0–1), and every position the test covers. */
+  test?: { questions: Question[]; pass: number; positions: Mistake[] };
   title: Bi;
   orientation: "white" | "black";
   slides: Slide[];
@@ -63,4 +71,6 @@ export type LessonResult = {
   mistakes: number;
   /** Every answer, in order (graded into spaced-repetition cards by the page). */
   attempts: Attempt[];
+  /** Test only: right answers out of the questions, and whether it passed. */
+  score?: { right: number; total: number; passed: boolean };
 };

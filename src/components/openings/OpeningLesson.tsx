@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LessonPlayer } from "@/components/lesson/LessonPlayer";
 import type { LessonResult, LessonScript, Mistake } from "@/components/lesson/types";
+import { fenKey } from "@/lib/openings/types";
 import { AGAIN, cardsAfterSession, lastRating } from "@/lib/srs/fsrs";
 import { dayKey } from "@/lib/storage/merge";
 import { useStorage } from "@/lib/storage/StorageProvider";
@@ -49,10 +50,49 @@ export function useSaveSession(openingId: string, nodeId?: string, only?: Set<st
  * A lesson or drill of an opening course. Opens with the positions the player missed last time;
  * at the end saves the stars, today's activity, and every answer as a spaced-repetition card (FSRS).
  */
-export function OpeningLesson({ script, openingId, nodeId, next }: { script: LessonScript; openingId: string; nodeId: string; next?: { id: string; type: "lesson" | "drill" } }) {
+export function OpeningLesson({
+  script,
+  openingId,
+  nodeId,
+  next,
+  covers,
+}: {
+  script: LessonScript;
+  openingId: string;
+  nodeId: string;
+  next?: { id: string; type: "lesson" | "drill" };
+  /** Test only: the section's nodes, marked done when the test passes. */
+  covers?: string[];
+}) {
   const t = useTranslations("lesson");
-  const { data, status } = useStorage();
-  const onComplete = useSaveSession(openingId, nodeId);
+  const { data, status, update } = useStorage();
+  const saveLesson = useSaveSession(openingId, script.test ? undefined : nodeId);
+  const cardsRef = useRef(data.cards);
+  useEffect(() => {
+    cardsRef.current = data.cards;
+  }, [data.cards]);
+
+  // "This is easy for me": a pass opens the section (its nodes done, plus a marker that unlocks it above
+  // the player's rank) and every position it covers becomes a card (wrong answers as "Again").
+  const onComplete = useCallback(
+    (result: LessonResult) => {
+      if (!script.test || !result.score) return saveLesson(result);
+      const now = new Date();
+      const activity = { [dayKey(now, data.profile?.timezone)]: 1 };
+      if (!result.score.passed) return void update({ activity });
+      const tested = new Set(result.attempts.map((a) => fenKey(a.fen)));
+      const known = script.test.positions.filter((p) => !tested.has(fenKey(p.fen))).map((p) => ({ fen: p.fen, san: p.san, taught: true, wrong: 0, hinted: false, ms: 0 }));
+      const { cards, logs } = cardsAfterSession([...result.attempts, ...known], cardsRef.current, openingId, now);
+      const course = `opening:${openingId}`;
+      void update({
+        activity,
+        cards,
+        logs,
+        progress: [...(covers ?? []), nodeId].map((id) => ({ course, nodeId: id, stars: result.stars, completedAt: now.toISOString() })),
+      });
+    },
+    [script.test, saveLesson, update, data.profile?.timezone, openingId, covers, nodeId],
+  );
 
   // Wait for the stored data, so earlier mistakes can open the lesson.
   if (status !== "ready") return <div className="lesson fixed inset-0 bg-bg" />;
@@ -63,8 +103,8 @@ export function OpeningLesson({ script, openingId, nodeId, next }: { script: Les
       course={`opening:${openingId}`}
       script={script}
       exitHref={`/openings/${openingId}`}
-      nextHref={next ? `/openings/${openingId}/${next.id}` : `/openings/${openingId}`}
-      nextLabel={next?.type === "drill" ? t("endNext") : next ? t("continue") : t("endBack")}
+      nextHref={next && !script.test ? `/openings/${openingId}/${next.id}` : `/openings/${openingId}`}
+      nextLabel={script.test ? t("endBack") : next?.type === "drill" ? t("endNext") : next ? t("continue") : t("endBack")}
       onComplete={onComplete}
     />
   );

@@ -140,3 +140,31 @@ test("a learned line comes back for review a few days later (FSRS), played from 
   await page.goto("/ar/openings/london");
   await expect(page.locator("a:visible", { hasText: /^راجع/ })).toHaveCount(0);
 });
+
+test('"this is easy for me": passing the first section\'s test opens the next one', async ({ page }) => {
+  await page.goto("/ar/onboarding");
+  await page.getByRole("button", { name: "التالي" }).click();
+  await page.getByRole("radio", { name: /حوالي 1200/ }).click();
+  await page.getByRole("button", { name: "التالي" }).click();
+  await page.locator("#lichess").fill("tester_4");
+  await page.getByRole("button", { name: "ابدأ التعلّم" }).click();
+  await page.waitForURL("**/ar/learn/**");
+
+  await page.goto("/ar/openings/london");
+  await page.locator('a:visible[href="/ar/openings/london/test-start-1"]').click();
+  await page.waitForURL("**/openings/london/test-start-1");
+  const lesson = page.locator(".lesson");
+  await expect(lesson.getByText("اختبار سريع").first()).toBeVisible();
+  await lesson.getByRole("button", { name: "ابدأ" }).click();
+  // The six positions of the first section, in order.
+  for (const [from, to] of [["d2", "d4"], ["c1", "f4"], ["e2", "e3"], ["g1", "f3"], ["c2", "c3"], ["b1", "d2"]] as const) {
+    await page.waitForTimeout(900);
+    await expect(page.locator('.lesson[data-phase="move"]')).toBeVisible();
+    await move(page, from, to);
+  }
+  await expect(lesson.getByRole("heading", { name: "نجحت في الاختبار!" })).toBeVisible();
+  await expect(lesson.getByText("6 من 6 صحيحة")).toBeVisible();
+  await lesson.getByRole("button", { name: "العودة إلى الافتتاح" }).click();
+  await page.waitForURL("**/ar/openings/london");
+  await expect(page.locator("a:visible", { hasText: "تابع" })).toHaveAttribute("href", "/ar/openings/london/novice-1-l1");
+});

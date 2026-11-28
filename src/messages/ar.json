@@ -382,7 +382,15 @@
     "endReviewTitle": "أحسنت! أنهيت المراجعة",
     "endReviewed": "{count, plural, one {راجعت موقفًا واحدًا} two {راجعت موقفين} few {راجعت # مواقف} many {راجعت # موقفًا} other {راجعت # موقف}}",
     "noReviewsTitle": "لا مراجعات الآن",
-    "noReviewsText": "كل مواقف هذا الافتتاح في موعدها. عُد لاحقًا، أو تابع الدروس."
+    "noReviewsText": "كل مواقف هذا الافتتاح في موعدها. عُد لاحقًا، أو تابع الدروس.",
+    "testTitle": "اختبار سريع",
+    "testText": "{total, plural, one {موقف واحد} two {موقفان} few {# مواقف} many {# موقفًا} other {# موقف}} من هذا القسم، من الذاكرة وبلا سهم. تنجح بـ {need} إجابات صحيحة.",
+    "testAnswer": "النقلة الصحيحة: [[{san}]].",
+    "endTestPass": "نجحت في الاختبار!",
+    "endTestFail": "ليس بعد",
+    "endScore": "{right} من {total} صحيحة",
+    "endTestPassText": "فُتح القسم، ودخلت مواقفه مراجعاتك حتى تبقى في ذاكرتك.",
+    "endTestFailText": "اقتربت! تعلّم دروس هذا القسم، وستتقنه بسرعة. ويمكنك إعادة الاختبار متى شئت."
   },
   "lessonGen": {
     "firstMove": "ابدأ بـ [[{san}]].",
@@ -397,7 +405,8 @@
     "hintPiece": "حرّك {piece, select, p {بيدقًا} n {حصانًا} b {فيلًا} r {رخًا} q {الوزير} k {الملك} other {قطعة}}.",
     "hintCastle": "بيّت ملكك.",
     "lessonTitle": "{name} · الدرس {n}",
-    "drillTitle": "{name} · التمرين {n}"
+    "drillTitle": "{name} · التمرين {n}",
+    "testTitle": "{name} · اختبار سريع"
   },
   "openingsHome": {
     "white": "بالأبيض",
@@ -434,7 +443,8 @@
     "notBuilt": "دورة هذا الافتتاح قيد التحضير.",
     "reviewCta": "راجع ({count})",
     "reviewNode": "مراجعة",
-    "lockedUntil": "يُفتح عند رتبة «{rank}»"
+    "lockedUntil": "يُفتح عند رتبة «{rank}»",
+    "easy": "هذا سهل بالنسبة لي"
   },
   "rankGoals": {
     "title": "تقدّم رتبتك – حقّق كل الأهداف",

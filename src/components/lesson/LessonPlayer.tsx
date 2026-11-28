@@ -15,7 +15,7 @@ import { playSound } from "@/lib/sound/sounds";
 import { useSoundOn } from "@/lib/sound/useSoundOn";
 import { LessonEnd } from "./LessonEnd";
 import type { Attempt } from "@/lib/srs/fsrs";
-import type { LessonResult, LessonScript, Mistake } from "./types";
+import type { LessonResult, LessonScript, Mistake, Question } from "./types";
 
 type View = { fen: string; lastMove?: [Square, Square] };
 type Bubble = { title?: string; eyebrow?: string; text: string; tone: CoachTone };
@@ -78,7 +78,7 @@ export function LessonPlayer({
   const { slides, units } = script;
   const opp = script.orientation === "white" ? "black" : "white";
 
-  type Stage = "slide" | "warm" | "play" | "gate" | "fix" | "end";
+  type Stage = "slide" | "warm" | "play" | "gate" | "fix" | "quiz" | "end";
   const [stage, setStage] = useState<Stage>(slides.length ? "slide" : "play");
   const [slide, setSlide] = useState(0);
   const [u, setU] = useState(0);
@@ -101,6 +101,7 @@ export function LessonPlayer({
 
   // Bookkeeping that the handlers read synchronously.
   const passMistakes = useRef(0);
+  const quizRight = useRef(0);
   const unitMastered = useRef<boolean[]>([]);
   const missed = useRef(new Map<string, Mistake>());
   // Every answer (position, wrong moves, hint, time), for spaced repetition.
@@ -179,27 +180,35 @@ export function LessonPlayer({
   function finish() {
     const allMastered = units.every((_, k) => unitMastered.current[k]);
     const total = mistakesRef.current;
-    const stars = script.kind !== "lesson" ? (total === 0 ? 3 : total <= 2 ? 2 : 1) : allMastered ? (total <= 2 ? 3 : 2) : 1;
-    const res: LessonResult = { stars, mistakes: total, attempts: attempts.current };
+    let stars = script.kind !== "lesson" ? (total === 0 ? 3 : total <= 2 ? 2 : 1) : allMastered ? (total <= 2 ? 3 : 2) : 1;
+    let score: LessonResult["score"];
+    if (script.test) {
+      const right = quizRight.current;
+      const count = script.test.questions.length;
+      const passed = right >= Math.ceil(count * script.test.pass);
+      score = { right, total: count, passed };
+      stars = !passed ? 0 : right === count ? 3 : 2;
+    }
+    const res: LessonResult = { stars, mistakes: total, attempts: attempts.current, score };
     setResult(res);
     setStage("end");
     onComplete?.(res);
   }
 
-  function startFixes(list: Mistake[], warm: boolean) {
+  function startFixes(list: Mistake[], mode: "warm" | "fix" | "quiz") {
     clearTimers();
     setFixes(list);
     setFixI(0);
     setGate(null);
     resetMoveState();
-    setStage(warm ? "warm" : "fix");
+    setStage(mode);
     setView({ fen: list[0].fen, lastMove: list[0].lastMove });
     beginTurn();
   }
 
   function afterUnits() {
     const list = [...missed.current.values()].slice(0, MAX_FIXES);
-    if (list.length) startFixes(list, false);
+    if (list.length) startFixes(list, "fix");
     else finish();
   }
 
@@ -256,7 +265,18 @@ export function LessonPlayer({
 
   /** After the slides (or at once): earlier mistakes, then the first unit. */
   function begin() {
-    if (warmup.length) startFixes(warmup.slice(0, MAX_FIXES), true);
+    if (script.test) {
+      // "This is easy for me": say what the test is, then the questions.
+      const questions = script.test.questions;
+      setStage("gate");
+      setGate({
+        title: t("testTitle"),
+        text: t("testText", { total: questions.length, need: Math.ceil(questions.length * script.test.pass) }),
+        tone: "default",
+        label: t("start"),
+        go: () => startFixes(questions, "quiz"),
+      });
+    } else if (warmup.length) startFixes(warmup.slice(0, MAX_FIXES), "warm");
     else startUnit(0);
   }
 
@@ -291,7 +311,40 @@ export function LessonPlayer({
     if (!missed.current.has(fenKey(m.fen))) missed.current.set(fenKey(m.fen), m);
   };
 
+  const nextQuestion = () => {
+    setBusy(false);
+    resetMoveState();
+    setBadge(null);
+    if (fixI + 1 < fixes.length) {
+      setFixI(fixI + 1);
+      setView({ fen: fixes[fixI + 1].fen, lastMove: fixes[fixI + 1].lastMove });
+      beginTurn();
+    } else finish();
+  };
+
   const onMove = (move: BoardMove): boolean | "quiet" | void => {
+    // A test: one try per position, no arrow before; a wrong answer shows the right move, then goes on.
+    if (stage === "quiz") {
+      const q = fixes[fixI];
+      if (!q || busy) return false;
+      const right = move.san === q.san;
+      attempts.current.push({ fen: q.fen, san: q.san, taught: false, wrong: right ? 0 : 1, hinted: false, ms: Date.now() - turn.current.start });
+      setBusy(true);
+      if (right) {
+        quizRight.current++;
+        setView({ fen: move.fenAfter, lastMove: [move.from, move.to] });
+        setBadge({ square: move.to, ok: true, key: Date.now() });
+        playSound("success");
+        later(nextQuestion, 700);
+        return;
+      }
+      mistakesRef.current++;
+      setBadge({ square: move.to, ok: false, key: Date.now() });
+      setSoftShown(true); // shows the right move's arrow
+      setFeedback({ tone: "danger", title: t("wrongTitle"), text: t("testAnswer", { san: q.san }) });
+      later(nextQuestion, 1600);
+      return false;
+    }
     // Fixing earlier mistakes: one position each.
     if (stage === "warm" || stage === "fix") {
       const m = fixes[fixI];
@@ -393,9 +446,14 @@ export function LessonPlayer({
   // Arrow and highlighted squares for the move to play.
   let shapes: BoardShape[] = [];
   let marks: Partial<Record<Square, SquareMark>> | undefined;
-  const fixMove = stage === "warm" || stage === "fix" ? fixes[fixI] : undefined;
+  const fixMove = stage === "warm" || stage === "fix" || stage === "quiz" ? fixes[fixI] : undefined;
   if (stage === "slide") shapes = slides[slide]?.shapes ?? [];
-  const target = stage === "play" && current?.side === "user" && !busy && !waitNext ? { fen: fenBefore(unit.plies, ply), san: current.san } : fixMove && !busy ? { fen: fixMove.fen, san: fixMove.san } : null;
+  const target =
+    stage === "play" && current?.side === "user" && !busy && !waitNext
+      ? { fen: fenBefore(unit.plies, ply), san: current.san }
+      : fixMove && (!busy || (stage === "quiz" && softShown))
+        ? { fen: fixMove.fen, san: fixMove.san }
+        : null;
   if (target && (learnMove || wrongHere >= 2 || softShown)) {
     const m = moveOf(target.fen, target.san);
     if (m) {
@@ -429,7 +487,10 @@ export function LessonPlayer({
   if (stage === "slide") bubble = { title: slides[slide].title[locale], eyebrow: slides[slide].label?.[locale], text: slides[slide].text[locale], tone: "default" };
   else if (stage === "gate" && gate) bubble = gate;
   else if (feedback) bubble = feedback;
-  else if (stage === "warm" || stage === "fix") bubble = { title: t(stage === "warm" ? "warmTitle" : "fixTitle"), text: t(stage === "warm" ? "warmText" : "fixText"), tone: "default" };
+  else if (stage === "quiz" && fixMove) {
+    const reply = (fixMove as Question).reply;
+    bubble = { title: t("testTitle"), text: reply ? t("memMove", { opp, reply }) : t("memFirst"), tone: "default" };
+  } else if (stage === "warm" || stage === "fix") bubble = { title: t(stage === "warm" ? "warmTitle" : "fixTitle"), text: t(stage === "warm" ? "warmText" : "fixText"), tone: "default" };
   else if (stage === "play" && current?.side === "user") {
     if (learnMove && current.prompt) bubble = { title: current.title?.[locale], text: current.prompt[locale], tone: "default" };
     else {
@@ -512,6 +573,7 @@ export function LessonPlayer({
           count={script.count}
           mistakes={result.mistakes}
           stars={result.stars}
+          score={result.score}
           nextLabel={nextLabel ?? t("continue")}
           onRetry={() => window.location.reload()}
           onNext={() => router.push(nextHref ?? exitHref)}

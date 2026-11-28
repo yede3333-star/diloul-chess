@@ -8,7 +8,7 @@ import { OPENING_BY_ID, type OpeningDef } from "@/config/openings";
 import ar from "@/messages/ar.json";
 import fr from "@/messages/fr.json";
 import { buildCourse, findNode, summarize, type Course, type CourseSummary } from "./course";
-import { nodeScript, type GenKey, type Tpl } from "./lesson";
+import { nodeScript, testScript, type GenKey, type Tpl } from "./lesson";
 import type { Bi, OpeningTree } from "./types";
 import type { LessonScript } from "@/components/lesson/types";
 
@@ -50,9 +50,15 @@ export const lessonTpl: Tpl = (key: GenKey, vars = {}) => {
   return { ar: tAr(key, pick("ar")), fr: tFr(key, pick("fr")) };
 };
 
-export async function lessonFor(id: string, nodeId: string): Promise<{ def: OpeningDef; script: LessonScript; nextId?: string } | null> {
+export async function lessonFor(id: string, nodeId: string): Promise<{ def: OpeningDef; script: LessonScript; nextId?: string; covers?: string[] } | null> {
   const loaded = await loadCourse(id);
   if (!loaded) return null;
+  // "This is easy for me": a test of a section ("test-{sectionId}").
+  if (nodeId.startsWith("test-")) {
+    const section = loaded.course.sections.find((s) => s.id === nodeId.slice("test-".length));
+    const script = section && testScript(loaded.tree, section.nodes, lessonTpl("testTitle", { name: loaded.def.name }), nodeId);
+    return script ? { def: loaded.def, script, covers: section.nodes.map((n) => n.id) } : null;
+  }
   const found = findNode(loaded.course, nodeId);
   if (!found) return null;
   const script = nodeScript(loaded.tree, found.node, loaded.def.name, lessonTpl, found.first);

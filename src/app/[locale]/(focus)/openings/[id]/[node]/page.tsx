@@ -13,6 +13,7 @@ export async function generateStaticParams() {
     const loaded = await loadCourse(def.id);
     loaded?.course.sections.forEach((s) => s.nodes.forEach((n) => params.push({ id: def.id, node: n.id })));
     if (loaded) params.push({ id: def.id, node: "review" });
+    loaded?.course.sections.forEach((s) => params.push({ id: def.id, node: `test-${s.id}` }));
   }
   return params;
 }
@@ -37,5 +38,5 @@ export default async function LessonPage({ params }: PageProps<"/[locale]/openin
   const loaded = await loadCourse(id);
   if (!lesson || !loaded) notFound();
   const next = lesson.nextId ? findNode(loaded.course, lesson.nextId)?.node : undefined;
-  return <OpeningLesson script={lesson.script} openingId={id} nodeId={node} next={next ? { id: next.id, type: next.type } : undefined} />;
+  return <OpeningLesson script={lesson.script} openingId={id} nodeId={node} next={next ? { id: next.id, type: next.type } : undefined} covers={lesson.covers} />;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Check, Dumbbell, HandFist, Lock, Play, Star, Trophy, type LucideIcon } from "lucide-react";
+import { BookOpen, Check, Dumbbell, HandFist, Lock, Play, Star, Trophy, Zap, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Mascot } from "@/components/brand/Mascot";
@@ -27,6 +27,8 @@ export type PathSection = {
   subtitle: string;
   /** Section color 1–6 (cycles through --section-*). */
   color: 1 | 2 | 3 | 4 | 5 | 6;
+  /** A small link under the section title, e.g. "This is easy for me" (a test that opens the section). */
+  action?: { label: string; href: string };
   nodes: PathNode[];
 };
 
@@ -132,7 +134,16 @@ export function PathMap({
             </div>
           )}
 
-          <ol className={`relative z-0 flex flex-col items-center gap-[22px] pt-12 ${si === sections.length - 1 ? "pb-24" : "pb-8"}`}>
+          {section.action && (
+            <div className="flex justify-center pt-3">
+              <Link href={section.action.href} className="btn btn-secondary btn-sm">
+                <Zap className="size-4" aria-hidden="true" />
+                {section.action.label}
+              </Link>
+            </div>
+          )}
+
+          <ol className={`relative z-0 flex flex-col items-center gap-[22px] ${section.action ? "pt-10" : "pt-12"} ${si === sections.length - 1 ? "pb-24" : "pb-8"}`}>
             {section.nodes.map((node) => {
               const offset = WAVE[index++ % WAVE.length];
               const Icon = ICONS[node.type];

@@ -25,7 +25,9 @@ export function OpeningCourse({ summary, name }: { summary: CourseSummary; name:
   const rank = status === "ready" ? (data.ranks.openings ?? 0) : 0;
   const open = (r: (typeof summary.sections)[number]["rank"]) => RANK_KEYS.indexOf(r) <= rank;
   const all = summary.sections.flatMap((s) => s.nodes);
-  const allowed = new Set(summary.sections.filter((s) => open(s.rank)).flatMap((s) => s.nodes.map((n) => n.id)));
+  // A section opens at its rank, or earlier once its "this is easy for me" test is passed.
+  const passed = (id: string) => done.has(`test-${id}`);
+  const allowed = new Set(summary.sections.filter((s) => open(s.rank) || passed(s.id)).flatMap((s) => s.nodes.map((n) => n.id)));
   const current = status === "ready" ? all.find((n) => !done.has(n.id) && allowed.has(n.id)) : undefined;
   const currentIndex = current ? all.indexOf(current) : all.length;
 
@@ -33,7 +35,9 @@ export function OpeningCourse({ summary, name }: { summary: CourseSummary; name:
     id: s.id,
     eyebrow: name,
     title: t("sectionTitle", { rank: tr(s.rank), n: s.index }),
-    subtitle: open(s.rank) ? t("sectionMoves", { count: s.moves }) : t("lockedUntil", { rank: tr(s.rank) }),
+    subtitle: open(s.rank) || passed(s.id) ? t("sectionMoves", { count: s.moves }) : t("lockedUntil", { rank: tr(s.rank) }),
+    // Not finished yet: offer the test (SPEC §5.4), whether the section is locked or open.
+    action: status === "ready" && s.nodes.some((n) => !done.has(n.id)) ? { label: t("easy"), href: `/openings/${summary.id}/test-${s.id}` } : undefined,
     color: ((k % 6) + 1) as PathSection["color"],
     nodes: s.nodes.map((n) => {
       const index = all.indexOf(n as (typeof all)[number]);

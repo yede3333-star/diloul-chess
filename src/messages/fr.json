@@ -382,7 +382,15 @@
     "endReviewTitle": "Bravo ! Révision terminée",
     "endReviewed": "{count, plural, one {# position révisée} other {# positions révisées}}",
     "noReviewsTitle": "Rien à réviser",
-    "noReviewsText": "Toutes les positions de cette ouverture sont à jour. Reviens plus tard, ou continue les leçons."
+    "noReviewsText": "Toutes les positions de cette ouverture sont à jour. Reviens plus tard, ou continue les leçons.",
+    "testTitle": "Test rapide",
+    "testText": "{total, plural, one {# position} other {# positions}} de cette section, de mémoire et sans flèche. Il faut {need} bonnes réponses.",
+    "testAnswer": "Le bon coup : [[{san}]].",
+    "endTestPass": "Test réussi !",
+    "endTestFail": "Pas encore",
+    "endScore": "{right} sur {total} justes",
+    "endTestPassText": "La section est ouverte, et ses positions entrent dans tes révisions pour rester en mémoire.",
+    "endTestFailText": "Presque ! Suis les leçons de cette section, tu la maîtriseras vite. Tu peux repasser le test quand tu veux."
   },
   "lessonGen": {
     "firstMove": "Commence par [[{san}]].",
@@ -397,7 +405,8 @@
     "hintPiece": "Bouge {piece, select, p {un pion} n {un cavalier} b {un fou} r {une tour} q {la dame} k {le roi} other {une pièce}}.",
     "hintCastle": "Roque.",
     "lessonTitle": "{name} · Leçon {n}",
-    "drillTitle": "{name} · Entraînement {n}"
+    "drillTitle": "{name} · Entraînement {n}",
+    "testTitle": "{name} · Test rapide"
   },
   "openingsHome": {
     "white": "Avec les Blancs",
@@ -434,7 +443,8 @@
     "notBuilt": "Le cours de cette ouverture est en préparation.",
     "reviewCta": "Réviser ({count})",
     "reviewNode": "Révision",
-    "lockedUntil": "S’ouvre au rang « {rank} »"
+    "lockedUntil": "S’ouvre au rang « {rank} »",
+    "easy": "C’est facile pour moi"
   },
   "rankGoals": {
     "title": "Progresse vers le rang suivant : atteins tous les objectifs",

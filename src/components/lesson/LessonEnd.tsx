@@ -13,16 +13,19 @@ export function LessonEnd({
   count,
   mistakes,
   stars,
+  score,
   nextLabel,
   onNext,
   onRetry,
 }: {
   title: string;
-  kind: "lesson" | "drill" | "review";
+  kind: "lesson" | "drill" | "review" | "test";
   /** New moves (lesson) or positions played from memory (drill). */
   count: number;
   mistakes: number;
   stars: number;
+  /** Test: right answers and the verdict (changes the title and the message). */
+  score?: { right: number; total: number; passed: boolean };
   nextLabel: string;
   onNext: () => void;
   onRetry: () => void;
@@ -66,16 +69,16 @@ export function LessonEnd({
         </div>
 
         <div className="flex flex-col gap-1">
-          <h1 className="font-heading text-2xl font-extrabold">{t(kind === "drill" ? "endDrillTitle" : kind === "review" ? "endReviewTitle" : "endTitle")}</h1>
+          <h1 className="font-heading text-2xl font-extrabold">{score ? t(score.passed ? "endTestPass" : "endTestFail") : t(kind === "drill" ? "endDrillTitle" : kind === "review" ? "endReviewTitle" : "endTitle")}</h1>
           <p className="font-semibold text-accent-text">{title}</p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-2 text-sm">
-          <span className="chip tabular">{t(kind === "drill" ? "endPositions" : kind === "review" ? "endReviewed" : "endMoves", { count })}</span>
-          <span className="chip tabular">{t("endMistakes", { count: mistakes })}</span>
+          <span className="chip tabular">{score ? t("endScore", { right: score.right, total: score.total }) : t(kind === "drill" ? "endPositions" : kind === "review" ? "endReviewed" : "endMoves", { count })}</span>
+          {!score && <span className="chip tabular">{t("endMistakes", { count: mistakes })}</span>}
         </div>
 
-        <p className="max-w-xs text-[15px] leading-relaxed text-fg-muted">{t("endReview")}</p>
+        <p className="max-w-xs text-[15px] leading-relaxed text-fg-muted">{score ? t(score.passed ? "endTestPassText" : "endTestFailText") : t("endReview")}</p>
       </div>
 
       <footer className="flex shrink-0 flex-col gap-2 px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))]">

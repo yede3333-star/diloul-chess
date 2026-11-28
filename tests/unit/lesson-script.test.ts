@@ -45,3 +45,19 @@ describe("lesson scripts (London)", () => {
     expect(branch?.title?.ar).toContain("branchTitle");
   });
 });
+
+describe('"this is easy for me" test', () => {
+  it("asks up to 10 distinct positions taught in the section, spread over it", async () => {
+    const { testScript, TEST_SIZE } = await import("@/lib/openings/lesson");
+    for (const section of course.sections) {
+      const s = testScript(tree, section.nodes, name, `test-${section.id}`)!;
+      expect(s.kind).toBe("test");
+      const q = s.test!.questions;
+      expect(q.length).toBeGreaterThan(0);
+      expect(q.length).toBeLessThanOrEqual(TEST_SIZE);
+      expect(new Set(q.map((x) => x.fen)).size).toBe(q.length);
+      for (const x of q) expect(() => new Chess(x.fen).move(x.san)).not.toThrow();
+      expect(s.test!.positions.length).toBeGreaterThanOrEqual(q.length);
+    }
+  });
+});
