@@ -50,8 +50,9 @@ type Props = {
   /**
    * Called after the player makes a legal move (after choosing a promotion piece).
    * Return `false` to reject it: the piece goes back, the board shakes and the phone vibrates.
+   * Return `"quiet"` to put the piece back without any error feedback (a good move, but not the one asked).
    */
-  onMove?: (move: BoardMove) => boolean | void;
+  onMove?: (move: BoardMove) => boolean | "quiet" | void;
   /** Called when a square is tapped (lesson steps like "tap every square the knight attacks"). */
   onSquareTap?: (square: Square) => void;
   lastMove?: [Square, Square];
@@ -219,7 +220,14 @@ export function Board({
         captured: !!result.captured,
         check: game.inCheck(),
       };
-      if (cb?.(move) === false) {
+      const verdict = cb?.(move);
+      if (verdict === "quiet") {
+        // Let the piece land for a moment, then slide it back.
+        if (snd) playSound("move");
+        window.setTimeout(() => apiRef.current?.set(configRef.current()), 450);
+        return;
+      }
+      if (verdict === false) {
         revert();
         return;
       }

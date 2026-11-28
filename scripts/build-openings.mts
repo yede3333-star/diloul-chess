@@ -64,6 +64,7 @@ type OpeningNode = {
   games?: number;
   eval?: number; // centipawns, White's point of view, after the move
   loss?: number; // player moves only: centipawns lost vs the engine's best move (0 = best)
+  alts?: string[]; // player moves only: other moves within 0.5 pawn of the best (accepted kindly in lessons)
   tier: Tier;
   name?: Bi;
   note?: Bi;
@@ -220,7 +221,10 @@ function makeNode(parentFen: string, san: string, ply: number, tier: Tier): Open
   };
 }
 
-async function chooseUserMove(fen: string, path: string, tier: Tier): Promise<{ san: string; eval: number; loss: number } | null> {
+/** Other moves the engine finds nearly as good (lessons accept them kindly, without counting a mistake). */
+const ALT_LOSS_CP = 50;
+
+async function chooseUserMove(fen: string, path: string, tier: Tier): Promise<{ san: string; eval: number; loss: number; alts: string[] } | null> {
   const forced = overrides.forced?.[path];
   const g = new Chess(fen);
   if (forced) {
@@ -228,7 +232,11 @@ async function chooseUserMove(fen: string, path: string, tier: Tier): Promise<{ 
     const m = after.move(forced);
     const best = (await lines(fen, 1))[0]?.cp ?? 0;
     const cp = await scoreAfter(after.fen());
-    return { san: m.san, eval: await evalWhiteAfter(after.fen()), loss: Math.max(0, best - cp) };
+    const alts = (await lines(fen, 5))
+      .filter((l) => best - l.cp <= ALT_LOSS_CP)
+      .map((l) => new Chess(fen).move(l.uci).san)
+      .filter((san) => san !== m.san);
+    return { san: m.san, eval: await evalWhiteAfter(after.fen()), loss: Math.max(0, best - cp), alts };
   }
   const engineLines = await lines(fen, 5);
   if (!engineLines.length) return null;
@@ -259,7 +267,11 @@ async function chooseUserMove(fen: string, path: string, tier: Tier): Promise<{ 
     prefer.map((p) => ok.find((c) => c.san === p && legal.has(p))).find(Boolean) ??
     ok.sort((a, b) => b.games - a.games || a.loss - b.loss)[0] ??
     [...candidates.values()].sort((a, b) => a.loss - b.loss)[0];
-  return { san: pick.san, eval: toWhite(pick.cp, fen), loss: Math.max(0, pick.loss) };
+  const alts = [...candidates.values()]
+    .filter((c) => c.san !== pick.san && c.loss <= ALT_LOSS_CP)
+    .sort((a, b) => a.loss - b.loss)
+    .map((c) => c.san);
+  return { san: pick.san, eval: toWhite(pick.cp, fen), loss: Math.max(0, pick.loss), alts };
 }
 
 async function expand(node: { fen: string; children: OpeningNode[]; ply: number }, path: string, userMoves: number, reach: number, tier: Tier) {
@@ -278,6 +290,7 @@ async function expand(node: { fen: string; children: OpeningNode[]; ply: number 
       child = makeNode(node.fen, choice.san, node.ply + 1, tier);
       child.eval = choice.eval;
       child.loss = choice.loss;
+      if (choice.alts.length) child.alts = choice.alts;
       node.children.push(child);
     }
     await descend(child, `${path} ${child.san}`.trim(), userMoves + 1, reach, tier);
@@ -334,8 +347,11 @@ for (const san of rootMoves) {
   const n = makeNode(cursor.fen, san, cursor.ply + 1, "start");
   n.eval = await evalWhiteAfter(n.fen);
   if (n.side === "user") {
-    const best = (await lines(cursor.fen, 1))[0]?.cp ?? 0;
+    const top = await lines(cursor.fen, 5);
+    const best = top[0]?.cp ?? 0;
     n.loss = Math.max(0, best - (await scoreAfter(n.fen)));
+    const alts = top.filter((l) => best - l.cp <= ALT_LOSS_CP).map((l) => new Chess(cursor.fen).move(l.uci).san).filter((s) => s !== n.san);
+    if (alts.length) n.alts = alts;
   }
   cursor.children.push(n);
   seen.set(fenKey(n.fen), n);

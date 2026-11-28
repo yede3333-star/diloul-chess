@@ -1,31 +1,29 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { buildCourse, pathKey } from "@/lib/openings/course";
+import { buildCourse, pathKey, SEGMENT_MOVES } from "@/lib/openings/course";
 import type { OpeningTree } from "@/lib/openings/types";
 
 const tree = JSON.parse(readFileSync("data/openings/london.json", "utf8")) as OpeningTree;
 const course = buildCourse(tree);
 const nodes = course.sections.flatMap((s) => s.nodes);
+const newMoves = (n: (typeof nodes)[number]) =>
+  n.units.flatMap((u) => u.line.path.map((m, i) => (i >= u.newFrom && i < u.end && m.side === "user" ? `${m.tier}|${pathKey(u.line.path, i + 1)}` : "")).filter(Boolean));
 
 describe("opening course (London)", () => {
   it("prints the course", () => {
     if (!process.env.SHOW) return;
-    for (const s of course.sections)
-      for (const n of s.nodes)
-        if (n.type === "lesson")
-          console.log(n.id, n.moves, "\n  " + n.lines.map((l) => `${pathKey(l.path)} [from ${l.from}, ${(l.reach * 100).toFixed(1)}%]`).join("\n  "));
+    for (const n of nodes) console.log(n.id, n.moves, n.units.map((u) => `${pathKey(u.line.path, u.end)} [new from ${u.newFrom}]`).join(" | "));
   });
 
-  it("alternates lesson and drill, with unique ids", () => {
-    nodes.forEach((n, i) => expect(n.type).toBe(i % 2 ? "drill" : "lesson"));
+  it("has unique ids, and every drill follows a lesson", () => {
     expect(new Set(nodes.map((n) => n.id)).size).toBe(nodes.length);
+    nodes.forEach((n, i) => n.type === "drill" && expect(nodes[i - 1].type).toBe("lesson"));
+    expect(nodes[0]).toMatchObject({ type: "lesson", rank: "start" });
   });
 
-  it("teaches every player move of the tree exactly in its rank", () => {
-    const taught = new Set<string>();
-    for (const n of nodes)
-      if (n.type === "lesson")
-        for (const l of n.lines) l.path.forEach((m, i) => i >= l.from && m.side === "user" && taught.add(`${m.tier}|${pathKey(l.path, i + 1)}`));
+  it("teaches every player move of the tree exactly once, in its rank", () => {
+    const taught = nodes.filter((n) => n.type === "lesson").flatMap(newMoves);
+    expect(new Set(taught).size).toBe(taught.length);
     const all = new Set<string>();
     const walk = (ns: OpeningTree["children"], prefix: string[]) =>
       ns.forEach((m) => {
@@ -34,12 +32,20 @@ describe("opening course (London)", () => {
         walk(m.children, p);
       });
     walk(tree.children, []);
-    expect(taught).toEqual(all);
+    expect(new Set(taught)).toEqual(all);
   });
 
-  it("starts with the main line", () => {
-    const first = nodes[0];
-    expect(first.rank).toBe("start");
-    expect(first.lines[0].from).toBe(0);
+  it("keeps lessons short: at most 4 new player moves", () => {
+    for (const n of nodes.filter((x) => x.type === "lesson")) expect(newMoves(n).length, n.id).toBeLessThanOrEqual(SEGMENT_MOVES);
+  });
+
+  it("a long line grows segment by segment, then gets its drill", () => {
+    const longLesson = nodes.find((n) => n.type === "lesson" && n.units.length === 1 && n.units[0].end < n.units[0].line.path.length);
+    expect(longLesson).toBeDefined();
+    const line = longLesson!.units[0].line;
+    const parts = nodes.filter((n) => n.units.some((u) => u.line === line && n.type === "lesson"));
+    for (let k = 1; k < parts.length; k++) expect(parts[k].units[0].newFrom).toBeGreaterThan(parts[k - 1].units[0].newFrom);
+    const drill = nodes.find((n) => n.type === "drill" && n.units.some((u) => u.line === line));
+    expect(drill!.units.find((u) => u.line === line)!.end).toBe(line.path.length);
   });
 });

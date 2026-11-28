@@ -1,19 +1,27 @@
 /**
- * An opening course built from its tree (SPEC §7.3): one or more sections per rank, each a path of
- * lesson → drill pairs. Pure functions: the server pages build the course and the lesson scripts,
- * the client only receives the result.
+ * An opening course built from its tree (SPEC §7.3), taught the way a player memorises a line:
  *
- * - A "line" is a path from the first move to a leaf of the tree pruned to a rank.
- * - A line is taught in the rank where its first new move appears; the part before is replayed.
- * - Lines are taught in tree order, the most played reply first, so a lesson stays on one branch.
- * - A lesson teaches about LESSON_NEW_MOVES new player moves; its drill replays the same lines
- *   from the start, from memory.
+ * - A "line" is a path from the first move to a leaf of the tree pruned to a rank. Its new part starts
+ *   at its first move not taught yet (in this rank or an earlier one).
+ * - One line at a time, in tree order (the most played reply first).
+ * - A long line is cut into segments of 3–4 new player moves. Each segment is a lesson: the line is
+ *   played from the first move up to the end of the segment, again and again until it is played
+ *   without a mistake. The next lesson adds the next segment to the same line.
+ * - Lines with few new moves (1–2) share a lesson, one after the other, never mixed.
+ * - When a lesson finishes one or more lines, a drill follows: the whole lines, from memory.
+ *
+ * Pure functions: the server builds the course and the scripts, the client gets the result.
  */
 import { RANK_KEYS, type RankKey } from "@/config/rank-keys";
 import type { OpeningNode, OpeningTree } from "./types";
 
-export const LESSON_NEW_MOVES = 5;
-export const SECTION_LESSONS = 4;
+/** New player moves per segment: 3–4. */
+export const SEGMENT_MOVES = 4;
+/** Short lines (this many new moves or fewer) can share a lesson. */
+const SHORT_LINE = 2;
+/** At most this many short lines in one lesson. */
+const GROUP_LINES = 3;
+export const SECTION_LESSONS = 5;
 
 export type CourseLine = {
   path: OpeningNode[];
@@ -22,13 +30,16 @@ export type CourseLine = {
   reach: number;
 };
 
+/** A line played from the first move up to `end` (exclusive); moves from `newFrom` on are taught. */
+export type CourseUnit = { line: CourseLine; end: number; newFrom: number };
+
 export type CourseNode = {
   /** e.g. "novice-2-l3" (rank, section, lesson number, l = lesson / d = drill). */
   id: string;
   type: "lesson" | "drill";
   rank: RankKey;
-  lines: CourseLine[];
-  /** New player moves taught (lesson), or player moves practised (drill). */
+  units: CourseUnit[];
+  /** New player moves taught (lesson), or player moves played from memory (drill). */
   moves: number;
 };
 
@@ -67,45 +78,82 @@ export const pathKey = (path: OpeningNode[], end = path.length) =>
     .map((n) => n.san)
     .join(" ");
 
+const userIndices = (path: OpeningNode[], from: number, end = path.length) => path.map((n, i) => (i >= from && i < end && n.side === "user" ? i : -1)).filter((i) => i >= 0);
+
+/** Cut a line's new part into segments of 3–4 player moves (balanced: 5 → 3+2, 6 → 3+3, 9 → 3+3+3). */
+export function segments(line: CourseLine): CourseUnit[] {
+  const users = userIndices(line.path, line.from);
+  const count = Math.max(1, Math.ceil(users.length / SEGMENT_MOVES));
+  const units: CourseUnit[] = [];
+  let start = 0;
+  for (let k = 0; k < count; k++) {
+    const size = Math.ceil((users.length - start) / (count - k));
+    const last = users[start + size - 1];
+    const isLast = k === count - 1;
+    // A segment ends after the opponent's reply to its last move, so the next one starts on a player move.
+    const end = isLast || last === undefined ? line.path.length : Math.min(line.path.length, last + 2);
+    units.push({ line, end, newFrom: k === 0 ? line.from : users[start] });
+    start += size;
+  }
+  return units;
+}
+
 export function buildCourse(tree: OpeningTree): Course {
   const sections: CourseSection[] = [];
   const top = rankIndex(tree.source.upTo);
+  // Moves already taught (by path): a line's new part starts at its first move not taught yet, so
+  // sibling lines share their common start and branch exactly where they leave the known line.
+  const taught = new Set<string>();
   for (let r = 0; r <= top; r++) {
     const rank = RANK_KEYS[r];
-    const lines: CourseLine[] = leafPaths(tree.children, r)
-      .map((path) => ({ path, from: path.findIndex((n) => n.tier === rank), reach: reachOf(path) }))
-      .filter((l) => l.from >= 0);
+    const lines: CourseLine[] = [];
+    for (const path of leafPaths(tree.children, r)) {
+      const from = path.findIndex((_, i) => !taught.has(pathKey(path, i + 1)));
+      if (from < 0) continue;
+      lines.push({ path, from, reach: reachOf(path) });
+      path.forEach((_, i) => taught.add(pathKey(path, i + 1)));
+    }
 
-    // Group lines into lessons of about LESSON_NEW_MOVES new player moves.
-    const lessons: { lines: CourseLine[]; moves: number }[] = [];
-    let current: { lines: CourseLine[]; seen: Set<string> } | null = null;
+    // Lessons: segments of long lines alone; short lines grouped (up to SEGMENT_MOVES new moves).
+    const lessons: { units: CourseUnit[]; completes: CourseLine[]; moves: number }[] = [];
+    let group: { units: CourseUnit[]; completes: CourseLine[]; moves: number } | null = null;
+    const flush = () => {
+      if (group) lessons.push(group);
+      group = null;
+    };
     for (const line of lines) {
-      if (!current) current = { lines: [], seen: new Set() };
-      current.lines.push(line);
-      line.path.forEach((n, i) => i >= line.from && n.side === "user" && current!.seen.add(pathKey(line.path, i + 1)));
-      if (current.seen.size >= LESSON_NEW_MOVES) {
-        lessons.push({ lines: current.lines, moves: current.seen.size });
-        current = null;
+      const fresh = userIndices(line.path, line.from).length;
+      // Only another opponent reply at the end, nothing new to play: nothing to memorise.
+      if (fresh === 0) continue;
+      if (fresh <= SHORT_LINE) {
+        if (group && (group.moves + fresh > SEGMENT_MOVES || group.units.length >= GROUP_LINES)) flush();
+        group ??= { units: [], completes: [], moves: 0 };
+        group.units.push({ line, end: line.path.length, newFrom: line.from });
+        group.completes.push(line);
+        group.moves += fresh;
+        continue;
       }
+      flush();
+      const segs = segments(line);
+      segs.forEach((unit, k) =>
+        lessons.push({ units: [unit], completes: k === segs.length - 1 ? [line] : [], moves: userIndices(line.path, unit.newFrom, unit.end).length }),
+      );
     }
-    if (current) {
-      // A small remainder joins the previous lesson rather than making a tiny one.
-      const prev = lessons[lessons.length - 1];
-      if (prev && current.seen.size < 3) {
-        prev.lines.push(...current.lines);
-        prev.moves += current.seen.size;
-      } else lessons.push({ lines: current.lines, moves: current.seen.size });
-    }
+    flush();
 
+    let n = 0;
     for (let s = 0; s * SECTION_LESSONS < lessons.length; s++) {
       const index = s + 1;
       const nodes: CourseNode[] = [];
-      lessons.slice(s * SECTION_LESSONS, (s + 1) * SECTION_LESSONS).forEach((lesson, k) => {
-        const n = s * SECTION_LESSONS + k + 1;
-        const drilled = new Set(lesson.lines.flatMap((l) => l.path.map((node, i) => (node.side === "user" ? pathKey(l.path, i + 1) : "")).filter(Boolean)));
-        nodes.push({ id: `${rank}-${index}-l${n}`, type: "lesson", rank, lines: lesson.lines, moves: lesson.moves });
-        nodes.push({ id: `${rank}-${index}-d${n}`, type: "drill", rank, lines: lesson.lines, moves: drilled.size });
-      });
+      for (const lesson of lessons.slice(s * SECTION_LESSONS, (s + 1) * SECTION_LESSONS)) {
+        n++;
+        nodes.push({ id: `${rank}-${index}-l${n}`, type: "lesson", rank, units: lesson.units, moves: lesson.moves });
+        if (lesson.completes.length) {
+          const units = lesson.completes.map((line) => ({ line, end: line.path.length, newFrom: line.path.length }));
+          const moves = lesson.completes.reduce((sum, l) => sum + userIndices(l.path, 0).length, 0);
+          nodes.push({ id: `${rank}-${index}-d${n}`, type: "drill", rank, units, moves });
+        }
+      }
       sections.push({ id: `${rank}-${index}`, rank, index, nodes });
     }
   }

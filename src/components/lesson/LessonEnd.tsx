@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { Mascot } from "@/components/brand/Mascot";
 import { playSound } from "@/lib/sound/sounds";
-import { starsFor } from "./stars";
 
 /** End of a lesson (SPEC §6.4): stars from mistakes, a short summary and "Next". */
 export function LessonEnd({
@@ -13,6 +12,7 @@ export function LessonEnd({
   kind,
   count,
   mistakes,
+  stars,
   nextLabel,
   onNext,
   onRetry,
@@ -22,12 +22,12 @@ export function LessonEnd({
   /** New moves (lesson) or positions played from memory (drill). */
   count: number;
   mistakes: number;
+  stars: number;
   nextLabel: string;
   onNext: () => void;
   onRetry: () => void;
 }) {
   const t = useTranslations("lesson");
-  const stars = starsFor(mistakes);
 
   // One soft chime once the stars have popped.
   useEffect(() => {

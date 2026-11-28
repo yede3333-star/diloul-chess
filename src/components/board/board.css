@@ -98,7 +98,7 @@
 .dboard .cg-wrap coords {
   z-index: 3;
   opacity: 1;
-  font: 700 max(7px, 2.3cqi) / 1 var(--ff-mono, ui-monospace), monospace;
+  font: 800 max(9px, 2.9cqi) / 1 var(--ff-mono, ui-monospace), monospace;
 }
 
 /* Inset enough to stay clear of the rounded corners (a8 and h1) at any board size. */
@@ -132,12 +132,12 @@
 /* White at the bottom: a1 is dark, so odd coordinates sit on dark squares. Reversed for black. */
 .dboard .cg-wrap coords:not(.black) coord:nth-child(odd),
 .dboard .cg-wrap coords.black coord:nth-child(even) {
-  color: var(--board-light);
+  color: var(--coord-on-dark);
 }
 
 .dboard .cg-wrap coords:not(.black) coord:nth-child(even),
 .dboard .cg-wrap coords.black coord:nth-child(odd) {
-  color: var(--board-dark);
+  color: var(--coord-on-light);
 }
 
 /* wrong move: shake */

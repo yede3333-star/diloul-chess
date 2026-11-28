@@ -13,7 +13,7 @@ async function move(page: Page, from: string, to: string) {
   await tap(page, to);
 }
 
-test("guest learns the first London lesson, then its drill opens", async ({ page }) => {
+test("guest learns the first London segment: arrow first, then from memory until a clean pass", async ({ page }) => {
   await page.goto("/ar/onboarding");
   await page.getByRole("button", { name: "التالي" }).click();
   await page.getByRole("radio", { name: /حوالي 1200/ }).click();
@@ -28,36 +28,57 @@ test("guest learns the first London lesson, then its drill opens", async ({ page
   await page.locator("a:visible", { hasText: "ابدأ الدرس الأول" }).click();
   await page.waitForURL("**/ar/openings/london/start-1-l1");
 
-  // Three intro slides, then the moves (shown by the arrow in a lesson).
   const lesson = page.locator(".lesson");
-  for (const label of ["التالي", "التالي", "ابدأ"]) await lesson.getByRole("button", { name: label }).click();
-  const phase = (p: string) => expect(page.locator(`.lesson[data-phase="${p}"]`)).toBeVisible({ timeout: 8000 });
-  for (const [from, to] of [
+  // The state settles after each move (the opponent answers after a short pause).
+  const at = async (...phases: string[]) => {
+    await page.waitForTimeout(900);
+    await expect(page.locator(phases.map((p) => `.lesson[data-phase="${p}"]`).join(", "))).toBeVisible({ timeout: 8000 });
+  };
+  const line: [string, string][] = [
     ["d2", "d4"],
     ["c1", "f4"],
     ["e2", "e3"],
-    ["g1", "f3"],
-    ["c2", "c3"],
-    ["b1", "d2"],
-  ]) {
-    await phase("move");
-    await expect(lesson.getByText("دورك: العب النقلة المشار إليها")).toBeVisible();
-    await move(page, from, to);
-    // Important moves show why they are played, then wait for "متابعة".
-    await expect(page.locator('.lesson:is([data-phase="read"], [data-phase="busy"], [data-phase="end"])')).toBeVisible();
-    if (await page.locator('.lesson[data-phase="read"]').isVisible()) await lesson.getByRole("button", { name: "متابعة" }).click();
-  }
-  // The line may end with a short explanation.
-  await expect(page.locator('.lesson:is([data-phase="info"], [data-phase="end"])')).toBeVisible({ timeout: 8000 });
-  if (await page.locator('.lesson[data-phase="info"]').isVisible()) await lesson.getByRole("button", { name: "التالي" }).click();
+  ];
+  const playLine = async () => {
+    for (const [from, to] of line) {
+      await at("move");
+      await move(page, from, to);
+      await at("move", "read", "gate");
+      if (await page.locator('.lesson[data-phase="read"]').isVisible()) await lesson.getByRole("button", { name: "متابعة" }).click();
+    }
+  };
+
+  // Three intro slides, then the first pass: new moves shown by the arrow, the player moves every piece.
+  for (const label of ["التالي", "التالي", "ابدأ"]) await lesson.getByRole("button", { name: label }).click();
+  await at("move");
+  await expect(lesson.getByText("دورك: العب النقلة المشار إليها")).toBeVisible();
+  await playLine();
+
+  // Then again from the first move, from memory, until a pass without mistakes.
+  await at("gate");
+  await expect(lesson.getByText("مرة أخرى من الذاكرة")).toBeVisible();
+  await lesson.getByRole("button", { name: "ابدأ" }).click();
+  await at("move");
+  // A good move that is not this line's: said kindly, not a mistake.
+  await move(page, "d2", "d4");
+  await at("move");
+  await move(page, "g1", "f3");
+  await expect(lesson.getByText("نقلة جيدة")).toBeVisible();
+  await at("move"); // the knight slides back
+  await move(page, "c1", "f4");
+  await at("move");
+  await move(page, "e2", "e3");
+  await at("gate");
+  await expect(lesson.getByText("جولة بلا خطأ!")).toBeVisible();
+  await lesson.getByRole("button", { name: "متابعة" }).click();
 
   await expect(lesson.getByRole("heading", { name: "أحسنت! أنهيت الدرس" })).toBeVisible();
   await expect(lesson.getByText("بلا أخطاء")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 
-  // Saved on this device: the path continues with the drill.
-  await lesson.getByRole("button", { name: "التالي: تمرين" }).click();
-  await page.waitForURL("**/ar/openings/london/start-1-d1");
+  // Saved on this device: the path continues with the next segment of the same line.
+  await lesson.getByRole("button", { name: "متابعة" }).click();
+  await page.waitForURL("**/ar/openings/london/start-1-l2");
   await page.goto("/ar/openings/london");
-  await expect(page.locator("a:visible", { hasText: "تابع" })).toHaveAttribute("href", "/ar/openings/london/start-1-d1");
+  await expect(page.locator("a:visible", { hasText: "تابع" })).toHaveAttribute("href", "/ar/openings/london/start-1-l2");
 });

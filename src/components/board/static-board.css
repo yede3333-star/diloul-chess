@@ -58,11 +58,11 @@
 }
 
 .sboard .on-light {
-  color: var(--board-dark);
+  color: var(--coord-on-light);
 }
 
 .sboard .on-dark {
-  color: var(--board-light);
+  color: var(--coord-on-dark);
 }
 
 .sboard .sb-arrows {

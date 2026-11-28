@@ -15,6 +15,8 @@ export type OpeningNode = {
   eval?: number;
   /** Player moves: centipawns lost vs the engine's best move. */
   loss?: number;
+  /** Player moves: other moves within 0.5 pawn of the best, accepted kindly in lessons. */
+  alts?: string[];
   tier: RankKey;
   name?: Bi;
   note?: Bi;

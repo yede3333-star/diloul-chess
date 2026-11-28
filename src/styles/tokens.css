@@ -202,6 +202,8 @@
   --board-dest: rgb(27 31 51 / 0.28);
   --board-arrow: #2f9e86;
   --board-arrow-alt: #4a74c9;
+  --coord-on-light: #8b6a3c;
+  --coord-on-dark: #5b4428;
 }
 
 [data-board="wood"] {
@@ -212,6 +214,8 @@
   --board-dest: rgb(20 85 30 / 0.4);
   --board-arrow: #3c9c5a;
   --board-arrow-alt: #4a7fd0;
+  --coord-on-light: #7a4d2b;
+  --coord-on-dark: #f3dcb8;
 }
 
 [data-board="night"] {
@@ -222,6 +226,8 @@
   --board-dest: rgb(17 21 42 / 0.35);
   --board-arrow: #e2a84e;
   --board-arrow-alt: #45bdb4;
+  --coord-on-light: #4b5680;
+  --coord-on-dark: #e6e9f3;
 }
 
 [data-board="green"] {
@@ -232,6 +238,8 @@
   --board-dest: rgb(20 60 20 / 0.35);
   --board-arrow: #2f6fb3;
   --board-arrow-alt: #c98a17;
+  --coord-on-light: #55723d;
+  --coord-on-dark: #f4f7e6;
 }
 
 /* ---------- fonts (next/font sets --font-kufi, --font-naskh-sans, --font-latin on <html>) ---------- */

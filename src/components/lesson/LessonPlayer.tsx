@@ -3,30 +3,47 @@
 import "./lesson.css";
 
 import { Chess, type Square } from "chess.js";
-import { BookOpen, Volume2, VolumeX, X } from "lucide-react";
+import { Volume2, VolumeX, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Board, type BoardMove, type BoardShape, type SquareMark } from "@/components/board/Board";
 import { CoachBubble, type CoachTone } from "@/components/coach/CoachBubble";
 import { BackArrow } from "@/components/ui/icons";
 import { useRouter } from "@/i18n/navigation";
+import { fenKey } from "@/lib/openings/types";
 import { playSound } from "@/lib/sound/sounds";
 import { useSoundOn } from "@/lib/sound/useSoundOn";
 import { LessonEnd } from "./LessonEnd";
-import { starsFor } from "./stars";
-import type { LessonScript, LessonStep } from "./types";
+import type { LessonResult, LessonScript, Mistake } from "./types";
 
 type View = { fen: string; lastMove?: [Square, Square] };
-type Feedback = { tone: CoachTone; title: string; text?: string };
+type Bubble = { title?: string; text: string; tone: CoachTone };
 type Badge = { square: Square; ok: boolean; key: number };
+/** A pause between two parts, with one button. */
+type Gate = Bubble & { label: string; go: () => void };
 
-/** Delay before the opponent answers a correct move, then before the next explanation. */
-const REPLY_DELAY = 850;
-const NEXT_DELAY = 600;
-/** Time between two replayed moves. */
-const REPLAY_STEP = 420;
+/** The opponent answers after this pause, then its piece slides. */
+const OPPONENT_DELAY = 500;
+/** Short pause after a correct move before the next one. */
+const AFTER_MOVE = 250;
+const START = new Chess().fen();
+const MAX_FIXES = 5;
 
-const viewOf = (s: LessonStep): View => ({ fen: s.fen, lastMove: s.kind === "replay" ? undefined : s.lastMove });
+/** The position before ply `k` of a line. */
+function fenBefore(plies: { san: string }[], k: number) {
+  const game = new Chess();
+  plies.slice(0, k).forEach((p) => game.move(p.san));
+  return game.fen();
+}
+
+/** The move, or null if it is not legal there (never throws while drawing). */
+function moveOf(fen: string, san: string) {
+  try {
+    return new Chess(fen).move(san);
+  } catch {
+    return null;
+  }
+}
 
 function soundFor(game: Chess, captured: boolean) {
   playSound(game.inCheck() ? "check" : captured ? "capture" : "move");
@@ -34,42 +51,58 @@ function soundFor(game: Chess, captured: boolean) {
 
 /**
  * The lesson player (SPEC §6.4): one screen, never scrolls.
- * Top: close, thin progress bar, sound. Then the board, the mascot's bubble and one button,
- * kept together near the thumb.
+ * Intro slides, then earlier mistakes to fix, then each line (unit) played from the first move until
+ * a pass without mistakes; the player makes every one of their moves, the opponent's moves play by
+ * themselves. Mistakes stay on the same move (hint, then arrow) and are played again at the end.
  */
 export function LessonPlayer({
   script,
+  warmup = [],
   exitHref = "/learn/openings",
   nextHref,
   nextLabel,
   onComplete,
 }: {
   script: LessonScript;
+  /** Earlier mistakes of this opening to play again first. */
+  warmup?: Mistake[];
   exitHref?: string;
-  /** Where "Next" leads on the end screen (default: exitHref). */
   nextHref?: string;
   nextLabel?: string;
-  onComplete?: (result: { stars: number; mistakes: number }) => void;
+  onComplete?: (result: LessonResult) => void;
 }) {
   const t = useTranslations("lesson");
   const locale = useLocale() as "ar" | "fr";
   const router = useRouter();
-  const steps = script.steps;
-  const learn = script.mode === "learn";
+  const { slides, units } = script;
+  const opp = script.orientation === "white" ? "black" : "white";
 
-  const [i, setI] = useState(0);
-  const [view, setView] = useState<View>(() => (script.startFen ? { fen: script.startFen } : viewOf(steps[0])));
-  const [busy, setBusy] = useState(false); // moves playing by themselves
-  const [waitNext, setWaitNext] = useState(false); // a correct move's explanation is shown
+  type Stage = "slide" | "warm" | "play" | "gate" | "fix" | "end";
+  const [stage, setStage] = useState<Stage>(slides.length ? "slide" : "play");
+  const [slide, setSlide] = useState(0);
+  const [u, setU] = useState(0);
+  const [pass, setPass] = useState(1);
+  const [ply, setPly] = useState(0);
+  const [fixes, setFixes] = useState<Mistake[]>([]);
+  const [fixI, setFixI] = useState(0);
+  const [gate, setGate] = useState<Gate | null>(null);
+
+  const [view, setView] = useState<View>({ fen: slides.length ? START : START });
+  const [busy, setBusy] = useState(false);
+  const [waitNext, setWaitNext] = useState(false);
   const [wrongHere, setWrongHere] = useState(0);
-  const [mistakes, setMistakes] = useState(0);
-  const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [softShown, setSoftShown] = useState(false);
+  const [feedback, setFeedback] = useState<Bubble | null>(null);
   const [badge, setBadge] = useState<Badge | null>(null);
   const [sound, setSound] = useSoundOn();
   const [quit, setQuit] = useState(false);
-  const [run, setRun] = useState(0);
+  const [result, setResult] = useState<LessonResult | null>(null);
 
-  // Timers of the current step only: entering another step cancels them.
+  // Bookkeeping that the handlers read synchronously.
+  const passMistakes = useRef(0);
+  const unitMastered = useRef<boolean[]>([]);
+  const missed = useRef(new Map<string, Mistake>());
+  const fixed = useRef<Mistake[]>([]);
   const timers = useRef<number[]>([]);
   const later = useCallback((fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
@@ -80,214 +113,346 @@ export function LessonPlayer({
   };
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  const done = i >= steps.length;
-  const step = done ? undefined : steps[i];
+  // Read by the flow functions below, which may run later from timers.
+  const mistakesRef = useRef(0);
+  const passRef = useRef(1);
 
-  // `enter` calls itself (an automatic replay goes on to the next step) through this ref.
-  const enterRef = useRef<(n: number) => void>(() => {});
-  const enter = useCallback(
-    (n: number) => {
-      timers.current.forEach(clearTimeout);
-      timers.current = [];
-      setI(n);
-      setBusy(false);
-      setWaitNext(false);
-      setWrongHere(0);
-      setFeedback(null);
-      setBadge(null);
-      const s = steps[n];
-      if (!s) return;
-      setView(viewOf(s));
-      if (s.kind !== "replay") return;
-      // Replay: the moves play by themselves, one after the other.
-      setBusy(true);
-      const game = new Chess(s.fen);
-      s.moves.forEach((san, k) => {
-        later(
-          () => {
-            const m = game.move(san);
-            setView({ fen: game.fen(), lastMove: [m.from, m.to] });
-            soundFor(game, !!m.captured);
-          },
-          (k + 1) * REPLAY_STEP,
-        );
-      });
-      later(
-        () => {
-          setBusy(false);
-          if (s.auto) enterRef.current(n + 1);
-        },
-        (s.moves.length + 1) * REPLAY_STEP,
-      );
-    },
-    [steps, later],
-  );
-  useEffect(() => {
-    enterRef.current = enter;
-  }, [enter]);
+  const unit = units[u];
+  const current = stage === "play" ? unit?.plies[ply] : undefined;
+  const learnMove = !!current?.isNew && pass === 1;
 
-  // Start: the first slide's pieces slide in from the start position; a replay starts playing.
-  // Only if the player is still on the first step (a fast tap on "Next" must not be undone).
-  const iRef = useRef(i);
-  useEffect(() => {
-    iRef.current = i;
-  }, [i]);
-  useEffect(() => {
-    const id = window.setTimeout(() => iRef.current === 0 && enter(0), script.startFen ? 450 : 30);
-    return () => clearTimeout(id);
-  }, [run, enter, script.startFen]);
-
-  // Report the result once, when the end screen appears.
-  const reported = useRef(false);
-  useEffect(() => {
-    if (!done || reported.current) return;
-    reported.current = true;
-    onComplete?.({ stars: starsFor(mistakes), mistakes });
-  }, [done, mistakes, onComplete]);
-
-  const restart = () => {
-    clearTimers();
-    reported.current = false;
-    setMistakes(0);
-    setI(0);
-    setView(script.startFen ? { fen: script.startFen } : viewOf(steps[0]));
-    setRun((r) => r + 1);
-  };
-
-  /** After a correct move: the opponent replies by itself, then the next step. */
-  const continueAfter = (fenAfter: string, reply?: string) => {
-    setBusy(true);
+  // The lesson flow. Plain functions: they only read props, refs and state setters, so calling an
+  // older copy from a timer is safe.
+  function resetMoveState() {
+    setWrongHere(0);
+    setSoftShown(false);
+    setFeedback(null);
     setWaitNext(false);
-    if (!reply) {
-      later(() => enter(i + 1), NEXT_DELAY);
+  }
+
+  /** Plays the line from ply `k`: the opponent's moves by themselves, then waits for the player. */
+  function runFrom(unitIndex: number, k: number, fen: string) {
+    const plies = units[unitIndex].plies;
+    if (k >= plies.length) {
+      setBusy(false);
+      finishPass(unitIndex);
       return;
     }
+    setPly(k);
+    if (plies[k].side === "user") {
+      setBusy(false);
+      return;
+    }
+    setBusy(true);
     later(() => {
-      const game = new Chess(fenAfter);
-      const r = game.move(reply);
+      const game = new Chess(fen);
+      const m = game.move(plies[k].san);
+      setView({ fen: game.fen(), lastMove: [m.from, m.to] });
       setBadge(null);
-      setView({ fen: game.fen(), lastMove: [r.from, r.to] });
-      soundFor(game, !!r.captured);
-      later(() => enter(i + 1), NEXT_DELAY);
-    }, 250);
+      soundFor(game, !!m.captured);
+      runFrom(unitIndex, k + 1, game.fen());
+    }, OPPONENT_DELAY);
+  }
+
+  function startPass(unitIndex: number, n: number) {
+    clearTimers();
+    setStage("play");
+    setGate(null);
+    setU(unitIndex);
+    setPass(n);
+    passRef.current = n;
+    setPly(0);
+    resetMoveState();
+    setBadge(null);
+    passMistakes.current = 0;
+    setView({ fen: START });
+    runFrom(unitIndex, 0, START);
+  }
+
+  function finish() {
+    const allMastered = units.every((_, k) => unitMastered.current[k]);
+    const total = mistakesRef.current;
+    const stars = script.kind === "drill" ? (total === 0 ? 3 : total <= 2 ? 2 : 1) : allMastered ? (total <= 2 ? 3 : 2) : 1;
+    const res: LessonResult = { stars, mistakes: total, missed: [...missed.current.values()], fixed: fixed.current };
+    setResult(res);
+    setStage("end");
+    onComplete?.(res);
+  }
+
+  function startFixes(list: Mistake[], warm: boolean) {
+    clearTimers();
+    setFixes(list);
+    setFixI(0);
+    setGate(null);
+    resetMoveState();
+    setStage(warm ? "warm" : "fix");
+    setView({ fen: list[0].fen, lastMove: list[0].lastMove });
+  }
+
+  function afterUnits() {
+    const list = [...missed.current.values()].slice(0, MAX_FIXES);
+    if (list.length) startFixes(list, false);
+    else finish();
+  }
+
+  function openDrillGate(unitIndex: number, n: number) {
+    setStage("gate");
+    setGate({ title: t("drillTitle"), text: t("drillText", { n, max: units[unitIndex].maxPasses }), tone: "default", label: t("start"), go: () => startPass(unitIndex, n) });
+  }
+
+  function startUnit(unitIndex: number) {
+    if (units[unitIndex].learn) startPass(unitIndex, 1);
+    else openDrillGate(unitIndex, 1);
+  }
+
+  function nextUnit(unitIndex: number) {
+    if (unitIndex + 1 < units.length) startUnit(unitIndex + 1);
+    else afterUnits();
+  }
+
+  /** End of a pass: say what happens next. */
+  function finishPass(unitIndex: number) {
+    const un = units[unitIndex];
+    const n = passRef.current;
+    const clean = passMistakes.current === 0;
+    const decide = () => {
+      if (!un.learn) {
+        unitMastered.current[unitIndex] = clean && unitMastered.current[unitIndex] !== false;
+        if (n < un.maxPasses) return openDrillGate(unitIndex, n + 1);
+        return nextUnit(unitIndex);
+      }
+      setStage("gate");
+      if (clean && n >= un.minPasses) {
+        unitMastered.current[unitIndex] = true;
+        playSound("success");
+        setGate({ title: t("cleanTitle"), text: t("cleanText"), tone: "success", label: t("continue"), go: () => nextUnit(unitIndex) });
+      } else if (n < un.maxPasses) {
+        setGate({ title: t("againTitle"), text: t("againText", { n: n + 1, max: un.maxPasses }), tone: "default", label: t("start"), go: () => startPass(unitIndex, n + 1) });
+      } else {
+        setGate({ title: t("limitTitle"), text: t("limitText"), tone: "default", label: t("continue"), go: () => nextUnit(unitIndex) });
+      }
+    };
+    // Something to say about the line itself, once, after the learning pass.
+    if (un.learn && n === 1 && un.end) {
+      setStage("gate");
+      setGate({ text: un.end[locale], tone: "default", label: t("continue"), go: decide });
+    } else decide();
+  }
+
+  /** After the slides (or at once): earlier mistakes, then the first unit. */
+  function begin() {
+    if (warmup.length) startFixes(warmup.slice(0, MAX_FIXES), true);
+    else startUnit(0);
+  }
+
+  // Start: the first slide's pieces slide in from the start position; otherwise begin at once.
+  // Cancelled as soon as the player moves on (a fast tap on "Next" must not be undone).
+  const started = useRef(false);
+  const startTimer = useRef<number | undefined>(undefined);
+  const beginRef = useRef(begin);
+  useEffect(() => {
+    beginRef.current = begin;
+  });
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    startTimer.current = window.setTimeout(() => (slides.length ? setView({ fen: slides[0].fen }) : beginRef.current()), slides.length ? 450 : 30);
+    return () => {
+      window.clearTimeout(startTimer.current);
+      started.current = false;
+    };
+  }, [slides]);
+
+  const goSlide = (n: number) => {
+    window.clearTimeout(startTimer.current);
+    if (n >= slides.length) return begin();
+    setSlide(n);
+    setView({ fen: slides[n].fen });
   };
 
-  const onMove = (move: BoardMove) => {
-    if (step?.kind !== "move" || busy || waitNext) return false;
-    if (step.expect.includes(move.san)) {
-      const praise = t(`praise${(1 + Math.floor(Math.random() * 3)) as 1 | 2 | 3}`);
-      setView({ fen: move.fenAfter, lastMove: [move.from, move.to] });
-      setBadge({ square: move.to, ok: true, key: Date.now() });
-      later(() => playSound("success"), 160);
-      if (step.after) {
-        // An important move: say why, and wait for the player to read it.
-        setFeedback({ tone: "success", title: praise, text: step.after[locale] });
-        setWaitNext(true);
+  const countMistake = (m: Mistake) => {
+    passMistakes.current++;
+    mistakesRef.current++;
+    if (!missed.current.has(fenKey(m.fen))) missed.current.set(fenKey(m.fen), m);
+  };
+
+  const onMove = (move: BoardMove): boolean | "quiet" | void => {
+    // Fixing earlier mistakes: one position each.
+    if (stage === "warm" || stage === "fix") {
+      const m = fixes[fixI];
+      if (!m || busy) return false;
+      if (move.san === m.san) {
+        setView({ fen: move.fenAfter, lastMove: [move.from, move.to] });
+        setBadge({ square: move.to, ok: true, key: Date.now() });
+        playSound("success");
+        if (stage === "warm" && wrongHere === 0) fixed.current.push(m);
+        setBusy(true);
+        later(() => {
+          setBusy(false);
+          resetMoveState();
+          setBadge(null);
+          if (fixI + 1 < fixes.length) {
+            setFixI(fixI + 1);
+            setView({ fen: fixes[fixI + 1].fen, lastMove: fixes[fixI + 1].lastMove });
+          } else if (stage === "warm") startUnit(0);
+          else finish();
+        }, 700);
         return;
       }
-      setFeedback({ tone: "success", title: praise });
+      setWrongHere((n) => n + 1);
+      setBadge({ square: move.to, ok: false, key: Date.now() });
+      setFeedback({ tone: "danger", title: t("wrongTitle"), text: wrongHere + 1 >= 2 ? t("followArrow") : "" });
+      return false;
+    }
+
+    if (stage !== "play" || !current || current.side !== "user" || busy || waitNext) return false;
+    const expected = current.san;
+    if (move.san === expected) {
+      setView({ fen: move.fenAfter, lastMove: [move.from, move.to] });
+      setBadge({ square: move.to, ok: true, key: Date.now() });
+      if (learnMove) {
+        later(() => playSound("success"), 160);
+        const praise = t(`praise${(1 + Math.floor(Math.random() * 3)) as 1 | 2 | 3}`);
+        if (current.after) {
+          // An important move: say why, and wait for the player to read it.
+          setFeedback({ tone: "success", title: praise, text: current.after[locale] });
+          setWaitNext(true);
+          return;
+        }
+        setFeedback({ tone: "success", title: praise, text: "" });
+      }
       setBusy(true);
-      later(() => continueAfter(move.fenAfter, step.reply), REPLY_DELAY - 250);
+      later(() => {
+        resetMoveState();
+        runFrom(u, ply + 1, move.fenAfter);
+      }, AFTER_MOVE);
       return;
     }
-    // Wrong: the board puts the piece back, shakes and buzzes; a ✗ marks the square tried.
+    // A good move, just not the one of this line: say so kindly, put the piece back, no mistake.
+    if (current.soft?.includes(move.san)) {
+      setSoftShown(true);
+      setFeedback({ tone: "hint", title: t("softTitle"), text: t("softText", { san: expected }) });
+      return "quiet";
+    }
+    // Wrong: the piece goes back on the same move; hint first, then the arrow.
     const n = wrongHere + 1;
     setWrongHere(n);
-    setMistakes((m) => m + 1);
+    const before = new Chess(move.fenBefore);
+    const history = view.lastMove;
+    countMistake({ fen: before.fen(), san: expected, lastMove: history });
     const key = Date.now();
     setBadge({ square: move.to, ok: false, key });
     later(() => setBadge((b) => (b?.key === key ? null : b)), 900);
-    setFeedback({ tone: "danger", title: t("wrongTitle"), text: learn || n >= 2 ? t("followArrow") : step.hint[locale] });
+    setFeedback({ tone: "danger", title: t("wrongTitle"), text: learnMove || n >= 2 ? t("followArrow") : (current.hint?.[locale] ?? "") });
     return false;
   };
 
   const showHint = () => {
-    if (step?.kind !== "move" || wrongHere >= 2) return;
+    if (wrongHere >= 2) return;
     setWrongHere(2);
-    setMistakes((m) => m + 1); // a hint counts like a mistake for the stars
+    if (stage === "play" && current) countMistake({ fen: view.fen, san: current.san, lastMove: view.lastMove });
     setFeedback({ tone: "hint", title: t("hintTitle"), text: t("followArrow") });
   };
 
-  // The move to play: shown at once when learning; from memory in practice (arrow after two mistakes or a hint).
+  const continueAfterNote = () => {
+    setWaitNext(false);
+    setBusy(true);
+    later(() => {
+      resetMoveState();
+      runFrom(u, ply + 1, view.fen);
+    }, AFTER_MOVE);
+  };
+
+  // Arrow and highlighted squares for the move to play.
   let shapes: BoardShape[] = [];
   let marks: Partial<Record<Square, SquareMark>> | undefined;
-  if (step && (step.kind === "slide" || step.kind === "info")) shapes = step.shapes ?? [];
-  if (step?.kind === "move" && (learn || wrongHere >= 2) && !busy && !waitNext) {
-    const m = new Chess(step.fen).move(step.expect[0]);
-    shapes = [{ from: m.from, to: m.to, tone: "best" }];
-    if (learn) marks = { [m.from]: "marked-soft", [m.to]: "marked-soft" };
+  const fixMove = stage === "warm" || stage === "fix" ? fixes[fixI] : undefined;
+  if (stage === "slide") shapes = slides[slide]?.shapes ?? [];
+  const target = stage === "play" && current?.side === "user" && !busy && !waitNext ? { fen: fenBefore(unit.plies, ply), san: current.san } : fixMove && !busy ? { fen: fixMove.fen, san: fixMove.san } : null;
+  if (target && (learnMove || wrongHere >= 2 || softShown)) {
+    const m = moveOf(target.fen, target.san);
+    if (m) {
+      shapes = [{ from: m.from, to: m.to, tone: "best" }];
+      if (learnMove) marks = { [m.from]: "marked-soft", [m.to]: "marked-soft" };
+    }
   }
 
   // Slides can be flipped with a swipe (mirrored in RTL).
   const swipe = useRef<number | null>(null);
   const onPointerDown = (e: PointerEvent) => {
-    swipe.current = step?.kind === "slide" ? e.clientX : null;
+    swipe.current = stage === "slide" ? e.clientX : null;
   };
   const onPointerUp = (e: PointerEvent) => {
     if (swipe.current === null) return;
     const dx = (e.clientX - swipe.current) * (locale === "ar" ? 1 : -1);
     swipe.current = null;
     if (Math.abs(dx) < 50) return;
-    if (dx > 0) enter(i + 1);
-    else if (i > 0 && steps[i - 1].kind === "slide") enter(i - 1);
+    if (dx > 0) goSlide(slide + 1);
+    else if (slide > 0) goSlide(slide - 1);
   };
 
-  const progress = done ? 1 : (i + (busy || waitNext ? 0.6 : 0)) / steps.length;
-  const canGoBack = step?.kind === "slide" && i > 0;
-  const isLastSlide = step?.kind === "slide" && steps[i + 1]?.kind !== "slide";
+  // Progress: slides, then units (each about two passes), then the fixes.
+  const parts = slides.length + units.length + 1;
+  const unitFrac = unit ? Math.min(0.95, (pass - 1 + ply / Math.max(1, unit.plies.length)) / unit.minPasses) : 0;
+  const progress =
+    stage === "end" ? 1 : stage === "slide" ? slide / parts : stage === "warm" ? slides.length / parts : stage === "fix" ? (parts - 1 + fixI / Math.max(1, fixes.length)) / parts : (slides.length + u + unitFrac) / parts;
 
-  // Bubble content: feedback first, otherwise the step's own text.
-  const bubble: { title?: string; text: string; tone: CoachTone } | null = feedback
-    ? { title: feedback.title, text: feedback.text ?? "", tone: feedback.tone }
-    : step?.kind === "slide"
-      ? { title: step.title[locale], text: step.text[locale], tone: "default" }
-      : step?.kind === "move"
-        ? { text: step.prompt[locale], tone: "default" }
-        : step
-          ? { text: step.text[locale], tone: "default" }
-          : null;
+  // The coach's words.
+  let bubble: Bubble | null = null;
+  if (stage === "slide") bubble = { title: slides[slide].title[locale], text: slides[slide].text[locale], tone: "default" };
+  else if (stage === "gate" && gate) bubble = gate;
+  else if (feedback) bubble = feedback;
+  else if (stage === "warm" || stage === "fix") bubble = { title: t(stage === "warm" ? "warmTitle" : "fixTitle"), text: t(stage === "warm" ? "warmText" : "fixText"), tone: "default" };
+  else if (stage === "play" && current?.side === "user") {
+    if (learnMove && current.prompt) bubble = { title: current.title?.[locale], text: current.prompt[locale], tone: "default" };
+    else {
+      const prev = ply > 0 ? unit.plies[ply - 1] : undefined;
+      bubble = { text: prev ? t("memMove", { opp, reply: prev.san }) : t("memFirst"), tone: "default" };
+    }
+  }
 
-  // One footer slot, always the same height, so nothing moves between steps.
+  // One footer slot, always the same height, so nothing moves.
+  const quiet = (text = "") => <p className="flex min-h-14 flex-1 items-center justify-center text-center text-[15px] font-semibold text-fg-muted">{text}</p>;
   let footer: ReactNode;
-  if (step?.kind === "move" && waitNext) {
+  if (stage === "slide") {
     footer = (
-      <button type="button" className="btn btn-primary btn-lg flex-1" onClick={() => continueAfter(view.fen, step.reply)}>
+      <button type="button" className="btn btn-primary btn-lg flex-1" onClick={() => goSlide(slide + 1)}>
+        {slide === slides.length - 1 ? t("start") : t("next")}
+      </button>
+    );
+  } else if (stage === "gate" && gate) {
+    footer = (
+      <button type="button" className="btn btn-primary btn-lg flex-1" onClick={gate.go}>
+        {gate.label}
+      </button>
+    );
+  } else if (waitNext) {
+    footer = (
+      <button type="button" className="btn btn-primary btn-lg flex-1" onClick={continueAfterNote}>
         {t("continue")}
       </button>
     );
-  } else if (step?.kind === "move" && learn) {
-    footer = <p className="flex min-h-14 flex-1 items-center justify-center text-center text-[15px] font-semibold text-fg-muted">{t("yourTurn")}</p>;
-  } else if (step?.kind === "move") {
+  } else if (learnMove) {
+    footer = quiet(t("yourTurn"));
+  } else if ((stage === "play" && current?.side === "user") || stage === "warm" || stage === "fix") {
     footer = (
       <button type="button" className="btn btn-secondary btn-lg flex-1" disabled={busy || wrongHere >= 2} onClick={showHint}>
         {t("hint")}
       </button>
     );
-  } else if (step?.kind === "replay" && step.auto) {
-    footer = <p className="min-h-14 flex-1" aria-hidden="true" />;
-  } else {
-    footer = (
-      <button type="button" className="btn btn-primary btn-lg flex-1" disabled={busy} onClick={() => enter(i + 1)}>
-        {isLastSlide ? t("start") : t("next")}
-      </button>
-    );
-  }
+  } else footer = quiet();
 
   const exit = () => router.push(exitHref);
+  const phase = stage === "end" ? "end" : stage === "gate" ? "gate" : stage === "slide" ? "slide" : busy ? "busy" : waitNext ? "read" : "move";
 
   return (
-    <div
-      className="lesson fixed inset-0 flex flex-col overflow-hidden bg-bg"
-      // For tests: whose turn it is ("move" = the board waits for the player).
-      data-step={i}
-      data-phase={done ? "end" : busy ? "busy" : waitNext ? "read" : step?.kind}
-    >
+    <div className="lesson fixed inset-0 flex flex-col overflow-hidden bg-bg" data-phase={phase} data-pass={pass} data-unit={u}>
       <header className="flex h-14 shrink-0 items-center gap-1 px-1.5">
         <button
           type="button"
           className="grid size-11 shrink-0 place-items-center rounded-full text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
           aria-label={t("close")}
-          onClick={() => (i > 0 && !done ? setQuit(true) : exit())}
+          onClick={() => (stage !== "slide" && stage !== "end" ? setQuit(true) : exit())}
         >
           <X className="size-6" strokeWidth={2.5} aria-hidden="true" />
         </button>
@@ -312,71 +477,62 @@ export function LessonPlayer({
         </button>
       </header>
 
-      {done ? (
+      {stage === "end" && result ? (
         <LessonEnd
           title={script.title[locale]}
           kind={script.kind}
           count={script.count}
-          mistakes={mistakes}
+          mistakes={result.mistakes}
+          stars={result.stars}
           nextLabel={nextLabel ?? t("continue")}
-          onRetry={restart}
+          onRetry={() => window.location.reload()}
           onNext={() => router.push(nextHref ?? exitHref)}
         />
       ) : (
         <>
-          {/* Board, bubble and button stay together at the bottom, within thumb reach. Spare height on tall
-              screens goes above the board; on short screens the board shrinks (square: min(width, height)). */}
-          <div className="flex min-h-0 flex-1 flex-col">
-            <div className="lesson-spare-top px-4">
-              <p className="lesson-topic flex items-center gap-2 pt-1 font-heading font-bold text-fg-muted">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-on-accent">
-                  <BookOpen className="size-4" aria-hidden="true" />
-                </span>
-                <span className="truncate">{script.title[locale]}</span>
-              </p>
-            </div>
-            <div className="lesson-stage relative min-h-0" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
-              <div className="absolute inset-0 grid place-items-center">
-                <div className="lesson-board relative">
-                  <Board
-                    fen={view.fen}
-                    lastMove={view.lastMove}
-                    orientation={script.orientation}
-                    interactive={step?.kind === "move" && !busy && !waitNext ? script.orientation : false}
-                    onMove={onMove}
-                    shapes={shapes}
-                    marks={marks}
-                    sounds={sound}
-                    animationMs={320}
-                  />
-                  {badge && <SquareBadge key={badge.key} square={badge.square} ok={badge.ok} orientation={script.orientation} />}
-                </div>
+          {/* Board right under the bar, the bubble right under the board, then the button.
+              Spare height on tall screens goes below the button; on short screens the board shrinks. */}
+          <div className="lesson-stage relative min-h-0" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
+            <div className="absolute inset-0 grid place-items-center">
+              <div className="lesson-board relative">
+                <Board
+                  fen={view.fen}
+                  lastMove={view.lastMove}
+                  orientation={script.orientation}
+                  interactive={phase === "move" && stage !== "slide" ? script.orientation : false}
+                  onMove={onMove}
+                  shapes={shapes}
+                  marks={marks}
+                  sounds={sound}
+                  animationMs={320}
+                />
+                {badge && <SquareBadge key={badge.key} square={badge.square} ok={badge.ok} orientation={script.orientation} />}
               </div>
             </div>
-
-            <div className="lesson-coach flex shrink-0 flex-col px-4 pt-3">
-              {bubble && (
-                <CoachBubble
-                  key={`${i}-${feedback?.title ?? ""}-${feedback?.text ?? ""}`}
-                  title={bubble.title}
-                  text={bubble.text}
-                  tone={bubble.tone}
-                  mascotSize={44}
-                  compact={bubble.text.length + (bubble.title?.length ?? 0) > (locale === "ar" ? 120 : 150)}
-                />
-              )}
-            </div>
-            <div className="lesson-spare-bottom" />
           </div>
 
-          <footer className="flex shrink-0 gap-3 px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))]">
-            {canGoBack && (
-              <button type="button" className="btn btn-secondary btn-lg w-14 shrink-0 !px-0" aria-label={t("back")} onClick={() => enter(i - 1)}>
+          <div className="lesson-coach flex shrink-0 flex-col px-4 pt-3">
+            {bubble && (
+              <CoachBubble
+                key={`${stage}-${slide}-${u}-${pass}-${ply}-${fixI}-${bubble.title ?? ""}-${bubble.text}`}
+                title={bubble.title}
+                text={bubble.text}
+                tone={bubble.tone}
+                mascotSize={44}
+                compact={bubble.text.length + (bubble.title?.length ?? 0) > (locale === "ar" ? 120 : 150)}
+              />
+            )}
+          </div>
+
+          <footer className="flex shrink-0 gap-3 px-4 pt-2 pb-[max(16px,env(safe-area-inset-bottom))]">
+            {stage === "slide" && slide > 0 && (
+              <button type="button" className="btn btn-secondary btn-lg w-14 shrink-0 !px-0" aria-label={t("back")} onClick={() => goSlide(slide - 1)}>
                 <BackArrow />
               </button>
             )}
             {footer}
           </footer>
+          <div className="lesson-spare" />
         </>
       )}
 

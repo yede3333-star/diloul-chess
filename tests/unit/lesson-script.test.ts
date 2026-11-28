@@ -10,41 +10,38 @@ const course = buildCourse(tree);
 const nodes = course.sections.flatMap((s) => s.nodes);
 const tpl: Tpl = (key, vars) => ({ ar: `${key} ${JSON.stringify(vars ?? {})}`, fr: key });
 const name = { ar: "لندن", fr: "Londres" };
+const scripts = nodes.map((n, i) => nodeScript(tree, n, name, tpl, i === 0));
 
 describe("lesson scripts (London)", () => {
-  it("chains every step: each position follows from the previous step's moves", () => {
-    for (const node of nodes) {
-      const script = nodeScript(tree, course, node, name, tpl, node === nodes[0]);
-      let fen: string | null = null;
-      for (const step of script.steps) {
-        if (step.kind === "slide") continue;
-        if (fen && step.kind !== "replay") expect(step.fen, `${node.id}`).toBe(fen);
-        const game = new Chess(step.fen);
-        if (step.kind === "replay") step.moves.forEach((m) => game.move(m));
-        if (step.kind === "move") {
-          game.move(step.expect[0]);
-          if (step.reply) game.move(step.reply);
+  it("every unit is a legal line from the start position", () => {
+    for (const s of scripts)
+      for (const unit of s.units) {
+        const game = new Chess();
+        for (const p of unit.plies) {
+          if (p.side === "user") for (const soft of p.soft ?? []) expect(() => new Chess(game.fen()).move(soft), `${s.id} ${soft}`).not.toThrow();
+          if (p.side === "user") expect(p.soft ?? []).not.toContain(p.san);
+          game.move(p.san);
         }
-        fen = game.fen();
       }
-    }
   });
 
-  it("lessons teach with the arrow, drills from memory from the first move", () => {
-    const lesson = nodeScript(tree, course, nodes[0], name, tpl, true);
-    expect(lesson.mode).toBe("learn");
-    expect(lesson.steps.filter((s) => s.kind === "slide")).toHaveLength(3);
-    const drill = nodeScript(tree, course, nodes[1], name, tpl, false);
-    expect(drill.mode).toBe("practice");
-    expect(drill.steps[0]).toMatchObject({ kind: "replay", auto: false, moves: [] });
-    expect(drill.steps.every((s) => s.kind !== "move" || !s.after)).toBe(true);
+  it("lessons repeat until a clean pass (2 to 4), drills twice from memory", () => {
+    for (const s of scripts)
+      for (const unit of s.units) expect([unit.learn, unit.minPasses, unit.maxPasses]).toEqual(s.kind === "lesson" ? [true, 2, 4] : [false, 2, 2]);
   });
 
-  it("prints a lesson's moves", () => {
-    const id = process.env.SHOW;
-    if (!id) return;
-    const node = nodes.find((n) => n.id === id)!;
-    const script = nodeScript(tree, course, node, name, tpl, false);
-    for (const s of script.steps) console.log(s.kind, s.kind === "move" ? `${s.expect[0]} ${s.reply ?? ""} after=${!!s.after}` : "");
+  it("only new moves carry a prompt; old moves are played from memory", () => {
+    for (const s of scripts)
+      for (const unit of s.units)
+        for (const p of unit.plies) {
+          if (p.isNew) expect(p.prompt, s.id).toBeDefined();
+          else expect(p.prompt).toBeUndefined();
+        }
+  });
+
+  it("the first lesson opens with the intro slides; a new branch is announced", () => {
+    expect(scripts[0].slides).toHaveLength(3);
+    const branch = scripts.flatMap((s) => s.units.flatMap((u) => u.plies)).find((p) => p.title);
+    expect(branch?.title?.ar).toContain("branchTitle");
   });
 });

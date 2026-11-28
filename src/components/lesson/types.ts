@@ -3,50 +3,65 @@ import type { BoardShape } from "@/components/board/Board";
 import type { Bi } from "@/lib/openings/types";
 
 /**
- * A lesson is a list of short steps, one screen each (SPEC §6.4).
- * Steps are plain data, so a server page can build them and pass them to the client player.
+ * A lesson (SPEC §6.4, adapted to how a line is memorised):
+ * intro slides, then one unit at a time. A unit is a line played from the first move; the player
+ * makes every one of their own moves, the opponent's moves play by themselves. A unit is replayed
+ * from the start until a pass without mistakes (between `minPasses` and `maxPasses`).
+ * Everything is plain data, built on the server.
  */
-export type LessonStep =
-  /** Intro slide: a title and one or two sentences over an illustrative position. */
-  | { kind: "slide"; fen: string; lastMove?: [Square, Square]; title: Bi; text: Bi; shapes?: BoardShape[] }
-  /** A short explanation over the current position, then "Next". */
-  | { kind: "info"; fen: string; lastMove?: [Square, Square]; text: Bi; shapes?: BoardShape[] }
-  /**
-   * Moves played by themselves from `fen` (back to the position where something new starts).
-   * `auto`: go on by itself when done; otherwise wait for "Next" (start of a drill line).
-   */
-  | { kind: "replay"; fen: string; moves: string[]; text: Bi; auto: boolean }
-  /**
-   * The player must play one of `expect` (SAN). Then the opponent plays `reply` (SAN) by itself.
-   * `hint` is shown after the first wrong move in practice; after two, the solution arrow appears.
-   * `after`: why the move is played, shown once it is played; the lesson waits for "Next".
-   */
-  | {
-      kind: "move";
-      fen: string;
-      lastMove?: [Square, Square];
-      prompt: Bi;
-      hint: Bi;
-      expect: string[];
-      reply?: string;
-      after?: Bi;
-    };
+
+/** Intro slide: a title and one or two sentences over an illustrative position. */
+export type Slide = { fen: string; title: Bi; text: Bi; shapes?: BoardShape[] };
+
+/** One half-move of a unit's line. */
+export type Ply = {
+  san: string;
+  side: "user" | "opponent";
+  /** Player move taught in this lesson: shown with the arrow in the learning pass. */
+  isNew?: boolean;
+  /** Learning pass, before a new player move (why / what the opponent did). */
+  prompt?: Bi;
+  /** Bold first line before the move, e.g. at a branching point. */
+  title?: Bi;
+  /** Learning pass, once a new move is played: why it is played. The lesson waits for "Continue". */
+  after?: Bi;
+  /** Said after a first mistake on this move (e.g. "Move a bishop."). */
+  hint?: Bi;
+  /** Other good moves here: answered kindly ("good move, but in this line…"), never a mistake. */
+  soft?: string[];
+};
+
+export type LessonUnit = {
+  plies: Ply[];
+  /** The first pass shows the new moves with the arrow (lesson); otherwise all from memory (drill). */
+  learn: boolean;
+  minPasses: number;
+  maxPasses: number;
+  /** Shown once the line is played in the learning pass (a transposition, the last reply's idea). */
+  end?: Bi;
+};
+
+/** A position where the player went wrong, to be played again correctly. */
+export type Mistake = { fen: string; san: string; lastMove?: [Square, Square] };
 
 export type LessonScript = {
   id: string;
-  /** "lesson": new moves; "drill": the same lines from memory. Changes the end screen. */
+  /** "lesson": new moves; "drill": whole lines from memory. */
   kind: "lesson" | "drill";
-  /**
-   * "learn": the player sees the line for the first time, so the move is shown at once (arrow and
-   * highlighted squares) and there is no hint button.
-   * "practice" (drill, review): played from memory; a hint button, and the arrow after two mistakes.
-   */
-  mode: "learn" | "practice";
   title: Bi;
   orientation: "white" | "black";
-  /** Position shown before the first step, so the first slide's pieces slide into place. */
-  startFen?: string;
-  steps: LessonStep[];
-  /** New moves taught (lesson) or positions played from memory (drill), for the end screen. */
+  slides: Slide[];
+  units: LessonUnit[];
+  /** New moves taught (lesson) or moves played from memory (drill), for the end screen. */
   count: number;
+};
+
+/** What the lesson reports when it ends. */
+export type LessonResult = {
+  stars: number;
+  mistakes: number;
+  /** Positions missed in this lesson (they come back later). */
+  missed: Mistake[];
+  /** Earlier mistakes played correctly at the start of this lesson. */
+  fixed: Mistake[];
 };

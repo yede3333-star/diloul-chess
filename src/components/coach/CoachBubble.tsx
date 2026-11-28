@@ -1,7 +1,9 @@
 "use client";
 
 import { Check, Lightbulb, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useLocale } from "next-intl";
+import { useEffect, useMemo, useState } from "react";
+import { MoveText, plainText, tokenize } from "@/components/chess/MoveText";
 import { Mascot } from "@/components/brand/Mascot";
 
 export type CoachTone = "default" | "success" | "danger" | "hint";
@@ -41,19 +43,24 @@ export function CoachBubble({
   className?: string;
 }) {
   const look = TONE[tone];
+  const locale = useLocale() as "ar" | "fr";
+  // Moves in the text are drawn with their piece; `plain` drives the word-by-word reveal.
+  const tokens = useMemo(() => tokenize(text, locale), [text, locale]);
+  const titleTokens = useMemo(() => (title ? tokenize(title, locale) : []), [title, locale]);
+  const plain = useMemo(() => tokens.map((t) => t.text).join(""), [tokens]);
   const Icon = tone === "success" ? Check : tone === "danger" ? X : tone === "hint" ? Lightbulb : null;
-  const [shown, setShown] = useState(animate ? 0 : text.length);
+  const [shown, setShown] = useState(animate ? 0 : Infinity);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!animate || reduced) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- show the full text when animation is off
-      setShown(text.length);
+      setShown(Infinity);
       return;
     }
     setShown(0);
     // Reveal word by word: smoother for Arabic, whose letters join.
-    const words = text.split(/(\s+)/);
+    const words = plain.split(/(\s+)/);
     let i = 0;
     let count = 0;
     const id = window.setInterval(() => {
@@ -63,7 +70,7 @@ export function CoachBubble({
       if (i >= words.length) window.clearInterval(id);
     }, speed * 3);
     return () => window.clearInterval(id);
-  }, [text, animate, speed]);
+  }, [plain, animate, speed]);
 
   return (
     <div className={`flex items-end gap-3 ${className}`}>
@@ -81,14 +88,20 @@ export function CoachBubble({
         {title && (
           <p className={`flex items-center gap-1.5 font-heading text-base font-extrabold leading-snug ${look.title}`}>
             {Icon && <Icon className="size-[1.1em] shrink-0" strokeWidth={3} aria-hidden="true" />}
-            {title}
+            <span>
+              <MoveText tokens={titleTokens} />
+            </span>
           </p>
         )}
-        <p className="sr-only">{text}</p>
+        <p className="sr-only">{plainText(text)}</p>
         {/* The full text reserves the space (invisible), the revealed part is drawn on top: no layout jump. */}
         <p aria-hidden="true" className="relative">
-          <span className="invisible">{text}</span>
-          <span className="absolute inset-0">{text.slice(0, shown)}</span>
+          <span className="invisible">
+            <MoveText tokens={tokens} />
+          </span>
+          <span className="absolute inset-0">
+            <MoveText tokens={tokens} shown={shown} />
+          </span>
         </p>
       </div>
     </div>

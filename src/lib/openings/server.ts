@@ -55,6 +55,6 @@ export async function lessonFor(id: string, nodeId: string): Promise<{ def: Open
   if (!loaded) return null;
   const found = findNode(loaded.course, nodeId);
   if (!found) return null;
-  const script = nodeScript(loaded.tree, loaded.course, found.node, loaded.def.name, lessonTpl, found.first);
+  const script = nodeScript(loaded.tree, found.node, loaded.def.name, lessonTpl, found.first);
   return { def: loaded.def, script, nextId: found.next?.id };
 }

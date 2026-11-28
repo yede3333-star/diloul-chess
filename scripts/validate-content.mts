@@ -35,6 +35,7 @@ type OpeningNode = {
   name?: Bi;
   note?: Bi;
   tags?: string[];
+  alts?: string[];
   children: OpeningNode[];
 };
 type OpeningFile = {
@@ -115,6 +116,14 @@ function checkOpening(file: string) {
         const seen = userMoveAt.get(key);
         if (seen && seen.uci !== uci) errors.push(where(`${here}: transposition conflict, ${seen.path} plays ${seen.uci} in the same position`));
         else if (!seen) userMoveAt.set(key, { uci, path: here });
+      }
+      for (const alt of node.alts ?? []) {
+        try {
+          new Chess(parentFen).move(alt);
+        } catch {
+          errors.push(where(`${here}: alternative "${alt}" is not legal`));
+        }
+        if (alt === node.san) errors.push(where(`${here}: alternative repeats the line move`));
       }
       if (!Array.isArray(node.children)) errors.push(where(`${here}: missing children array`));
       else walk(game.fen(), node.children, here, node.ply);

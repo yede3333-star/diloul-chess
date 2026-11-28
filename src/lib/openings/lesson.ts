@@ -4,23 +4,20 @@
  */
 import { Chess, type Square } from "chess.js";
 import type { BoardShape } from "@/components/board/Board";
-import type { LessonScript, LessonStep } from "@/components/lesson/types";
-import type { Course, CourseLine, CourseNode } from "./course";
-import type { Bi, OpeningNode, OpeningTree } from "./types";
+import type { LessonScript, LessonUnit, Ply, Slide } from "@/components/lesson/types";
+import type { CourseNode, CourseUnit } from "./course";
+import { fenKey, type Bi, type OpeningNode, type OpeningTree } from "./types";
 
 export type GenKey =
-  | "replayLine"
-  | "drillStart"
-  | "drillNext"
   | "firstMove"
   | "replyMain"
   | "replyOther"
   | "replyRare"
   | "trap"
   | "continue"
+  | "branchTitle"
+  | "branchMove"
   | "transposition"
-  | "drillFirst"
-  | "drillMove"
   | "hintPiece"
   | "hintCastle"
   | "lessonTitle"
@@ -28,21 +25,6 @@ export type GenKey =
 
 /** Message lookup in both languages (lessonGen namespace). A Bi value is used in its own language. */
 export type Tpl = (key: GenKey, vars?: Record<string, string | number | Bi>) => Bi;
-
-const START = new Chess().fen();
-
-/** Positions along a path: fens[i] is the position before path[i]; last moves for highlighting. */
-function positions(path: OpeningNode[]) {
-  const game = new Chess();
-  const fens = [game.fen()];
-  const last: ([Square, Square] | undefined)[] = [undefined];
-  for (const n of path) {
-    const m = game.move(n.san);
-    fens.push(game.fen());
-    last.push([m.from, m.to]);
-  }
-  return { fens, last };
-}
 
 /** "d4", "f3e5:best" → a board shape. */
 export function parseShape(s: string): BoardShape {
@@ -56,82 +38,98 @@ function hintFor(fen: string, san: string, tpl: Tpl): Bi {
   return tpl("hintPiece", { piece: m.piece });
 }
 
-/** What the coach says before a player move in a lesson. */
-function promptFor(prev: OpeningNode | undefined, node: OpeningNode, opp: string, tpl: Tpl): Bi {
-  if (!prev) return tpl("firstMove", { san: node.san });
-  if (prev.note) return prev.note;
-  const vars = { reply: prev.san, san: node.san, opp };
-  if (prev.tags?.includes("trap")) return tpl("trap", vars);
-  if (prev.freq === undefined) return tpl("continue", vars);
-  if (prev.freq >= 0.35) return tpl("replyMain", vars);
-  if (prev.freq < 0.12) return tpl("replyRare", vars);
-  return tpl("replyOther", vars);
-}
-
-function lessonSteps(line: CourseLine, opp: string, tpl: Tpl, practice: boolean, firstLine: boolean): LessonStep[] {
-  const { path } = line;
-  const { fens, last } = positions(path);
-  const steps: LessonStep[] = [];
-
-  // Where the player starts playing: in a lesson, the first new move (the opponent's new reply is
-  // replayed with the rest); in a drill, the very beginning.
-  let start = practice ? 0 : line.from;
-  if (path[start]?.side === "opponent") start++;
-  const replay = path.slice(0, start).map((n) => n.san);
-  if (practice) steps.push({ kind: "replay", fen: START, moves: replay, text: tpl(firstLine ? "drillStart" : "drillNext"), auto: false });
-  else if (replay.length) steps.push({ kind: "replay", fen: START, moves: replay, text: tpl("replayLine"), auto: true });
-
-  for (let i = start; i < path.length; i++) {
-    const node = path[i];
-    if (node.side !== "user") continue;
-    const prev = i > 0 ? path[i - 1] : undefined;
-    const reply = path[i + 1];
-    steps.push({
-      kind: "move",
-      fen: fens[i],
-      lastMove: last[i],
-      expect: [node.san],
-      reply: reply?.san,
-      prompt: practice ? (prev ? tpl("drillMove", { reply: prev.san, opp }) : tpl("drillFirst")) : promptFor(prev, node, opp, tpl),
-      hint: hintFor(fens[i], node.san, tpl),
-      after: practice ? undefined : node.note,
+/** Positions reached right after one of the player's moves anywhere in the tree (move orders). */
+function repertoirePositions(tree: OpeningTree): Set<string> {
+  const set = new Set<string>();
+  const walk = (nodes: OpeningNode[]) =>
+    nodes.forEach((n) => {
+      if (n.side === "user") set.add(fenKey(n.fen));
+      walk(n.children);
     });
-  }
-
-  // The line ends on the opponent's move: say something about it if there is something to say.
-  const end = path[path.length - 1];
-  if (!practice && end.side === "opponent" && end.tags?.includes("transposition"))
-    steps.push({ kind: "info", fen: fens[path.length], lastMove: last[path.length], text: tpl("transposition") });
-  else if (!practice && end.side === "opponent" && end.note) steps.push({ kind: "info", fen: fens[path.length], lastMove: last[path.length], text: end.note });
-  return steps;
+  walk(tree.children);
+  return set;
 }
 
-export function nodeScript(tree: OpeningTree, course: Course, node: CourseNode, name: Bi, tpl: Tpl, withIntro: boolean): LessonScript {
-  const practice = node.type === "drill";
+/** Other moves accepted kindly here: the engine's near-best moves, and moves that reach a repertoire position. */
+function softMoves(fen: string, node: OpeningNode, repertoire: Set<string>): string[] {
+  const soft = new Set(node.alts ?? []);
+  const game = new Chess(fen);
+  for (const m of game.moves({ verbose: true })) if (m.san !== node.san && repertoire.has(fenKey(m.after))) soft.add(m.san);
+  soft.delete(node.san);
+  return [...soft];
+}
+
+/** The coach's words before a new player move, in the learning pass. */
+function promptFor(path: OpeningNode[], i: number, unit: CourseUnit, opp: string, tpl: Tpl): { prompt: Bi; title?: Bi } {
+  const node = path[i];
+  const prev = i > 0 ? path[i - 1] : undefined;
+  if (!prev) return { prompt: tpl("firstMove", { san: node.san }) };
+  // The opponent's first new move of a line that leaves a known line: say it is another reply.
+  const branching = i - 1 === unit.line.from && unit.line.from > 0 && prev.side === "opponent";
+  if (branching) return { title: tpl("branchTitle", { opp, reply: prev.san }), prompt: prev.note ?? tpl("branchMove", { san: node.san }) };
+  if (prev.note) return { prompt: prev.note };
+  const vars = { reply: prev.san, san: node.san, opp };
+  if (prev.tags?.includes("trap")) return { prompt: tpl("trap", vars) };
+  if (prev.freq === undefined) return { prompt: tpl("continue", vars) };
+  if (prev.freq >= 0.35) return { prompt: tpl("replyMain", vars) };
+  if (prev.freq < 0.12) return { prompt: tpl("replyRare", vars) };
+  return { prompt: tpl("replyOther", vars) };
+}
+
+function unitScript(unit: CourseUnit, learn: boolean, opp: string, repertoire: Set<string>, tpl: Tpl): LessonUnit {
+  const path = unit.line.path.slice(0, unit.end);
+  const game = new Chess();
+  const plies: Ply[] = path.map((node, i) => {
+    const fen = game.fen();
+    game.move(node.san);
+    if (node.side === "opponent") return { san: node.san, side: "opponent" };
+    const isNew = learn && i >= unit.newFrom;
+    return {
+      san: node.san,
+      side: "user",
+      isNew: isNew || undefined,
+      ...(isNew ? promptFor(path, i, unit, opp, tpl) : {}),
+      after: isNew ? node.note : undefined,
+      hint: hintFor(fen, node.san, tpl),
+      soft: softMoves(fen, node, repertoire),
+    };
+  });
+
+  // In the learning pass, something to say once the line is played.
+  const last = path[path.length - 1];
+  let end: Bi | undefined;
+  if (learn && unit.end === unit.line.path.length && path.length - 1 >= unit.newFrom) {
+    if (last.tags?.includes("transposition")) end = tpl("transposition");
+    else if (last.side === "opponent" && last.note) end = last.note;
+  }
+  return learn ? { plies, learn, minPasses: 2, maxPasses: 4, end } : { plies, learn, minPasses: 2, maxPasses: 2 };
+}
+
+export function nodeScript(tree: OpeningTree, node: CourseNode, name: Bi, tpl: Tpl, withIntro: boolean, courseId = tree.id): LessonScript {
+  const drill = node.type === "drill";
   const opp = tree.color === "white" ? "black" : "white";
   const number = Number(node.id.split("-").pop()!.slice(1));
-  const steps: LessonStep[] = [];
+  const repertoire = repertoirePositions(tree);
 
-  if (withIntro && !practice && tree.intro)
-    for (const slide of tree.intro) {
-      const game = new Chess();
-      slide.moves
-        .split(" ")
-        .filter(Boolean)
-        .forEach((san) => game.move(san));
-      steps.push({ kind: "slide", fen: game.fen(), title: slide.title, text: slide.text, shapes: (slide.shapes ?? []).map(parseShape) });
-    }
-
-  node.lines.forEach((line, k) => steps.push(...lessonSteps(line, opp, tpl, practice, k === 0)));
+  const slides: Slide[] =
+    withIntro && !drill && tree.intro
+      ? tree.intro.map((slide) => {
+          const game = new Chess();
+          slide.moves
+            .split(" ")
+            .filter(Boolean)
+            .forEach((san) => game.move(san));
+          return { fen: game.fen(), title: slide.title, text: slide.text, shapes: (slide.shapes ?? []).map(parseShape) };
+        })
+      : [];
 
   return {
-    id: `${course.id}:${node.id}`,
-    kind: practice ? "drill" : "lesson",
-    mode: practice ? "practice" : "learn",
-    title: tpl(practice ? "drillTitle" : "lessonTitle", { name, n: number }),
+    id: `${courseId}:${node.id}`,
+    kind: drill ? "drill" : "lesson",
+    title: tpl(drill ? "drillTitle" : "lessonTitle", { name, n: number }),
     orientation: tree.color,
-    startFen: withIntro && !practice && tree.intro ? START : undefined,
-    steps,
+    slides,
+    units: node.units.map((u) => unitScript(u, !drill, opp, repertoire, tpl)),
     count: node.moves,
   };
 }
