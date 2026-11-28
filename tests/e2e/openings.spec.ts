@@ -81,3 +81,62 @@ test("guest learns the first London segment: arrow first, then from memory until
   await page.goto("/ar/openings/london");
   await expect(page.locator("a:visible", { hasText: "تابع" })).toHaveAttribute("href", "/ar/openings/london/start-1-l2");
 });
+
+test("a learned line comes back for review a few days later (FSRS), played from the first move", async ({ page }) => {
+  const day0 = new Date("2026-12-01T09:00:00Z");
+  await page.clock.install({ time: day0 });
+  await page.goto("/ar/onboarding");
+  await page.getByRole("button", { name: "التالي" }).click();
+  await page.getByRole("radio", { name: /حوالي 1200/ }).click();
+  await page.getByRole("button", { name: "التالي" }).click();
+  await page.locator("#lichess").fill("tester_2");
+  await page.getByRole("button", { name: "ابدأ التعلّم" }).click();
+  await page.waitForURL("**/ar/learn/**");
+
+  const lesson = page.locator(".lesson");
+  const at = async (...phases: string[]) => {
+    await page.waitForTimeout(900);
+    await expect(page.locator(phases.map((p) => `.lesson[data-phase="${p}"]`).join(", "))).toBeVisible({ timeout: 8000 });
+  };
+  const playLine = async () => {
+    for (const [from, to] of [["d2", "d4"], ["c1", "f4"], ["e2", "e3"]] as const) {
+      await at("move");
+      await move(page, from, to);
+      await at("move", "read", "gate", "end");
+      if (await page.locator('.lesson[data-phase="read"]').isVisible()) await lesson.getByRole("button", { name: "متابعة" }).click();
+    }
+  };
+
+  // Day 0: the first lesson (arrow pass, then a clean pass from memory).
+  await page.goto("/ar/openings/london/start-1-l1");
+  for (const label of ["التالي", "التالي", "ابدأ"]) await lesson.getByRole("button", { name: label }).click();
+  await playLine();
+  await at("gate");
+  await lesson.getByRole("button", { name: "ابدأ" }).click();
+  await playLine();
+  await at("gate");
+  await lesson.getByRole("button", { name: "متابعة" }).click();
+  await expect(lesson.getByRole("heading", { name: "أحسنت! أنهيت الدرس" })).toBeVisible();
+
+  // Nothing to review on the same day.
+  await page.goto("/ar/openings/london");
+  await expect(page.locator("a:visible", { hasText: /^راجع/ })).toHaveCount(0);
+
+  // Five days later: the three positions are due; a review node and button appear.
+  await page.clock.setSystemTime(new Date(day0.getTime() + 5 * 86_400_000));
+  await page.reload();
+  const cta = page.locator("a:visible", { hasText: "راجع (3)" });
+  await expect(cta).toBeVisible();
+  await cta.click();
+  await page.waitForURL("**/ar/openings/london/review");
+  await at("gate");
+  await expect(lesson.getByText("الخط 1 من 1").first()).toBeVisible();
+  await lesson.getByRole("button", { name: "ابدأ" }).click();
+  await playLine();
+  await expect(lesson.getByRole("heading", { name: "أحسنت! أنهيت المراجعة" })).toBeVisible();
+  await expect(lesson.getByText("راجعت 3 مواقف").first()).toBeVisible();
+
+  // Reviewed: nothing due any more.
+  await page.goto("/ar/openings/london");
+  await expect(page.locator("a:visible", { hasText: /^راجع/ })).toHaveCount(0);
+});

@@ -39,7 +39,7 @@ function hintFor(fen: string, san: string, tpl: Tpl): Bi {
 }
 
 /** Positions reached right after one of the player's moves anywhere in the tree (move orders). */
-function repertoirePositions(tree: OpeningTree): Set<string> {
+export function repertoirePositions(tree: OpeningTree): Set<string> {
   const set = new Set<string>();
   const walk = (nodes: OpeningNode[]) =>
     nodes.forEach((n) => {
@@ -51,7 +51,7 @@ function repertoirePositions(tree: OpeningTree): Set<string> {
 }
 
 /** Other moves accepted kindly here: the engine's near-best moves, and moves that reach a repertoire position. */
-function softMoves(fen: string, node: OpeningNode, repertoire: Set<string>): string[] {
+export function softMoves(fen: string, node: OpeningNode, repertoire: Set<string>): string[] {
   const soft = new Set(node.alts ?? []);
   const game = new Chess(fen);
   for (const m of game.moves({ verbose: true })) if (m.san !== node.san && repertoire.has(fenKey(m.after))) soft.add(m.san);

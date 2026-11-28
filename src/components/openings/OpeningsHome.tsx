@@ -2,9 +2,17 @@
 
 import { useTranslations } from "next-intl";
 import { MiniBoard } from "@/components/board/MiniBoard";
+import { RankBadge } from "@/components/rank/RankBadge";
+import { RankGoals } from "@/components/rank/RankGoals";
+import { RankTrack } from "@/components/rank/RankTrack";
 import { PrimaryAction } from "@/components/shell/PrimaryAction";
+import { RANK_KEYS } from "@/config/rank-keys";
 import { Link } from "@/i18n/navigation";
+import { masteryOf, type MasteryPosition } from "@/lib/openings/mastery";
+import { rankProgress } from "@/lib/ranks/progress";
+import { dueByOpening } from "@/lib/srs/due";
 import { useStorage } from "@/lib/storage/StorageProvider";
+import { useNow } from "@/lib/time/useNow";
 
 export type OpeningCard = {
   id: string;
@@ -14,6 +22,8 @@ export type OpeningCard = {
   fen: string;
   /** Path nodes in the course; 0 when the course is not built yet. */
   total: number;
+  /** Positions for mastery (SPEC §7.8); empty when not built. */
+  positions: MasteryPosition[];
 };
 
 const GROUPS = [
@@ -22,23 +32,43 @@ const GROUPS = [
   { group: "vs-d4", key: "vsD4" },
 ] as const;
 
-/** Openings home (SPEC §7.1): my openings first, then one horizontal row per side. */
+/**
+ * Openings home (SPEC §7.1): the openings rank with its goals, my openings (mastery, reviews due
+ * today), then one horizontal row per side.
+ */
 export function OpeningsHome({ cards }: { cards: OpeningCard[] }) {
   const t = useTranslations("openingsHome");
   const tl = useTranslations("learn");
-  const { data, status } = useStorage();
+  const tg = useTranslations("rankGoals");
+  const tr = useTranslations("ranks");
+  const { data, status, update } = useStorage();
+  const now = useNow();
+  const ready = status === "ready";
 
-  const doneOf = (id: string) => (status === "ready" ? new Set(data.progress.filter((p) => p.course === `opening:${id}`).map((p) => p.nodeId)).size : 0);
+  const rank = ready ? (data.ranks.openings ?? 0) : 0;
+  const due = ready ? dueByOpening(data.cards, now) : new Map();
+  const dueOf = (id: string) => due.get(id)?.length ?? 0;
+  const doneOf = (id: string) => (ready ? new Set(data.progress.filter((p) => p.course === `opening:${id}`).map((p) => p.nodeId)).size : 0);
   const percent = (c: OpeningCard) => (c.total ? Math.round((100 * Math.min(doneOf(c.id), c.total)) / c.total) : 0);
+  const mastery = (c: OpeningCard) => (ready && c.total ? masteryOf(c.positions, data.cards, c.id, rank) : 0);
+
+  const built = cards.filter((c) => c.total);
+  const rp = rankProgress("openings", rank, { openings: built.map((c) => ({ side: c.side, mastery: mastery(c) })), puzzles: data.puzzles });
 
   // Most recently practised first.
-  const lastAt = (id: string) =>
-    data.progress.filter((p) => p.course === `opening:${id}`).reduce((m, p) => (p.completedAt > m ? p.completedAt : m), "");
-  const mine = cards.filter((c) => c.total && doneOf(c.id) > 0).sort((a, b) => lastAt(b.id).localeCompare(lastAt(a.id)));
-  const ctaTarget = mine[0] ?? cards.find((c) => c.total);
+  const lastAt = (id: string) => data.progress.filter((p) => p.course === `opening:${id}`).reduce((m, p) => (p.completedAt > m ? p.completedAt : m), "");
+  const mine = built.filter((c) => doneOf(c.id) > 0 || dueOf(c.id) > 0).sort((a, b) => lastAt(b.id).localeCompare(lastAt(a.id)));
+  const totalDue = [...due.values()].reduce((n, list) => n + list.length, 0);
+  const mostDue = [...built].sort((a, b) => dueOf(b.id) - dueOf(a.id))[0];
+  const ctaTarget = mine[0] ?? built[0];
 
   return (
     <div className="flex flex-col gap-7">
+      <div className="flex flex-col gap-3">
+        <RankTrack key={rank} rank={rank} progress={rp.progress} goalsDone={rp.goals.filter((g) => g.done).length} goalsTotal={rp.goals.length} />
+        {ready && <RankGoals goals={rp.goals} last={rp.last} help />}
+      </div>
+
       <section className="flex flex-col gap-3" aria-labelledby="mine">
         <h2 id="mine" className="font-heading text-lg font-extrabold">
           {t("mine")}
@@ -53,8 +83,12 @@ export function OpeningsHome({ cards }: { cards: OpeningCard[] }) {
                   <MiniBoard fen={c.fen} orientation={c.side} label={c.name} className="w-16 shrink-0" />
                   <span className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <span className="truncate font-bold">{c.name}</span>
-                    <Progress value={percent(c)} />
-                    <span className="text-xs text-fg-muted tabular">{t("progress", { percent: percent(c) })}</span>
+                    <Progress value={Math.round(mastery(c) * 100)} />
+                    <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-muted tabular">
+                      <span>{t("mastery", { percent: Math.round(mastery(c) * 100) })}</span>
+                      <span>{t("progress", { percent: percent(c) })}</span>
+                      {dueOf(c.id) > 0 && <span className="font-bold text-accent-text">{t("due", { count: dueOf(c.id) })}</span>}
+                    </span>
                   </span>
                 </Link>
               </li>
@@ -78,8 +112,10 @@ export function OpeningsHome({ cards }: { cards: OpeningCard[] }) {
                       <MiniBoard fen={c.fen} orientation={c.side} label={c.name} />
                       <span className="line-clamp-2 text-sm font-bold leading-snug">{c.name}</span>
                       <span className="mt-auto flex flex-col gap-1">
-                        <Progress value={percent(c)} />
-                        <span className="text-xs text-fg-muted tabular">{doneOf(c.id) ? t("progress", { percent: percent(c) }) : t("notStarted")}</span>
+                        <Progress value={Math.round(mastery(c) * 100)} />
+                        <span className="text-xs text-fg-muted tabular">
+                          {doneOf(c.id) ? t("mastery", { percent: Math.round(mastery(c) * 100) }) : t("notStarted")}
+                        </span>
                       </span>
                     </Link>
                   ) : (
@@ -96,7 +132,27 @@ export function OpeningsHome({ cards }: { cards: OpeningCard[] }) {
         );
       })}
 
-      {ctaTarget && <PrimaryAction label={tl("cta")} href={`/openings/${ctaTarget.id}`} />}
+      {totalDue > 0 && mostDue ? (
+        <PrimaryAction label={t("reviewCta", { count: totalDue })} href={`/openings/${mostDue.id}/review`} />
+      ) : (
+        ctaTarget && <PrimaryAction label={tl("cta")} href={`/openings/${ctaTarget.id}`} />
+      )}
+
+      {/* All goals reached: celebrate, then move up a rank (SPEC §5.3). */}
+      {ready && rp.done && (
+        <div className="fixed inset-0 z-40 grid place-items-center bg-overlay px-6">
+          <div role="dialog" aria-modal="true" aria-labelledby="promo-title" className="card flex w-full max-w-sm flex-col items-center gap-4 p-6 text-center">
+            <RankBadge rank={RANK_KEYS[rank + 1]} size={96} label={tr(RANK_KEYS[rank + 1])} />
+            <h2 id="promo-title" className="font-heading text-2xl font-extrabold">
+              {tg("promoTitle")}
+            </h2>
+            <p className="text-fg-muted">{tg("promoText", { rank: tr(RANK_KEYS[rank + 1]) })}</p>
+            <button type="button" className="btn btn-primary btn-lg w-full" autoFocus onClick={() => void update({ ranks: { openings: rank + 1 } })}>
+              {tg("promoCta")}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

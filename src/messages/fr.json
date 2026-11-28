@@ -15,7 +15,9 @@
     "profile": "Profil"
   },
   "streak": {
-    "label": "{count, plural, =0 {Ta série quotidienne n’a pas encore commencé} one {Série de # jour} other {Série de # jours}}"
+    "label": "{count, plural, =0 {Ta série quotidienne n’a pas encore commencé} one {Série de # jour} other {Série de # jours}}",
+    "due": "{count, plural, one {# révision t’attend} other {# révisions t’attendent}}",
+    "frozen": "Le gel de la semaine a protégé ta série"
   },
   "common": {
     "soon": "Bientôt"
@@ -374,7 +376,13 @@
     "warmTitle": "Tes erreurs précédentes",
     "warmText": "Tu t’es trompé ici la dernière fois. Quel est le bon coup ?",
     "softTitle": "Bon coup",
-    "softText": "Mais dans cette ligne, on joue [[{san}]]."
+    "softText": "Mais dans cette ligne, on joue [[{san}]].",
+    "reviewTitle": "Révision",
+    "reviewText": "Ligne {n} sur {total} : joue-la depuis le début, de mémoire.",
+    "endReviewTitle": "Bravo ! Révision terminée",
+    "endReviewed": "{count, plural, one {# position révisée} other {# positions révisées}}",
+    "noReviewsTitle": "Rien à réviser",
+    "noReviewsText": "Toutes les positions de cette ouverture sont à jour. Reviens plus tard, ou continue les leçons."
   },
   "lessonGen": {
     "firstMove": "Commence par [[{san}]].",
@@ -399,7 +407,10 @@
     "mineEmpty": "Choisis une ouverture dans la liste pour commencer.",
     "soon": "Bientôt",
     "progress": "{percent} % du cours",
-    "notStarted": "Pas encore commencé"
+    "notStarted": "Pas encore commencé",
+    "due": "{count, plural, one {# révision aujourd’hui} other {# révisions aujourd’hui}}",
+    "reviewCta": "Réviser ({count})",
+    "mastery": "Maîtrise {percent} %"
   },
   "opening": {
     "back": "Ouvertures",
@@ -420,6 +431,23 @@
     "ctaStart": "Commencer la première leçon",
     "ctaContinue": "Continuer",
     "finished": "Tu as terminé toutes les leçons disponibles de cette ouverture. Bravo !",
-    "notBuilt": "Le cours de cette ouverture est en préparation."
+    "notBuilt": "Le cours de cette ouverture est en préparation.",
+    "reviewCta": "Réviser ({count})",
+    "reviewNode": "Révision",
+    "lockedUntil": "S’ouvre au rang « {rank} »"
+  },
+  "rankGoals": {
+    "title": "Progresse vers le rang suivant : atteins tous les objectifs",
+    "masteryWhite": "{count, plural, one {Maîtrise une ouverture avec les Blancs} other {Maîtrise # ouvertures avec les Blancs}} à {pct} %",
+    "masteryBlack": "{count, plural, one {Maîtrise une ouverture avec les Noirs} other {Maîtrise # ouvertures avec les Noirs}} à {pct} %",
+    "puzzlesSolved": "Résous {count} problèmes",
+    "puzzleRating": "Atteins {rating} de classement aux problèmes",
+    "endgameSections": "Termine toutes les sections de finales de ton rang",
+    "masteryHelp": "Maîtrise : la part des positions de ton rang que tu retiens (révisées avec succès, prochaine révision dans une semaine ou plus) ; les positions les plus jouées comptent davantage.",
+    "promoTitle": "Nouveau rang !",
+    "promoText": "Tu es maintenant « {rank} » en ouvertures. Les leçons de ton nouveau rang sont ouvertes.",
+    "promoCta": "Génial !",
+    "lockedUntil": "S’ouvre au rang « {rank} »",
+    "last": "Tu as atteint le rang le plus haut !"
   }
 }

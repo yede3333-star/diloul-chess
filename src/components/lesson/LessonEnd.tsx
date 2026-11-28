@@ -18,7 +18,7 @@ export function LessonEnd({
   onRetry,
 }: {
   title: string;
-  kind: "lesson" | "drill";
+  kind: "lesson" | "drill" | "review";
   /** New moves (lesson) or positions played from memory (drill). */
   count: number;
   mistakes: number;
@@ -66,12 +66,12 @@ export function LessonEnd({
         </div>
 
         <div className="flex flex-col gap-1">
-          <h1 className="font-heading text-2xl font-extrabold">{t(kind === "drill" ? "endDrillTitle" : "endTitle")}</h1>
+          <h1 className="font-heading text-2xl font-extrabold">{t(kind === "drill" ? "endDrillTitle" : kind === "review" ? "endReviewTitle" : "endTitle")}</h1>
           <p className="font-semibold text-accent-text">{title}</p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-2 text-sm">
-          <span className="chip tabular">{t(kind === "drill" ? "endPositions" : "endMoves", { count })}</span>
+          <span className="chip tabular">{t(kind === "drill" ? "endPositions" : kind === "review" ? "endReviewed" : "endMoves", { count })}</span>
           <span className="chip tabular">{t("endMistakes", { count: mistakes })}</span>
         </div>
 

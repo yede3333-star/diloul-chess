@@ -14,6 +14,7 @@ import { fenKey } from "@/lib/openings/types";
 import { playSound } from "@/lib/sound/sounds";
 import { useSoundOn } from "@/lib/sound/useSoundOn";
 import { LessonEnd } from "./LessonEnd";
+import type { Attempt } from "@/lib/srs/fsrs";
 import type { LessonResult, LessonScript, Mistake } from "./types";
 
 type View = { fen: string; lastMove?: [Square, Square] };
@@ -102,7 +103,12 @@ export function LessonPlayer({
   const passMistakes = useRef(0);
   const unitMastered = useRef<boolean[]>([]);
   const missed = useRef(new Map<string, Mistake>());
-  const fixed = useRef<Mistake[]>([]);
+  // Every answer (position, wrong moves, hint, time), for spaced repetition.
+  const attempts = useRef<Attempt[]>([]);
+  const turn = useRef({ start: 0, wrong: 0, hinted: false });
+  const beginTurn = () => {
+    turn.current = { start: Date.now(), wrong: 0, hinted: false };
+  };
   const timers = useRef<number[]>([]);
   const later = useCallback((fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
@@ -141,6 +147,7 @@ export function LessonPlayer({
     setPly(k);
     if (plies[k].side === "user") {
       setBusy(false);
+      beginTurn();
       return;
     }
     setBusy(true);
@@ -172,8 +179,8 @@ export function LessonPlayer({
   function finish() {
     const allMastered = units.every((_, k) => unitMastered.current[k]);
     const total = mistakesRef.current;
-    const stars = script.kind === "drill" ? (total === 0 ? 3 : total <= 2 ? 2 : 1) : allMastered ? (total <= 2 ? 3 : 2) : 1;
-    const res: LessonResult = { stars, mistakes: total, missed: [...missed.current.values()], fixed: fixed.current };
+    const stars = script.kind !== "lesson" ? (total === 0 ? 3 : total <= 2 ? 2 : 1) : allMastered ? (total <= 2 ? 3 : 2) : 1;
+    const res: LessonResult = { stars, mistakes: total, attempts: attempts.current };
     setResult(res);
     setStage("end");
     onComplete?.(res);
@@ -187,6 +194,7 @@ export function LessonPlayer({
     resetMoveState();
     setStage(warm ? "warm" : "fix");
     setView({ fen: list[0].fen, lastMove: list[0].lastMove });
+    beginTurn();
   }
 
   function afterUnits() {
@@ -197,7 +205,14 @@ export function LessonPlayer({
 
   function openDrillGate(unitIndex: number, n: number) {
     setStage("gate");
-    setGate({ title: t("drillTitle"), text: t("drillText", { n, max: units[unitIndex].maxPasses }), tone: "default", label: t("start"), go: () => startPass(unitIndex, n) });
+    const review = script.kind === "review";
+    setGate({
+      title: t(review ? "reviewTitle" : "drillTitle"),
+      text: review ? t("reviewText", { n: unitIndex + 1, total: units.length }) : t("drillText", { n, max: units[unitIndex].maxPasses }),
+      tone: "default",
+      label: t("start"),
+      go: () => startPass(unitIndex, n),
+    });
   }
 
   function startUnit(unitIndex: number) {
@@ -285,7 +300,7 @@ export function LessonPlayer({
         setView({ fen: move.fenAfter, lastMove: [move.from, move.to] });
         setBadge({ square: move.to, ok: true, key: Date.now() });
         playSound("success");
-        if (stage === "warm" && wrongHere === 0) fixed.current.push(m);
+        if (stage === "warm") attempts.current.push({ fen: m.fen, san: m.san, taught: false, wrong: turn.current.wrong, hinted: turn.current.hinted, ms: Date.now() - turn.current.start });
         setBusy(true);
         later(() => {
           setBusy(false);
@@ -294,12 +309,14 @@ export function LessonPlayer({
           if (fixI + 1 < fixes.length) {
             setFixI(fixI + 1);
             setView({ fen: fixes[fixI + 1].fen, lastMove: fixes[fixI + 1].lastMove });
+            beginTurn();
           } else if (stage === "warm") startUnit(0);
           else finish();
         }, 700);
         return;
       }
       setWrongHere((n) => n + 1);
+      turn.current.wrong++;
       setBadge({ square: move.to, ok: false, key: Date.now() });
       setFeedback({ tone: "danger", title: t("wrongTitle"), text: wrongHere + 1 >= 2 ? t("followArrow") : "" });
       return false;
@@ -308,6 +325,14 @@ export function LessonPlayer({
     if (stage !== "play" || !current || current.side !== "user" || busy || waitNext) return false;
     const expected = current.san;
     if (move.san === expected) {
+      attempts.current.push({
+        fen: move.fenBefore,
+        san: expected,
+        taught: learnMove,
+        wrong: turn.current.wrong,
+        hinted: turn.current.hinted,
+        ms: Date.now() - turn.current.start,
+      });
       setView({ fen: move.fenAfter, lastMove: [move.from, move.to] });
       setBadge({ square: move.to, ok: true, key: Date.now() });
       if (learnMove) {
@@ -337,6 +362,7 @@ export function LessonPlayer({
     // Wrong: the piece goes back on the same move; hint first, then the arrow.
     const n = wrongHere + 1;
     setWrongHere(n);
+    turn.current.wrong++;
     const before = new Chess(move.fenBefore);
     const history = view.lastMove;
     countMistake({ fen: before.fen(), san: expected, lastMove: history });
@@ -350,6 +376,7 @@ export function LessonPlayer({
   const showHint = () => {
     if (wrongHere >= 2) return;
     setWrongHere(2);
+    turn.current.hinted = true;
     if (stage === "play" && current) countMistake({ fen: view.fen, san: current.san, lastMove: view.lastMove });
     setFeedback({ tone: "hint", title: t("hintTitle"), text: t("followArrow") });
   };

@@ -1,6 +1,7 @@
 import type { Square } from "chess.js";
 import type { BoardShape } from "@/components/board/Board";
 import type { Bi } from "@/lib/openings/types";
+import type { Attempt } from "@/lib/srs/fsrs";
 
 /**
  * A lesson (SPEC §6.4, adapted to how a line is memorised):
@@ -46,13 +47,13 @@ export type Mistake = { fen: string; san: string; lastMove?: [Square, Square] };
 
 export type LessonScript = {
   id: string;
-  /** "lesson": new moves; "drill": whole lines from memory. */
-  kind: "lesson" | "drill";
+  /** "lesson": new moves; "drill": whole lines from memory; "review": due positions (spaced repetition). */
+  kind: "lesson" | "drill" | "review";
   title: Bi;
   orientation: "white" | "black";
   slides: Slide[];
   units: LessonUnit[];
-  /** New moves taught (lesson) or moves played from memory (drill), for the end screen. */
+  /** New moves taught (lesson), moves played from memory (drill) or positions reviewed, for the end screen. */
   count: number;
 };
 
@@ -60,8 +61,6 @@ export type LessonScript = {
 export type LessonResult = {
   stars: number;
   mistakes: number;
-  /** Positions missed in this lesson (they come back later). */
-  missed: Mistake[];
-  /** Earlier mistakes played correctly at the start of this lesson. */
-  fixed: Mistake[];
+  /** Every answer, in order (graded into spaced-repetition cards by the page). */
+  attempts: Attempt[];
 };
