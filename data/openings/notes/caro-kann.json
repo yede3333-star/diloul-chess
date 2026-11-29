@@ -1,0 +1,69 @@
+{
+  "intro": [
+    {
+      "title": { "ar": "فكرة الكاروكان", "fr": "L’idée de la Caro-Kann" },
+      "text": {
+        "ar": "...c6 تحضّر ...d5. هكذا تتحدّى بيدق e4، ويكون بيدق d5 محميًا جيدًا.",
+        "fr": "…c6 prépare …d5. Tu défies ainsi le pion e4, et ton pion d5 sera bien protégé."
+      },
+      "moves": "e4 c6",
+      "shapes": ["c6:best", "d7d5:hint"]
+    },
+    {
+      "title": { "ar": "الخطة", "fr": "Le plan" },
+      "text": {
+        "ar": "فيلك الفاتح يخرج إلى f5 قبل أن تدفع ...e6، فلا يُحبس خلف بيادقك.",
+        "fr": "Ton fou de cases blanches sort en f5 avant que tu joues …e6, pour ne pas rester enfermé derrière tes pions."
+      },
+      "moves": "e4 c6 d4 d5 e5 Bf5 Nf3 e6",
+      "shapes": ["f5:best", "e6:best"],
+      "label": { "ar": "مثال من الافتتاح", "fr": "Exemple d’ouverture" }
+    },
+    {
+      "title": { "ar": "انتبه!", "fr": "Attention !" },
+      "text": {
+        "ar": "أشهر خطأ: ...e6 قبل إخراج الفيل. هكذا يبقى فيل c8 محبوسًا خلف بيادقك.",
+        "fr": "L’erreur classique : …e6 avant de sortir le fou. Ton fou c8 reste alors enfermé derrière tes pions."
+      },
+      "moves": "e4 c6 d4 d5 e5 e6",
+      "shapes": ["c8:danger", "e6:danger"]
+    }
+  ],
+  "idea": {
+    "ar": "في الكاروكان تلعب ...c6 ثم ...d5، فتتحدّى مركز الأبيض ببيدق محمي جيدًا. الفكرة المهمة: فيلك الفاتح يخرج إلى f5 أو g4 قبل أن تدفع ...e6، فيبقى نشيطًا. النتيجة موقع صلب يصعب كسره، وكثيرًا ما تصل إلى نهاية جيدة لك.",
+    "fr": "Dans la Caro-Kann, tu joues …c6 puis …d5 : tu défies le centre blanc avec un pion bien protégé. L’idée clé : ton fou de cases blanches sort en f5 ou g4 avant que tu joues …e6, pour rester actif. Tu obtiens une position solide, difficile à casser, et souvent une bonne finale."
+  },
+  "plans": [
+    {
+      "ar": "أخرج فيل c8 أولًا إلى f5، ثم ادفع ...e6 لتحمي d5 وتفتح الطريق لفيلك الآخر.",
+      "fr": "Sors d’abord le fou c8 en f5, puis joue …e6 pour protéger d5 et ouvrir la route à ton autre fou."
+    },
+    {
+      "ar": "إن دفع الأبيض بيدقه إلى e5، فاضرب مركزه من الجانب بـ ...c5.",
+      "fr": "Si les Blancs poussent leur pion en e5, attaque leur centre par le côté avec …c5."
+    },
+    {
+      "ar": "إن أخذ الأبيض في d5، فخذ ببيدق c (...cxd5): يبقى لك بيدق في المركز، والعمود c مفتوح أمام رخّك.",
+      "fr": "Si les Blancs prennent en d5, reprends avec le pion c (…cxd5) : tu gardes un pion au centre, et la colonne c s’ouvre pour ta tour."
+    },
+    {
+      "ar": "بعد أن يغادر الفيل c8، يصبح بيدق b7 بلا حماية. راقبه، واحمه بالوزير إن هاجمه الأبيض.",
+      "fr": "Quand le fou quitte c8, le pion b7 n’est plus protégé. Surveille-le, et protège-le avec la dame si les Blancs l’attaquent."
+    }
+  ],
+  "mistakes": [
+    {
+      "ar": "...e6 قبل إخراج فيل c8: يبقى الفيل محبوسًا خلف بيادقك.",
+      "fr": "…e6 avant de sortir le fou c8 : le fou reste enfermé derrière tes pions."
+    },
+    {
+      "ar": "نسيان بيدق b7 بعد أن يغادر الفيل c8: إن جاء الوزير الأبيض إلى b3، فاحمه بالوزير (...Qb6 أو ...Qc7).",
+      "fr": "Oublier le pion b7 quand le fou a quitté c8 : si la dame blanche va en b3, protège-le avec ta dame (…Db6 ou …Dc7)."
+    },
+    {
+      "ar": "فتح اللعب وملكك ما زال في المركز: الكاروكان دفاع صبور، فطوّر قطعك وبيّت أولًا.",
+      "fr": "Ouvrir le jeu alors que ton roi est encore au centre : la Caro-Kann est une défense patiente, développe tes pièces et roque d’abord."
+    }
+  ],
+  "moves": {}
+}

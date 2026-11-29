@@ -1,0 +1,69 @@
+{
+  "intro": [
+    {
+      "title": { "ar": "فكرة السلاف", "fr": "L’idée de la Slave" },
+      "text": {
+        "ar": "...c6 تحمي d5 مرة ثانية، وتترك الطريق مفتوحًا أمام فيلك الفاتح.",
+        "fr": "…c6 protège d5 une deuxième fois, et laisse la route ouverte à ton fou de cases blanches."
+      },
+      "moves": "d4 d5 c4 c6",
+      "shapes": ["c6:best", "c8f5:hint"]
+    },
+    {
+      "title": { "ar": "الخطة", "fr": "Le plan" },
+      "text": {
+        "ar": "فيل c8 يخرج إلى f5 أو g4، ثم تدفع ...e6. هكذا تكون كل قطعك نشيطة.",
+        "fr": "Le fou c8 sort en f5 ou g4, puis tu joues …e6. Ainsi, toutes tes pièces sont actives."
+      },
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6",
+      "shapes": ["f5:best", "e6:best"],
+      "label": { "ar": "مثال من الافتتاح", "fr": "Exemple d’ouverture" }
+    },
+    {
+      "title": { "ar": "انتبه!", "fr": "Attention !" },
+      "text": {
+        "ar": "حين يغادر الفيل c8 يصبح b7 بلا حماية، والوزير الأبيض يهاجمه من b3. احمه بالوزير (...Qb6 أو ...Qc7).",
+        "fr": "Quand le fou quitte c8, b7 n’est plus protégé, et la dame blanche l’attaque depuis b3. Protège-le avec la dame (…Db6 ou …Dc7)."
+      },
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 cxd5 cxd5 Qb3",
+      "shapes": ["b3b7:danger"]
+    }
+  ],
+  "idea": {
+    "ar": "في دفاع السلاف تحمي بيدق d5 بـ ...c6 لا بـ ...e6، فلا يُحبس فيلك الفاتح. تُخرجه إلى f5 أو g4، ثم تدفع ...e6 وتبيّت. دفاع متين: مركزك قوي، وكل قطعة تجد مكانًا جيدًا.",
+    "fr": "Dans la Défense slave, tu protèges le pion d5 avec …c6 et non avec …e6, pour ne pas enfermer ton fou de cases blanches. Tu le sors en f5 ou g4, puis tu joues …e6 et tu roques. Une défense solide : ton centre est fort, et chaque pièce trouve une bonne case."
+  },
+  "plans": [
+    {
+      "ar": "إن أخذت بيدق c4 (...dxc4)، فلا تحاول الاحتفاظ به بأي ثمن: استغل الوقت لإخراج فيلك إلى f5.",
+      "fr": "Si tu prends le pion c4 (…dxc4), n’essaie pas de le garder à tout prix : profite du temps gagné pour sortir ton fou en f5."
+    },
+    {
+      "ar": "بعد ...e6، يخرج فيلك الآخر إلى d6 أو e7 أو b4، ثم تبيّت.",
+      "fr": "Après …e6, ton autre fou sort en d6, e7 ou b4, puis tu roques."
+    },
+    {
+      "ar": "إن أخذ الأبيض في d5 (cxd5)، فخذ ببيدق c: الموقف متوازن، وحصانك يجد مكانًا جيدًا في c6.",
+      "fr": "Si les Blancs prennent en d5 (cxd5), reprends avec le pion c : la position est équilibrée, et ton cavalier trouve une bonne case en c6."
+    },
+    {
+      "ar": "لاحقًا، ادفع ...c5 أو ...e5 لتفتح اللعب وتحرّر قطعك.",
+      "fr": "Plus tard, pousse …c5 ou …e5 pour ouvrir le jeu et libérer tes pièces."
+    }
+  ],
+  "mistakes": [
+    {
+      "ar": "...e6 قبل إخراج فيل c8: تحبس فيلك، فتضيع أهم ميزة في السلاف.",
+      "fr": "…e6 avant de sortir le fou c8 : tu enfermes ton fou et tu perds le grand avantage de la Slave."
+    },
+    {
+      "ar": "نسيان بيدق b7 حين يخرج الوزير الأبيض إلى b3: قبل كل نقلة، تأكد أنه محمي.",
+      "fr": "Oublier le pion b7 quand la dame blanche va en b3 : avant chaque coup, vérifie qu’il est protégé."
+    },
+    {
+      "ar": "دفع ...b5 لتحتفظ ببيدق c4 دون تحضير: يرد الأبيض بـ a4، فتضعف بيادقك.",
+      "fr": "Pousser …b5 pour garder le pion c4 sans préparation : les Blancs répondent a4, et tes pions s’affaiblissent."
+    }
+  ],
+  "moves": {}
+}
