@@ -1,42 +1,62 @@
 {
   "intro": [
     {
-      "title": { "ar": "فكرة السلاف", "fr": "L’idée de la Slave" },
+      "title": {
+        "ar": "فكرة السلاف",
+        "fr": "L’idée de la Slave"
+      },
       "text": {
         "ar": "...c6 تحمي d5 مرة ثانية، وتترك الطريق مفتوحًا أمام فيلك الفاتح.",
         "fr": "…c6 protège d5 une deuxième fois, et laisse la route ouverte à ton fou de cases blanches."
       },
       "moves": "d4 d5 c4 c6",
-      "shapes": ["c6:best", "c8f5:hint"]
+      "shapes": [
+        "c6:best",
+        "c8f5:hint"
+      ]
     },
     {
-      "title": { "ar": "الخطة", "fr": "Le plan" },
+      "title": {
+        "ar": "الخطة",
+        "fr": "Le plan"
+      },
       "text": {
         "ar": "فيل c8 يخرج إلى f5 أو g4، ثم تدفع ...e6. هكذا تكون كل قطعك نشيطة.",
         "fr": "Le fou c8 sort en f5 ou g4, puis tu joues …e6. Ainsi, toutes tes pièces sont actives."
       },
       "moves": "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6",
-      "shapes": ["f5:best", "e6:best"],
-      "label": { "ar": "مثال من الافتتاح", "fr": "Exemple d’ouverture" }
+      "shapes": [
+        "f5:best",
+        "e6:best"
+      ],
+      "label": {
+        "ar": "مثال من الافتتاح",
+        "fr": "Exemple d’ouverture"
+      }
     },
     {
-      "title": { "ar": "انتبه!", "fr": "Attention !" },
+      "title": {
+        "ar": "انتبه!",
+        "fr": "Attention !"
+      },
       "text": {
         "ar": "حين يغادر الفيل c8 يصبح b7 بلا حماية، والوزير الأبيض يهاجمه من b3. احمه بالوزير (...Qb6 أو ...Qc7).",
         "fr": "Quand le fou quitte c8, b7 n’est plus protégé, et la dame blanche l’attaque depuis b3. Protège-le avec la dame (…Db6 ou …Dc7)."
       },
       "moves": "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 cxd5 cxd5 Qb3",
-      "shapes": ["b3b7:danger"]
+      "shapes": [
+        "b3b7:danger"
+      ]
     }
   ],
   "idea": {
-    "ar": "في دفاع السلاف تحمي بيدق d5 بـ ...c6 لا بـ ...e6، فلا يُحبس فيلك الفاتح. تُخرجه إلى f5 أو g4، ثم تدفع ...e6 وتبيّت. دفاع متين: مركزك قوي، وكل قطعة تجد مكانًا جيدًا.",
-    "fr": "Dans la Défense slave, tu protèges le pion d5 avec …c6 et non avec …e6, pour ne pas enfermer ton fou de cases blanches. Tu le sors en f5 ou g4, puis tu joues …e6 et tu roques. Une défense solide : ton centre est fort, et chaque pièce trouve une bonne case."
+    "ar": "في دفاع السلاف تحمي بيدق d5 بـ ...c6 لا بـ ...e6، فلا يُحبس فيلك الفاتح. كثيرًا ما تأخذ بيدق c4 حين يتأخر الأبيض، وتحميه بـ ...b5. وإن منعك الأبيض بـ a4، تُخرج فيلك إلى f5، ثم تدفع ...e6 وتبيّت. دفاع متين: مركزك قوي، وكل قطعة تجد مكانًا جيدًا.",
+    "fr": "Dans la Défense slave, tu protèges le pion d5 avec …c6 et non avec …e6, pour ne pas enfermer ton fou de cases blanches. Souvent, tu prends le pion c4 quand les Blancs tardent, et tu le protèges avec …b5. Si les Blancs t’en empêchent par a4, tu sors ton fou en f5, puis tu joues …e6 et tu roques. Une défense solide : ton centre est fort, et chaque pièce trouve une bonne case."
   },
   "plans": [
     {
-      "ar": "إن أخذت بيدق c4 (...dxc4)، فلا تحاول الاحتفاظ به بأي ثمن: استغل الوقت لإخراج فيلك إلى f5.",
-      "fr": "Si tu prends le pion c4 (…dxc4), n’essaie pas de le garder à tout prix : profite du temps gagné pour sortir ton fou en f5."
+      "ar": "بعد ...dxc4 تحمي البيدق بـ ...b5 حين يسمح الموقف. وإن دفع الأبيض a4 مبكرًا ليمنع ذلك، فاستغل الوقت لإخراج فيلك إلى f5.",
+      "fr": "Après …dxc4, protège le pion avec …b5 quand la position le permet. Si les Blancs jouent a4 tôt pour l’empêcher, profite du temps gagné pour sortir ton fou en f5."
     },
     {
       "ar": "بعد ...e6، يخرج فيلك الآخر إلى d6 أو e7 أو b4، ثم تبيّت.",
@@ -61,9 +81,112 @@
       "fr": "Oublier le pion b7 quand la dame blanche va en b3 : avant chaque coup, vérifie qu’il est protégé."
     },
     {
-      "ar": "دفع ...b5 لتحتفظ ببيدق c4 دون تحضير: يرد الأبيض بـ a4، فتضعف بيادقك.",
-      "fr": "Pousser …b5 pour garder le pion c4 sans préparation : les Blancs répondent a4, et tes pions s’affaiblissent."
+      "ar": "الاكتفاء بدفع البيادق بعد ...dxc4 و...b5: البيادق وحدها لا تكفي، فأخرج قطعك وبيّت.",
+      "fr": "Ne pousser que des pions après …dxc4 et …b5 : les pions seuls ne suffisent pas, sors tes pièces et roque."
     }
   ],
-  "moves": {}
+  "moves": {
+    "d4": {
+      "note": {
+        "ar": "الأبيض بدأ بـ d4. ردّك: d5، لتأخذ نصيبك من المركز.",
+        "fr": "Les Blancs ont commencé par d4. Ta réponse : d5, pour prendre ta part du centre."
+      }
+    },
+    "d4 d5 c4": {
+      "note": {
+        "ar": "الأبيض يعرض بيدق c4. ردّك في السلاف: c6، لتحمي d5 مرة ثانية.",
+        "fr": "Les Blancs offrent le pion c4. Ta réponse dans la Slave : c6, pour protéger d5 une deuxième fois."
+      }
+    },
+    "d4 d5 c4 c6": {
+      "note": {
+        "ar": "...c6 تحمي d5 دون أن تحبس فيلك الفاتح في c8.",
+        "fr": "…c6 protège d5 sans enfermer ton fou de cases blanches en c8."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6": {
+      "note": {
+        "ar": "الحصان يحمي d5 مرة أخرى، ويستعد للتبييت.",
+        "fr": "Le cavalier protège d5 encore une fois et prépare le roque."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6 Nf3 dxc4": {
+      "note": {
+        "ar": "تأخذ بيدقًا. فإن أراد الأبيض استرداده، عليه أن يضيّع وقتًا.",
+        "fr": "Tu prends un pion. Si les Blancs veulent le récupérer, ils devront perdre du temps."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6 Nf3 dxc4 e4 b5": {
+      "note": {
+        "ar": "...b5 تحمي بيدق c4. الأبيض أخذ المركز بـ e4، وأنت أخذت بيدقًا.",
+        "fr": "…b5 protège le pion c4. Les Blancs ont pris le centre avec e4, et toi un pion."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6 Nf3 dxc4 e4 b5 a4 b4": {
+      "note": {
+        "ar": "...b4 تطرد الحصان من c3، فيصبح بيدق e4 بلا حماية.",
+        "fr": "…b4 chasse le cavalier de c3 : le pion e4 n’est plus protégé."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6 Nf3 dxc4 e4 b5 a4 b4 Na2 e6": {
+      "note": {
+        "ar": "...e6 تفتح الطريق لفيلك في f8. وبعد أن يأخذ الأبيض c4، تأخذ أنت بيدق e4.",
+        "fr": "…e6 ouvre la route à ton fou f8. Quand les Blancs auront pris c4, tu prendras le pion e4."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6 Nf3 dxc4 e4 b5 a4 b4 Na2 e6 Bxc4 Nxe4": {
+      "note": {
+        "ar": "خذ بيدق e4: الحصان الذي كان يحميه ذهب إلى a2.",
+        "fr": "Prends le pion e4 : le cavalier qui le protégeait est parti en a2."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6 Nf3 dxc4 e4 b5 a4 b4 e5 bxc3": {
+      "note": {
+        "ar": "الأبيض هاجم حصانك، لكنك تأخذ حصانه أولًا.",
+        "fr": "Les Blancs attaquent ton cavalier, mais tu prends d’abord le leur."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6 Nf3 dxc4 e4 b5 a4 b4 e5 bxc3 exf6 cxb2": {
+      "note": {
+        "ar": "بيدقك في b2 يهاجم الفيل في c1 والرخ في a1 معًا!",
+        "fr": "Ton pion en b2 attaque à la fois le fou c1 et la tour a1 !"
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6 Nf3 dxc4 a4 Bf5": {
+      "note": {
+        "ar": "الأبيض منع ...b5 بـ a4، فتستغل الوقت: فيلك يخرج إلى f5.",
+        "fr": "Les Blancs ont empêché …b5 avec a4 : profites-en, ton fou sort en f5."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6 Nf3 dxc4 a4 Bf5 e3 e6": {
+      "note": {
+        "ar": "...e6 تحمي الفيل في f5، وتفتح الطريق لفيلك الآخر.",
+        "fr": "…e6 protège le fou f5 et ouvre la route à ton autre fou."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6 Bg5 dxc4 e4 b5 a4 b4 Na2 Nxe4": {
+      "note": {
+        "ar": "خذ بيدق e4: حصانه ذهب إلى a2، ولا شيء يحميه.",
+        "fr": "Prends le pion e4 : le cavalier est parti en a2, et plus rien ne le protège."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6 e3 Bf5": {
+      "note": {
+        "ar": "الأبيض حبس فيله في c1 بـ e3، أما فيلك فيخرج حرًّا إلى f5.",
+        "fr": "Les Blancs ont enfermé leur fou c1 avec e3, alors que ton fou sort librement en f5."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6 e3 Bf5 Nf3 e6": {
+      "note": {
+        "ar": "...e6 تحمي d5 والفيل في f5 معًا.",
+        "fr": "…e6 protège à la fois d5 et le fou f5."
+      }
+    },
+    "d4 d5 c4 c6 cxd5 cxd5": {
+      "note": {
+        "ar": "خذ ببيدق c: الموقف متوازن، وحصانك يجد مكانًا جيدًا في c6.",
+        "fr": "Reprends avec le pion c : la position est équilibrée, et ton cavalier trouvera une bonne case en c6."
+      }
+    }
+  }
 }
