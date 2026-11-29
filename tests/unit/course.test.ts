@@ -1,15 +1,22 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { OPENINGS } from "@/config/openings";
 import { buildCourse, pathKey, SEGMENT_MOVES } from "@/lib/openings/course";
 import type { OpeningTree } from "@/lib/openings/types";
 
-const tree = JSON.parse(readFileSync("data/openings/london.json", "utf8")) as OpeningTree;
-const course = buildCourse(tree);
-const nodes = course.sections.flatMap((s) => s.nodes);
-const newMoves = (n: (typeof nodes)[number]) =>
-  n.units.flatMap((u) => u.line.path.map((m, i) => (i >= u.newFrom && i < u.end && m.side === "user" ? `${m.tier}|${pathKey(u.line.path, i + 1)}` : "")).filter(Boolean));
+const built = OPENINGS.filter((o) => o.built).map((o) => o.id);
 
-describe("opening course (London)", () => {
+it("every opening marked built has its tree", () => {
+  for (const id of built) expect(existsSync(`data/openings/${id}.json`), id).toBe(true);
+});
+
+describe.each(built.filter((id) => existsSync(`data/openings/${id}.json`)))("opening course (%s)", (id) => {
+  const tree = JSON.parse(readFileSync(`data/openings/${id}.json`, "utf8")) as OpeningTree;
+  const course = buildCourse(tree);
+  const nodes = course.sections.flatMap((s) => s.nodes);
+  const newMoves = (n: (typeof nodes)[number]) =>
+    n.units.flatMap((u) => u.line.path.map((m, i) => (i >= u.newFrom && i < u.end && m.side === "user" ? `${m.tier}|${pathKey(u.line.path, i + 1)}` : "")).filter(Boolean));
+
   it("prints the course", () => {
     if (!process.env.SHOW) return;
     for (const n of nodes) console.log(n.id, n.moves, n.units.map((u) => `${pathKey(u.line.path, u.end)} [new from ${u.newFrom}]`).join(" | "));
