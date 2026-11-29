@@ -238,7 +238,7 @@ test("every opening of phase 1 opens, and a Black lesson starts with White's mov
   for (const label of ["التالي", "التالي", "ابدأ"]) await lesson.getByRole("button", { name: label }).click();
   // White's first move plays by itself; the coach explains the answer.
   await at("move");
-  await expect(lesson.getByText("الأبيض بدأ بـ")).toBeVisible();
+  await expect(lesson.getByText("الأبيض بدأ بـ").first()).toBeVisible();
   await playLine();
   await at("gate");
   await lesson.getByRole("button", { name: "ابدأ" }).click();
