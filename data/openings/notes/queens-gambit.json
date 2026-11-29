@@ -1,32 +1,51 @@
 {
   "intro": [
     {
-      "title": { "ar": "فكرة غامبيت الملكة", "fr": "L’idée du Gambit dame" },
+      "title": {
+        "ar": "فكرة غامبيت الملكة",
+        "fr": "L’idée du Gambit dame"
+      },
       "text": {
         "ar": "تعرض بيدق c4 مقابل بيدق d5. فإن أخذه الأسود، ترك لك المركز، وتستعيد البيدق غالبًا بسهولة.",
         "fr": "Tu offres le pion c4 contre le pion d5. Si les Noirs le prennent, ils te laissent le centre, et tu récupères souvent le pion facilement."
       },
       "moves": "d4 d5 c4",
-      "shapes": ["c4d5:best"]
+      "shapes": [
+        "c4d5:best"
+      ]
     },
     {
-      "title": { "ar": "الخطة", "fr": "Le plan" },
+      "title": {
+        "ar": "الخطة",
+        "fr": "Le plan"
+      },
       "text": {
         "ar": "أخرج الحصانين، ثم الفيل إلى g5: يضايق حصان f6، وهو أهم مدافع عن d5.",
         "fr": "Sors les cavaliers, puis le fou en g5 : il gêne le cavalier f6, le meilleur défenseur de d5."
       },
-      "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3",
-      "shapes": ["g5f6:hint", "c3d5:best"],
-      "label": { "ar": "مثال بعد التطوير", "fr": "Exemple après le développement" }
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 cxd5 exd5 Bg5 O-O e3",
+      "shapes": [
+        "g5f6:hint",
+        "c3d5:best"
+      ],
+      "label": {
+        "ar": "مثال بعد التطوير",
+        "fr": "Exemple après le développement"
+      }
     },
     {
-      "title": { "ar": "انتبه!", "fr": "Attention !" },
+      "title": {
+        "ar": "انتبه!",
+        "fr": "Attention !"
+      },
       "text": {
         "ar": "فخ معروف: هنا لا تأخذ d5 بالحصان. بعد ...Nxd5 وBxd8 يرد الأسود بـ ...Bb4+ ويربح قطعة.",
         "fr": "Piège connu : ici, ne prends pas d5 avec le cavalier. Après …Cxd5 et Fxd8, les Noirs jouent …Fb4+ et gagnent une pièce."
       },
       "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5",
-      "shapes": ["c3d5:danger"]
+      "shapes": [
+        "c3d5:danger"
+      ]
     }
   ],
   "idea": {
@@ -65,5 +84,102 @@
       "fr": "Laisser le roi au centre trop longtemps : le centre s’ouvre souvent dans cette ouverture, alors roque tôt."
     }
   ],
-  "moves": {}
+  "moves": {
+    "d4 d5 c4": {
+      "note": {
+        "ar": "هذه نقلة الغامبيت: تعرض بيدق c4 حتى تبعد بيدق d5 عن المركز.",
+        "fr": "Le coup du gambit : tu offres le pion c4 pour détourner le pion d5 du centre."
+      }
+    },
+    "d4 d5 c4 dxc4": {
+      "note": {
+        "ar": "الأسود أخذ البيدق. لا تستعجل استرداده: أخرج قطعك أولًا، فبيدق c4 سيعود لك لاحقًا.",
+        "fr": "Les Noirs ont pris le pion. Ne te presse pas pour le reprendre : sors d’abord tes pièces, le pion c4 reviendra plus tard."
+      }
+    },
+    "d4 d5 c4 dxc4 Nc3": {
+      "note": {
+        "ar": "الحصان إلى c3 يضغط على المركز، ويحضّر e4 لتبني مركزًا كاملًا.",
+        "fr": "Le cavalier en c3 vise le centre et prépare e4 pour construire un grand centre."
+      }
+    },
+    "d4 d5 c4 dxc4 Nc3 Nf6 Nf3 e6 e3 Bb4 Bxc4": {
+      "note": {
+        "ar": "استعدت البيدق، وخرج فيلك إلى مكان نشيط في الوقت نفسه. والآن بقي التبييت.",
+        "fr": "Tu as repris le pion, et ton fou est sorti sur une bonne case en même temps. Il reste à roquer."
+      }
+    },
+    "d4 d5 c4 dxc4 Nc3 Bf5 e4": {
+      "note": {
+        "ar": "e4 تهاجم الفيل وتأخذ المركز كله. هذا ما يحصل حين يأخذ الأسود c4 ثم يتأخر في تطويره.",
+        "fr": "e4 attaque le fou et prend tout le centre. Voilà ce qui arrive quand les Noirs prennent c4 puis tardent à se développer."
+      }
+    },
+    "d4 d5 c4 dxc4 Nc3 Nc6 Nf3 Bg4 d5": {
+      "note": {
+        "ar": "d5 تطرد الحصان من c6، فتكسب مساحة ووقتًا. وبيدق c4 سيعود لك لاحقًا.",
+        "fr": "d5 chasse le cavalier de c6 : tu gagnes de l’espace et du temps. Et le pion c4 reviendra plus tard."
+      }
+    },
+    "d4 d5 c4 dxc4 Nc3 Nc6 Nf3 Bg4 d5 Nb4 Qa4+": {
+      "note": {
+        "ar": "كش، والوزير يهاجم الحصان في b4 أيضًا: هجوم مزدوج يربح قطعة.",
+        "fr": "Échec, et la dame attaque aussi le cavalier en b4 : une attaque double qui gagne une pièce."
+      }
+    },
+    "d4 d5 c4 e6 Nc3": {
+      "note": {
+        "ar": "الحصان يضغط على d5. ولاحظ أن الأسود حبس فيله في c8 بـ ...e6.",
+        "fr": "Le cavalier vise d5. Remarque que les Noirs ont enfermé leur fou c8 avec …e6."
+      }
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 cxd5": {
+      "note": {
+        "ar": "تتبادل في d5. فإن أخذ الأسود ببيدق e، تُخرج فيلك إلى g5 وتضغط على حصان f6.",
+        "fr": "Tu échanges en d5. Si les Noirs reprennent avec le pion e, tu sors ton fou en g5 pour gêner le cavalier f6."
+      }
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 cxd5 exd5 Bg5": {
+      "note": {
+        "ar": "الفيل إلى g5 يضايق حصان f6، أهم مدافع عن d5. بعدها e3 وBd3 والتبييت.",
+        "fr": "Le fou en g5 gêne le cavalier f6, le meilleur défenseur de d5. Ensuite e3, Fd3 et le roque."
+      }
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 cxd5 Nxd5 e4": {
+      "note": {
+        "ar": "الأسود أخذ بالحصان، فتأخذ المركز كله بـ e4، وتكسب وقتًا لأنك تهاجم الحصان.",
+        "fr": "Les Noirs ont repris avec le cavalier : tu prends tout le centre avec e4, et tu gagnes du temps en attaquant le cavalier."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Nf6 Nf3 Bf5 cxd5 cxd5 Qb3": {
+      "note": {
+        "ar": "الوزير يهاجم بيدق b7: الفيل ترك c8 فلم يعد يحميه. ويضغط الوزير على d5 أيضًا.",
+        "fr": "La dame attaque le pion b7 : le fou a quitté c8 et ne le protège plus. Elle vise aussi d5."
+      }
+    },
+    "d4 d5 c4 c6 Nc3 Bf5 Qb3": {
+      "note": {
+        "ar": "الفكرة نفسها: الفيل ترك c8، فالوزير يهاجم b7 فورًا.",
+        "fr": "Même idée : le fou a quitté c8, alors la dame attaque b7 tout de suite."
+      }
+    },
+    "d4 d5 c4 Nf6 cxd5": {
+      "note": {
+        "ar": "خذ البيدق: الأسود لم يحمِ d5، فتكسب بيدقًا في المركز.",
+        "fr": "Prends le pion : les Noirs n’ont pas protégé d5, tu gagnes un pion central."
+      }
+    },
+    "d4 d5 c4 Nf6 cxd5 Nxd5 Nf3 Nc6 e4": {
+      "note": {
+        "ar": "e4 تهاجم الحصان، وتبني لك مركزًا كاملًا ببيدقين.",
+        "fr": "e4 attaque le cavalier et te donne un grand centre avec deux pions."
+      }
+    },
+    "d4 d5 c4 Nf6 cxd5 Nxd5 Nf3 Nc6 e4 Nf6 Nc3 Bg4 d5 Ne5 Nxe5": {
+      "note": {
+        "ar": "خذ الحصان، حتى لو كان وزيرك معلّقًا: إن أخذه الأسود، فإن ملكه يتعرّض لهجوم قوي بعد Bb5+.",
+        "fr": "Prends le cavalier, même si ta dame est en prise : si les Noirs la prennent, leur roi subit une forte attaque après Fb5+."
+      }
+    }
+  }
 }
