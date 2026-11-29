@@ -1,32 +1,52 @@
 {
   "intro": [
     {
-      "title": { "ar": "فكرة الإيطالية", "fr": "L’idée de l’Italienne" },
+      "title": {
+        "ar": "فكرة الإيطالية",
+        "fr": "L’idée de l’Italienne"
+      },
       "text": {
         "ar": "الفيل في c4 يصوّب على f7، أضعف نقطة عند الأسود، لأن الملك وحده يحميها.",
         "fr": "Le fou en c4 vise f7, le point faible des Noirs, car seul le roi le protège."
       },
       "moves": "e4 e5 Nf3 Nc6 Bc4",
-      "shapes": ["c4f7:best"]
+      "shapes": [
+        "c4f7:best"
+      ]
     },
     {
-      "title": { "ar": "الخطة", "fr": "Le plan" },
+      "title": {
+        "ar": "الخطة",
+        "fr": "Le plan"
+      },
       "text": {
         "ar": "بناء هادئ: c3 وd3، ثم التبييت وRe1. وبعدها تدفع d4 في الوقت المناسب.",
         "fr": "Une construction calme : c3 et d3, puis le roque et Te1. Ensuite, tu pousses d4 au bon moment."
       },
       "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1",
-      "shapes": ["c3:best", "d3:best", "d3d4:hint"],
-      "label": { "ar": "مثال بعد التطوير", "fr": "Exemple après le développement" }
+      "shapes": [
+        "c3:best",
+        "d3:best",
+        "d3d4:hint"
+      ],
+      "label": {
+        "ar": "مثال بعد التطوير",
+        "fr": "Exemple après le développement"
+      }
     },
     {
-      "title": { "ar": "انتبه!", "fr": "Attention !" },
+      "title": {
+        "ar": "انتبه!",
+        "fr": "Attention !"
+      },
       "text": {
         "ar": "فخ مشهور: إن لعب الأسود ...Nd4، فلا تأخذ e5 بالحصان. بعد ...Qg5 يهاجم الوزير حصانك وبيدق g2 معًا.",
         "fr": "Piège célèbre : si les Noirs jouent …Cd4, ne prends pas e5 avec le cavalier. Après …Dg5, la dame attaque ton cavalier et g2."
       },
       "moves": "e4 e5 Nf3 Nc6 Bc4 Nd4",
-      "shapes": ["f3e5:danger"]
+      "shapes": [
+        "f3e5:danger"
+      ]
     }
   ],
   "idea": {
@@ -65,5 +85,126 @@
       "fr": "Jouer deux fois la même pièce dans l’ouverture : sors toutes tes pièces et roque d’abord, puis attaque."
     }
   ],
-  "moves": {}
+  "moves": {
+    "e4 e5 Nf3 Nc6 Bc4": {
+      "note": {
+        "ar": "الفيل إلى c4 يصوّب على f7، أضعف نقطة عند الأسود في بداية المباراة.",
+        "fr": "Le fou en c4 vise f7, le point faible des Noirs en début de partie."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3": {
+      "note": {
+        "ar": "d3 تحمي بيدق e4 من حصان f6، وتفتح الطريق لفيل c1.",
+        "fr": "d3 protège le pion e4 contre le cavalier f6 et ouvre la route du fou c1."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 c3": {
+      "note": {
+        "ar": "c3 تحضّر دفعة d4، وتمنع حصان الأسود من القفز إلى d4 أو b4.",
+        "fr": "c3 prépare la poussée d4 et empêche le cavalier noir de sauter en d4 ou en b4."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 c3 O-O O-O d6 Re1": {
+      "note": {
+        "ar": "الرخ إلى e1 يحمي بيدق e4، ويستعد للعمود e إن فُتح المركز.",
+        "fr": "La tour en e1 protège le pion e4 et se prépare pour la colonne e si le centre s’ouvre."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 c3 O-O O-O d6 Re1 Bg4 Nbd2": {
+      "note": {
+        "ar": "إن أخذ الفيل حصانك في f3، تأخذ بالحصان الآخر فلا تتضرر بيادقك. ومن d2 يذهب الحصان لاحقًا إلى f1 فـ g3.",
+        "fr": "Si le fou prend ton cavalier f3, tu reprends avec l’autre cavalier sans abîmer tes pions. De d2, il ira plus tard en f1 puis g3."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 c3 O-O O-O d6 Re1 Bg4 Nbd2 a6 h3": {
+      "note": {
+        "ar": "h3 تسأل الفيل: إما أن يتراجع، وإما أن يتبادل مع حصانك.",
+        "fr": "h3 pose la question au fou : soit il recule, soit il s’échange contre ton cavalier."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 d5 exd5": {
+      "note": {
+        "ar": "الأسود فتح المركز. خذ البيدق، ثم بيّت بسرعة.",
+        "fr": "Les Noirs ouvrent le centre. Prends le pion, puis roque vite."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 d5 exd5 Nxd5 O-O": {
+      "note": {
+        "ar": "بيّت أولًا: ملكك في أمان، ورخّك يستعد للعمود e المفتوح.",
+        "fr": "Roque d’abord : ton roi est à l’abri, et ta tour se prépare pour la colonne e ouverte."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 h6 c3 d5 exd5 Nxd5 Qb3": {
+      "note": {
+        "ar": "الوزير والفيل معًا يضغطان على حصان d5 ونقطة f7.",
+        "fr": "La dame et le fou visent ensemble le cavalier d5 et le point f7."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 h6 c3 d5 exd5 Nxd5 Qb3 Be6 Qxb7": {
+      "note": {
+        "ar": "الفيل ترك c8 ليحمي d5، فصار بيدق b7 بلا حماية: خذه!",
+        "fr": "Le fou a quitté c8 pour protéger d5 : le pion b7 n’est plus défendu, prends-le !"
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d5 exd5 Nxd5 Qb3 Be6 Qxb7 Na5 Qb5+": {
+      "note": {
+        "ar": "كش، والوزير يهاجم الحصان في a5 أيضًا: تربح قطعة.",
+        "fr": "Échec, et la dame attaque aussi le cavalier en a5 : tu gagnes une pièce."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4": {
+      "note": {
+        "ar": "d4 الآن: c3 حضّرت لها، فيصبح لك مركز من بيدقين.",
+        "fr": "d4 maintenant : c3 l’a préparé, et tu obtiens un centre de deux pions."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3": {
+      "note": {
+        "ar": "صدّ الكش بالحصان: يتطوّر وهو يحمي ملكك.",
+        "fr": "Pare l’échec avec le cavalier : il se développe tout en protégeant ton roi."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 h6 O-O Nf6 d4": {
+      "note": {
+        "ar": "الأسود أضاع وقتًا بـ ...h6، فتفتح المركز فورًا بـ d4.",
+        "fr": "Les Noirs ont perdu un temps avec …h6 : ouvre le centre tout de suite avec d4."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 h6 O-O Nf6 d4 exd4 Re1 Bc5 e5": {
+      "note": {
+        "ar": "e5 تطرد حصان f6 من مكانه الجيد.",
+        "fr": "e5 chasse le cavalier f6 de sa bonne case."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 h6 O-O Nf6 d4 exd4 Re1 Bc5 e5 Ng4 h3": {
+      "note": {
+        "ar": "h3 تطرد الحصان. ولا تخف من ...Nxf2: ملكك يأخذه، وتربح قطعة.",
+        "fr": "h3 chasse le cavalier. N’aie pas peur de …Cxf2 : ton roi le prend, et tu gagnes une pièce."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 h6 O-O Nf6 d4 exd4 Re1 Bc5 e5 Nh7 c3 dxc3 Bxf7+": {
+      "note": {
+        "ar": "ضربة! بعد ...Kxf7 يأتي Qd5+: كش يهاجم الفيل في c5 أيضًا.",
+        "fr": "Coup tactique ! Après …Rxf7 vient Dd5+ : échec, et la dame attaque aussi le fou c5."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 h6 O-O Nf6 d4 d6 dxe5 Nxe5 Nxe5 dxe5 Bxf7+": {
+      "note": {
+        "ar": "كش وتربح بيدقًا. ولا يستطيع الملك أن يأخذ فيلك: بعد ...Kxf7 يربح Qxd8 الوزير.",
+        "fr": "Échec, et tu gagnes un pion. Le roi ne peut pas prendre ton fou : après …Rxf7, Dxd8 gagne la dame."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 h6 O-O Nf6 d4 Nxe4 dxe5 Bc5 Qd5": {
+      "note": {
+        "ar": "الوزير يهاجم حصان e4، ويهدّد Qxf7 مات. لا يستطيع الأسود صدّ الاثنين معًا.",
+        "fr": "La dame attaque le cavalier e4 et menace Dxf7 mat. Les Noirs ne peuvent pas parer les deux."
+      }
+    },
+    "e4 e5 Nf3 Nc6 Bc4 d6 c3 Bg4 Qb3": {
+      "note": {
+        "ar": "الفيل ترك c8، فالوزير يهاجم بيدق b7 الذي لم يعد محميًا.",
+        "fr": "Le fou a quitté c8 : la dame attaque le pion b7, qui n’est plus protégé."
+      }
+    }
+  }
 }
