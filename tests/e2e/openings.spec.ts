@@ -1,16 +1,16 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/** Taps a square of the lesson board (White at the bottom). */
-async function tap(page: Page, square: string) {
+/** Taps a square of the lesson board (White at the bottom, unless the player has Black). */
+async function tap(page: Page, square: string, black = false) {
   const box = (await page.locator(".lesson .dboard").boundingBox())!;
-  const file = square.charCodeAt(0) - 97;
-  const rank = Number(square[1]) - 1;
-  await page.mouse.click(box.x + ((file + 0.5) * box.width) / 8, box.y + ((7 - rank + 0.5) * box.height) / 8);
+  const file = black ? 7 - (square.charCodeAt(0) - 97) : square.charCodeAt(0) - 97;
+  const row = black ? Number(square[1]) - 1 : 8 - Number(square[1]);
+  await page.mouse.click(box.x + ((file + 0.5) * box.width) / 8, box.y + ((row + 0.5) * box.height) / 8);
 }
 
-async function move(page: Page, from: string, to: string) {
-  await tap(page, from);
-  await tap(page, to);
+async function move(page: Page, from: string, to: string, black = false) {
+  await tap(page, from, black);
+  await tap(page, to, black);
 }
 
 test("guest learns the first London segment: arrow first, then from memory until a clean pass", async ({ page }) => {
@@ -205,4 +205,47 @@ test("after a section: its lines can be viewed and practised, and its spar opens
   await page.locator('a:visible[href="/ar/openings/london/spar-start-1"]').first().click();
   await page.waitForURL("**/openings/london/spar-start-1");
   await expect(lesson.getByText("الجولة 1 من", { exact: false }).first()).toBeVisible();
+});
+
+test("every opening of phase 1 opens, and a Black lesson starts with White's move on a flipped board", async ({ page }) => {
+  await page.goto("/ar/onboarding");
+  await page.getByRole("button", { name: "التالي" }).click();
+  await page.getByRole("radio", { name: /حوالي 1200/ }).click();
+  await page.getByRole("button", { name: "التالي" }).click();
+  await page.locator("#lichess").fill("tester_6");
+  await page.getByRole("button", { name: "ابدأ التعلّم" }).click();
+  await page.waitForURL("**/ar/learn/**");
+
+  for (const id of ["london", "queens-gambit", "italian", "caro-kann", "slav", "sicilian-najdorf"]) {
+    await page.goto(`/ar/openings/${id}`);
+    await expect(page.locator("a:visible", { hasText: "ابدأ الدرس الأول" })).toHaveAttribute("href", `/ar/openings/${id}/start-1-l1`);
+  }
+
+  await page.goto("/ar/openings/caro-kann/start-1-l1");
+  const lesson = page.locator(".lesson");
+  const at = async (...phases: string[]) => {
+    await page.waitForTimeout(900);
+    await expect(page.locator(phases.map((p) => `.lesson[data-phase="${p}"]`).join(", "))).toBeVisible({ timeout: 8000 });
+  };
+  const playLine = async () => {
+    for (const [from, to] of [["c7", "c6"], ["d7", "d5"], ["c8", "f5"]] as const) {
+      await at("move");
+      await move(page, from, to, true);
+      await at("move", "read", "gate");
+      if (await page.locator('.lesson[data-phase="read"]').isVisible()) await lesson.getByRole("button", { name: "متابعة" }).click();
+    }
+  };
+  for (const label of ["التالي", "التالي", "ابدأ"]) await lesson.getByRole("button", { name: label }).click();
+  // White's first move plays by itself; the coach explains the answer.
+  await at("move");
+  await expect(lesson.getByText("الأبيض بدأ بـ")).toBeVisible();
+  await playLine();
+  await at("gate");
+  await lesson.getByRole("button", { name: "ابدأ" }).click();
+  await playLine();
+  await at("gate");
+  await expect(lesson.getByText("جولة بلا خطأ!")).toBeVisible();
+  await lesson.getByRole("button", { name: "متابعة" }).click();
+  await expect(lesson.getByRole("heading", { name: "أحسنت! أنهيت الدرس" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
