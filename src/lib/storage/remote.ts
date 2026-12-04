@@ -111,6 +111,14 @@ export function remoteAdapter(sb: SupabaseClient, userId: string): StorageAdapte
           .then(check),
       );
     }
+    if (!all && parts.logs?.length) {
+      ops.push(
+        sb
+          .from("review_logs")
+          .insert(parts.logs.map((l) => ({ user_id: userId, card_id: l.cardId, rating: l.rating, elapsed_ms: l.elapsedMs, reviewed_at: l.reviewedAt })))
+          .then(check),
+      );
+    }
     await Promise.all(ops);
   }
 

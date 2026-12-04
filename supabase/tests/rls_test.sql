@@ -31,12 +31,25 @@ set role authenticated;
 select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', false);
 insert into public.area_ranks (user_id, area, rank) values ('11111111-1111-1111-1111-111111111111', 'openings', 2);
 insert into public.course_progress (user_id, course, node_id, stars) values ('11111111-1111-1111-1111-111111111111', 'opening:london', 'n1', 3);
+insert into public.review_logs (user_id, card_id, rating, elapsed_ms) values ('11111111-1111-1111-1111-111111111111', 'opening:london:x', 3, 1200);
 update public.profiles set locale = 'fr' where id = '11111111-1111-1111-1111-111111111111';
 do $$ begin
   begin
     insert into public.area_ranks (user_id, area, rank) values ('22222222-2222-2222-2222-222222222222', 'openings', 6);
     raise exception 'FAIL: wrote a row for another player';
   exception when insufficient_privilege then null; end;
+  begin
+    insert into public.review_logs (user_id, card_id, rating) values ('22222222-2222-2222-2222-222222222222', 'c', 3);
+    raise exception 'FAIL: wrote a review log for another player';
+  exception when insufficient_privilege then null; end;
+  begin
+    update public.review_logs set rating = 4;
+    raise exception 'FAIL: player changed a review log';
+  exception when insufficient_privilege then null; end;
+  begin
+    insert into public.review_logs (user_id, card_id, rating) values ('11111111-1111-1111-1111-111111111111', 'c', 5);
+    raise exception 'FAIL: invalid rating accepted';
+  exception when check_violation then null; end;
   begin
     update public.profiles set role = 'admin' where id = '11111111-1111-1111-1111-111111111111';
     raise exception 'FAIL: player changed own role';
@@ -59,6 +72,7 @@ update public.area_ranks set rank = 6;
 do $$ begin
   assert (select count(*) from public.area_ranks) = 0, 'B must not see A ranks';
   assert (select count(*) from public.course_progress) = 0, 'B must not see A progress';
+  assert (select count(*) from public.review_logs) = 0, 'B must not see A review logs';
 end $$;
 reset role;
 do $$ begin
@@ -86,6 +100,10 @@ do $$ begin
     raise exception 'FAIL: anon can read cards';
   exception when insufficient_privilege then null; end;
   begin
+    perform 1 from public.review_logs;
+    raise exception 'FAIL: anon can read review logs';
+  exception when insufficient_privilege then null; end;
+  begin
     perform public.is_admin();
     raise exception 'FAIL: anon can execute is_admin()';
   exception when insufficient_privilege then null; end;
@@ -105,6 +123,7 @@ delete from auth.users where id = '11111111-1111-1111-1111-111111111111';
 do $$ begin
   assert (select count(*) from public.area_ranks) = 0, 'cascade must delete ranks';
   assert (select count(*) from public.course_progress) = 0, 'cascade must delete progress';
+  assert (select count(*) from public.review_logs) = 0, 'cascade must delete review logs';
 end $$;
 
 select 'RLS tests passed' as result;

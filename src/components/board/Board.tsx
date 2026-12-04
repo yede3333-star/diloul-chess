@@ -13,7 +13,7 @@ import type { Key } from "chessground/types";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { isPromotion, legalDests, turnColor, type Color } from "@/lib/chess/legal";
-import { buzz, playSound } from "@/lib/sound/sounds";
+import { buzz, playSound, preloadSounds } from "@/lib/sound/sounds";
 
 export type PromotionPiece = "q" | "r" | "b" | "n";
 
@@ -36,7 +36,7 @@ export type BoardShape = {
   tone?: "best" | "alt" | "danger" | "hint";
 };
 
-export type SquareMark = "marked" | "marked-ok" | "marked-bad";
+export type SquareMark = "marked" | "marked-ok" | "marked-bad" | "marked-soft";
 
 type Props = {
   /** The position shown. The board is controlled: after an accepted move, pass the new FEN. */
@@ -50,8 +50,9 @@ type Props = {
   /**
    * Called after the player makes a legal move (after choosing a promotion piece).
    * Return `false` to reject it: the piece goes back, the board shakes and the phone vibrates.
+   * Return `"quiet"` to put the piece back without any error feedback (a good move, but not the one asked).
    */
-  onMove?: (move: BoardMove) => boolean | void;
+  onMove?: (move: BoardMove) => boolean | "quiet" | void;
   /** Called when a square is tapped (lesson steps like "tap every square the knight attacks"). */
   onSquareTap?: (square: Square) => void;
   lastMove?: [Square, Square];
@@ -60,6 +61,8 @@ type Props = {
   coordinates?: boolean;
   /** "Quick moves" setting: no piece animation. */
   quickMoves?: boolean;
+  /** Piece slide duration in ms (lessons use a slower, smoother slide). */
+  animationMs?: number;
   sounds?: boolean;
   /** Accessible name, e.g. the position or the task. */
   label?: string;
@@ -116,6 +119,7 @@ export function Board({
   marks,
   coordinates = true,
   quickMoves = false,
+  animationMs = 200,
   sounds = true,
   label,
   className = "",
@@ -148,7 +152,7 @@ export function Board({
       check: chess.inCheck() ? turnColor(chess) : false,
       lastMove: lastMove as Key[] | undefined,
       coordinates,
-      animation: { enabled: !quickMoves, duration: 200 },
+      animation: { enabled: !quickMoves, duration: animationMs },
       highlight: { lastMove: true, check: true, custom },
       movable: {
         free: false,
@@ -160,7 +164,7 @@ export function Board({
       draggable: { enabled: !!movableColor, showGhost: true },
       selectable: { enabled: true },
     };
-  }, [fen, orientation, chess, lastMove, coordinates, quickMoves, movableColor, marks]);
+  }, [fen, orientation, chess, lastMove, coordinates, quickMoves, animationMs, movableColor, marks]);
 
   // Latest full config, so a rejected move can restore the position *and* the legal moves
   // (Chessground clears its legal-move list after every move).
@@ -216,7 +220,14 @@ export function Board({
         captured: !!result.captured,
         check: game.inCheck(),
       };
-      if (cb?.(move) === false) {
+      const verdict = cb?.(move);
+      if (verdict === "quiet") {
+        // Let the piece land for a moment, then slide it back.
+        if (snd) playSound("move");
+        window.setTimeout(() => apiRef.current?.set(configRef.current()), 450);
+        return;
+      }
+      if (verdict === false) {
         revert();
         return;
       }
@@ -228,6 +239,7 @@ export function Board({
   // Create Chessground once.
   useEffect(() => {
     if (!cgRef.current) return;
+    if (latest.current.sounds) preloadSounds();
     const api = Chessground(cgRef.current, {
       ...buildConfig(),
       drawable: { enabled: true, visible: true, brushes: brushes(cgRef.current) },

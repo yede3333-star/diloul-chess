@@ -1,0 +1,202 @@
+{
+  "intro": [
+    {
+      "title": {
+        "ar": "فكرة الصقلية",
+        "fr": "L’idée de la Sicilienne"
+      },
+      "text": {
+        "ar": "...c5 تحارب على d4 من الجانب. وبعد التبادل في d4 يبقى لك بيدقان في المركز مقابل بيدق واحد للأبيض.",
+        "fr": "…c5 se bat pour d4 par le côté. Après l’échange en d4, tu gardes deux pions au centre contre un seul pour les Blancs."
+      },
+      "moves": "e4 c5",
+      "shapes": [
+        "c5d4:best"
+      ]
+    },
+    {
+      "title": {
+        "ar": "نقلة نايدورف",
+        "fr": "Le coup Najdorf"
+      },
+      "text": {
+        "ar": "...a6 تمنع قطع الأبيض من القفز إلى b5، وتحضّر ...e5 أو ...b5.",
+        "fr": "…a6 empêche les pièces blanches de sauter en b5, et prépare …e5 ou …b5."
+      },
+      "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6",
+      "shapes": [
+        "a6:best",
+        "e7e5:hint",
+        "b7b5:hint"
+      ]
+    },
+    {
+      "title": {
+        "ar": "انتبه!",
+        "fr": "Attention !"
+      },
+      "text": {
+        "ar": "بعد ...e5 يصبح المربع d5 ضعيفًا. راقبه بالفيل في e6 والحصان في f6، حتى لا يستقر فيه حصان الأبيض.",
+        "fr": "Après …e5, la case d5 devient faible. Surveille-la avec le fou en e6 et le cavalier en f6, pour qu’un cavalier blanc ne s’y installe pas."
+      },
+      "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6",
+      "shapes": [
+        "d5:danger",
+        "e6d5:best",
+        "f6d5:best"
+      ]
+    }
+  ],
+  "idea": {
+    "ar": "الصقلية نايدورف من أشهر دفاعات الأبطال. بـ ...c5 تحارب على d4 من الجانب، وبعد تبادل البيادق يبقى لك بيدقان في المركز مقابل واحد. والنقلة ...a6 تمنع قطع الأبيض من الوصول إلى b5، وتحضّر ...e5 أو ...e6، ثم الهجوم في جهة الوزير بـ ...b5. دفاع قتالي: تلعب فيه للفوز.",
+    "fr": "La Sicilienne Najdorf est l’une des défenses préférées des champions. Avec …c5, tu te bats pour d4 par le côté ; après l’échange de pions, tu gardes deux pions au centre contre un. Le coup …a6 empêche les pièces blanches d’aller en b5 et prépare …e5 ou …e6, puis l’attaque à l’aile dame avec …b5. Une défense combative : tu joues pour gagner."
+  },
+  "plans": [
+    {
+      "ar": "...e5 تطرد حصان d4 وتأخذ مساحة في المركز، لكنها تُضعف المربع d5، فراقبه جيدًا.",
+      "fr": "…e5 chasse le cavalier d4 et prend de l’espace au centre, mais affaiblit la case d5 : surveille-la bien."
+    },
+    {
+      "ar": "...b5 ثم ...Bb7: هجومك يكون في جهة الوزير، والعمود c بلا بيدقك، فهو مفتوح أمام رخّك.",
+      "fr": "…b5 puis …Fb7 : ton attaque se fait à l’aile dame, et la colonne c, sans ton pion, est ouverte pour ta tour."
+    },
+    {
+      "ar": "الوزير إلى c7 يضغط على العمود c، ويراقب المربع e5.",
+      "fr": "La dame en c7 met la pression sur la colonne c et surveille la case e5."
+    },
+    {
+      "ar": "إن بيّت الأبيض في جهة الوزير، يبدأ السباق: هاجم ملكه بالبيادق والقطع قبل أن يصل هجومه إلى ملكك.",
+      "fr": "Si les Blancs roquent côté dame, la course commence : attaque leur roi avec tes pions et tes pièces avant que leur attaque n’atteigne ton roi."
+    }
+  ],
+  "mistakes": [
+    {
+      "ar": "دفع ...e5 ثم ترك d5 بلا مراقبة: يستقر فيه حصان الأبيض ويصبح قويًا جدًا.",
+      "fr": "Jouer …e5 puis laisser d5 sans surveillance : un cavalier blanc s’y installe et devient très fort."
+    },
+    {
+      "ar": "التأخر في التطوير والتبييت: في هذا الافتتاح يهاجم الأبيض بسرعة.",
+      "fr": "Tarder à se développer et à roquer : dans cette ouverture, les Blancs attaquent vite."
+    },
+    {
+      "ar": "أخذ بيدق بعيد بالوزير دون حساب: قد يُحبس وزيرك هناك، ويبقى ملكك وحده.",
+      "fr": "Prendre un pion lointain avec la dame sans calculer : ta dame peut s’y faire enfermer, et ton roi reste seul."
+    }
+  ],
+  "moves": {
+    "e4": {
+      "note": {
+        "ar": "الأبيض بدأ بـ e4. ردّك: c5، الصقلية.",
+        "fr": "Les Blancs ont commencé par e4. Ta réponse : c5, la Sicilienne."
+      }
+    },
+    "e4 c5": {
+      "note": {
+        "ar": "...c5 تراقب المربع d4 من الجانب، فلا يبني الأبيض مركزه بسهولة.",
+        "fr": "…c5 contrôle la case d4 par le côté : les Blancs ne construisent pas leur centre facilement."
+      }
+    },
+    "e4 c5 Nf3 d6": {
+      "note": {
+        "ar": "...d6 تمنع بيدق الأبيض من التقدّم إلى e5، وتفتح الطريق لفيلك في c8.",
+        "fr": "…d6 empêche le pion blanc d’avancer en e5 et ouvre la route à ton fou c8."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4": {
+      "note": {
+        "ar": "خذ البيدق: الآن لك بيدقان في المركز (d وe) مقابل بيدق واحد للأبيض.",
+        "fr": "Prends le pion : tu as maintenant deux pions au centre (d et e) contre un seul pour les Blancs."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6": {
+      "note": {
+        "ar": "الحصان يهاجم بيدق e4، فيضطر الأبيض إلى حمايته.",
+        "fr": "Le cavalier attaque le pion e4 : les Blancs doivent le protéger."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6": {
+      "note": {
+        "ar": "نقلة نايدورف: تمنع القفز إلى b5، وتحضّر ...e5 أو ...b5.",
+        "fr": "Le coup Najdorf : il empêche les sauts en b5 et prépare …e5 ou …b5."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6": {
+      "note": {
+        "ar": "...e6 تراقب d5، وتفتح الطريق لفيلك نحو e7.",
+        "fr": "…e6 contrôle d5 et ouvre la route de ton fou vers e7."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Nbd7": {
+      "note": {
+        "ar": "الحصان إلى d7 يحمي حصان f6، ويراقب e5.",
+        "fr": "Le cavalier en d7 protège le cavalier f6 et surveille e5."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Nbd7 Qf3 Qc7": {
+      "note": {
+        "ar": "الوزير إلى c7 يراقب e5، ويضغط على العمود c.",
+        "fr": "La dame en c7 surveille e5 et met la pression sur la colonne c."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Nbd7 Qf3 Qc7 O-O-O b5": {
+      "note": {
+        "ar": "الأبيض بيّت في جهة الوزير، فتهاجم هناك فورًا بـ ...b5.",
+        "fr": "Les Blancs ont roqué côté dame : attaque tout de suite de ce côté avec …b5."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Nbd7 e5 dxe5": {
+      "note": {
+        "ar": "e5 كانت متسرّعة: خذ البيدق، ثم يأخذ حصانك e5.",
+        "fr": "e5 était trop pressé : prends le pion, puis ton cavalier reprendra en e5."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 Bd3 Nbd7 O-O Be7 f4 Qb6": {
+      "note": {
+        "ar": "الوزير يهاجم حصان d4، وهو مثبّت أمام ملكه بعد f4، ولا شيء يحميه.",
+        "fr": "La dame attaque le cavalier d4 : après f4, il est cloué devant son roi, et rien ne le protège."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5": {
+      "note": {
+        "ar": "...e5 تطرد حصان d4، وتأخذ مساحة. ومن الآن راقب المربع d5 جيدًا.",
+        "fr": "…e5 chasse le cavalier d4 et prend de l’espace. À partir de maintenant, surveille bien la case d5."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be7 f3 O-O": {
+      "note": {
+        "ar": "بيّت أولًا، ثم ابدأ هجومك بـ ...b5.",
+        "fr": "Roque d’abord, puis lance ton attaque avec …b5."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be7 f3 O-O Qd2 b5": {
+      "note": {
+        "ar": "الأبيض سيبيّت في جهة الوزير: ...b5 تبدأ هجومك هناك.",
+        "fr": "Les Blancs vont roquer côté dame : …b5 lance ton attaque de ce côté."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6": {
+      "note": {
+        "ar": "...e6 تحجب فيل c4 عن f7، وتراقب d5.",
+        "fr": "…e6 coupe la route du fou c4 vers f7 et contrôle d5."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6 O-O Be7 Re1 b5": {
+      "note": {
+        "ar": "...b5 تطارد الفيل، وتكسب مساحة في جهة الوزير.",
+        "fr": "…b5 chasse le fou et gagne de l’espace à l’aile dame."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bd3 e5": {
+      "note": {
+        "ar": "...e5 تطرد الحصان، وتأخذ مساحة في المركز.",
+        "fr": "…e5 chasse le cavalier et prend de l’espace au centre."
+      }
+    },
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bd3 e5 Nf5 Bxf5": {
+      "note": {
+        "ar": "خذ الحصان: كان قويًا جدًا في f5، قريبًا من ملكك.",
+        "fr": "Prends le cavalier : il était très fort en f5, tout près de ton roi."
+      }
+    }
+  }
+}

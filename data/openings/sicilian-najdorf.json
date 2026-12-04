@@ -1,0 +1,3497 @@
+{
+ "id": "sicilian-najdorf",
+ "color": "black",
+ "root": [
+  "e4",
+  "c5",
+  "Nf3",
+  "d6",
+  "d4",
+  "cxd4",
+  "Nxd4",
+  "Nf6",
+  "Nc3",
+  "a6"
+ ],
+ "builtAt": "2026-11-29T03:16:05.316Z",
+ "source": {
+  "explorer": "lichess",
+  "speeds": "blitz,rapid,classical",
+  "depth": 20,
+  "upTo": "amateur"
+ },
+ "intro": [
+  {
+   "title": {
+    "ar": "فكرة الصقلية",
+    "fr": "L’idée de la Sicilienne"
+   },
+   "text": {
+    "ar": "...c5 تحارب على d4 من الجانب. وبعد التبادل في d4 يبقى لك بيدقان في المركز مقابل بيدق واحد للأبيض.",
+    "fr": "…c5 se bat pour d4 par le côté. Après l’échange en d4, tu gardes deux pions au centre contre un seul pour les Blancs."
+   },
+   "moves": "e4 c5",
+   "shapes": [
+    "c5d4:best"
+   ]
+  },
+  {
+   "title": {
+    "ar": "نقلة نايدورف",
+    "fr": "Le coup Najdorf"
+   },
+   "text": {
+    "ar": "...a6 تمنع قطع الأبيض من القفز إلى b5، وتحضّر ...e5 أو ...b5.",
+    "fr": "…a6 empêche les pièces blanches de sauter en b5, et prépare …e5 ou …b5."
+   },
+   "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6",
+   "shapes": [
+    "a6:best",
+    "e7e5:hint",
+    "b7b5:hint"
+   ]
+  },
+  {
+   "title": {
+    "ar": "انتبه!",
+    "fr": "Attention !"
+   },
+   "text": {
+    "ar": "بعد ...e5 يصبح المربع d5 ضعيفًا. راقبه بالفيل في e6 والحصان في f6، حتى لا يستقر فيه حصان الأبيض.",
+    "fr": "Après …e5, la case d5 devient faible. Surveille-la avec le fou en e6 et le cavalier en f6, pour qu’un cavalier blanc ne s’y installe pas."
+   },
+   "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6",
+   "shapes": [
+    "d5:danger",
+    "e6d5:best",
+    "f6d5:best"
+   ]
+  }
+ ],
+ "idea": {
+  "ar": "الصقلية نايدورف من أشهر دفاعات الأبطال. بـ ...c5 تحارب على d4 من الجانب، وبعد تبادل البيادق يبقى لك بيدقان في المركز مقابل واحد. والنقلة ...a6 تمنع قطع الأبيض من الوصول إلى b5، وتحضّر ...e5 أو ...e6، ثم الهجوم في جهة الوزير بـ ...b5. دفاع قتالي: تلعب فيه للفوز.",
+  "fr": "La Sicilienne Najdorf est l’une des défenses préférées des champions. Avec …c5, tu te bats pour d4 par le côté ; après l’échange de pions, tu gardes deux pions au centre contre un. Le coup …a6 empêche les pièces blanches d’aller en b5 et prépare …e5 ou …e6, puis l’attaque à l’aile dame avec …b5. Une défense combative : tu joues pour gagner."
+ },
+ "plans": [
+  {
+   "ar": "...e5 تطرد حصان d4 وتأخذ مساحة في المركز، لكنها تُضعف المربع d5، فراقبه جيدًا.",
+   "fr": "…e5 chasse le cavalier d4 et prend de l’espace au centre, mais affaiblit la case d5 : surveille-la bien."
+  },
+  {
+   "ar": "...b5 ثم ...Bb7: هجومك يكون في جهة الوزير، والعمود c بلا بيدقك، فهو مفتوح أمام رخّك.",
+   "fr": "…b5 puis …Fb7 : ton attaque se fait à l’aile dame, et la colonne c, sans ton pion, est ouverte pour ta tour."
+  },
+  {
+   "ar": "الوزير إلى c7 يضغط على العمود c، ويراقب المربع e5.",
+   "fr": "La dame en c7 met la pression sur la colonne c et surveille la case e5."
+  },
+  {
+   "ar": "إن بيّت الأبيض في جهة الوزير، يبدأ السباق: هاجم ملكه بالبيادق والقطع قبل أن يصل هجومه إلى ملكك.",
+   "fr": "Si les Blancs roquent côté dame, la course commence : attaque leur roi avec tes pions et tes pièces avant que leur attaque n’atteigne ton roi."
+  }
+ ],
+ "mistakes": [
+  {
+   "ar": "دفع ...e5 ثم ترك d5 بلا مراقبة: يستقر فيه حصان الأبيض ويصبح قويًا جدًا.",
+   "fr": "Jouer …e5 puis laisser d5 sans surveillance : un cavalier blanc s’y installe et devient très fort."
+  },
+  {
+   "ar": "التأخر في التطوير والتبييت: في هذا الافتتاح يهاجم الأبيض بسرعة.",
+   "fr": "Tarder à se développer et à roquer : dans cette ouverture, les Blancs attaquent vite."
+  },
+  {
+   "ar": "أخذ بيدق بعيد بالوزير دون حساب: قد يُحبس وزيرك هناك، ويبقى ملكك وحده.",
+   "fr": "Prendre un pion lointain avec la dame sans calculer : ta dame peut s’y faire enfermer, et ton roi reste seul."
+  }
+ ],
+ "children": [
+  {
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "san": "e4",
+   "uci": "e2e4",
+   "ply": 1,
+   "side": "opponent",
+   "tier": "start",
+   "children": [
+    {
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "san": "c5",
+     "uci": "c7c5",
+     "ply": 2,
+     "side": "user",
+     "tier": "start",
+     "children": [
+      {
+       "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+       "san": "Nf3",
+       "uci": "g1f3",
+       "ply": 3,
+       "side": "opponent",
+       "tier": "start",
+       "children": [
+        {
+         "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+         "san": "d6",
+         "uci": "d7d6",
+         "ply": 4,
+         "side": "user",
+         "tier": "start",
+         "children": [
+          {
+           "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+           "san": "d4",
+           "uci": "d2d4",
+           "ply": 5,
+           "side": "opponent",
+           "tier": "start",
+           "children": [
+            {
+             "fen": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+             "san": "cxd4",
+             "uci": "c5d4",
+             "ply": 6,
+             "side": "user",
+             "tier": "start",
+             "children": [
+              {
+               "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+               "san": "Nxd4",
+               "uci": "f3d4",
+               "ply": 7,
+               "side": "opponent",
+               "tier": "start",
+               "children": [
+                {
+                 "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+                 "san": "Nf6",
+                 "uci": "g8f6",
+                 "ply": 8,
+                 "side": "user",
+                 "tier": "start",
+                 "children": [
+                  {
+                   "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+                   "san": "Nc3",
+                   "uci": "b1c3",
+                   "ply": 9,
+                   "side": "opponent",
+                   "tier": "start",
+                   "children": [
+                    {
+                     "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+                     "san": "a6",
+                     "uci": "a7a6",
+                     "ply": 10,
+                     "side": "user",
+                     "tier": "start",
+                     "children": [
+                      {
+                       "fen": "rnbqkb1r/1p2pppp/p2p1n2/6B1/3NP3/2N5/PPP2PPP/R2QKB1R b KQkq - 1 6",
+                       "san": "Bg5",
+                       "uci": "c1g5",
+                       "ply": 11,
+                       "side": "opponent",
+                       "tier": "start",
+                       "children": [
+                        {
+                         "fen": "rnbqkb1r/1p3ppp/p2ppn2/6B1/3NP3/2N5/PPP2PPP/R2QKB1R w KQkq - 0 7",
+                         "san": "e6",
+                         "uci": "e7e6",
+                         "ply": 12,
+                         "side": "user",
+                         "tier": "start",
+                         "children": [
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2ppn2/6B1/3NP3/2NB4/PPP2PPP/R2QK2R b KQkq - 1 7",
+                           "san": "Bd3",
+                           "uci": "f1d3",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "start",
+                           "children": [
+                            {
+                             "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NP3/2NB4/PPP2PPP/R2QK2R w KQkq - 2 8",
+                             "san": "Nbd7",
+                             "uci": "b8d7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "start",
+                             "children": [
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NP3/2NB4/PPP2PPP/R2Q1RK1 b kq - 3 8",
+                               "san": "O-O",
+                               "uci": "e1g1",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "start",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2ppn2/6B1/3NP3/2NB4/PPP2PPP/R2Q1RK1 w kq - 4 9",
+                                 "san": "Be7",
+                                 "uci": "f8e7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "start",
+                                 "children": [
+                                  {
+                                   "fen": "r1bqk2r/1p1nbppp/p2ppn2/6B1/3NP3/2NB4/PPP2PPP/R2QR1K1 b kq - 5 9",
+                                   "san": "Re1",
+                                   "uci": "f1e1",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "start",
+                                   "children": [
+                                    {
+                                     "fen": "r1b1k2r/1pqnbppp/p2ppn2/6B1/3NP3/2NB4/PPP2PPP/R2QR1K1 w kq - 6 10",
+                                     "san": "Qc7",
+                                     "uci": "d8c7",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "start",
+                                     "children": [
+                                      {
+                                       "fen": "r1b1k2r/1pqnbppp/p2ppn2/6B1/4P3/2NB1N2/PPP2PPP/R2QR1K1 b kq - 7 10",
+                                       "san": "Nf3",
+                                       "uci": "d4f3",
+                                       "ply": 19,
+                                       "side": "opponent",
+                                       "tier": "start",
+                                       "children": [
+                                        {
+                                         "fen": "r1b1k2r/2qnbppp/p2ppn2/1p4B1/4P3/2NB1N2/PPP2PPP/R2QR1K1 w kq - 0 11",
+                                         "san": "b5",
+                                         "uci": "b7b5",
+                                         "ply": 20,
+                                         "side": "user",
+                                         "tier": "start",
+                                         "children": [
+                                          {
+                                           "fen": "r1b1k2r/2qnbppp/p2ppn2/1p4B1/4P3/P1NB1N2/1PP2PPP/R2QR1K1 b kq - 0 11",
+                                           "san": "a3",
+                                           "uci": "a2a3",
+                                           "ply": 21,
+                                           "side": "opponent",
+                                           "tier": "start",
+                                           "children": [
+                                            {
+                                             "fen": "r3k2r/1bqnbppp/p2ppn2/1p4B1/4P3/P1NB1N2/1PP2PPP/R2QR1K1 w kq - 1 12",
+                                             "san": "Bb7",
+                                             "uci": "c8b7",
+                                             "ply": 22,
+                                             "side": "user",
+                                             "tier": "novice",
+                                             "children": [],
+                                             "eval": -33,
+                                             "loss": 0,
+                                             "alts": [
+                                              "O-O",
+                                              "Rb8",
+                                              "h6",
+                                              "Qb8"
+                                             ]
+                                            }
+                                           ],
+                                           "freq": 0.318,
+                                           "games": 163,
+                                           "eval": -25
+                                          }
+                                         ],
+                                         "eval": -1,
+                                         "loss": 16,
+                                         "alts": [
+                                          "b6",
+                                          "O-O",
+                                          "h6",
+                                          "Nc5"
+                                         ]
+                                        }
+                                       ],
+                                       "freq": 0.206,
+                                       "games": 403,
+                                       "eval": -15
+                                      }
+                                     ],
+                                     "eval": -6,
+                                     "loss": 0,
+                                     "alts": [
+                                      "Qb6",
+                                      "Ne5",
+                                      "O-O",
+                                      "h6"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.255,
+                                   "games": 3135,
+                                   "eval": -7
+                                  },
+                                  {
+                                   "fen": "r1bqk2r/1p1nbppp/p2ppn2/6B1/3NPP2/2NB4/PPP3PP/R2Q1RK1 b kq - 0 9",
+                                   "san": "f4",
+                                   "uci": "f2f4",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1b1k2r/1p1nbppp/pq1ppn2/6B1/3NPP2/2NB4/PPP3PP/R2Q1RK1 w kq - 1 10",
+                                     "san": "Qb6",
+                                     "uci": "d8b6",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [
+                                      {
+                                       "fen": "r1b1k2r/1p1nbppp/pq1ppn2/6B1/3NPP2/3B4/PPP1N1PP/R2Q1RK1 b kq - 2 10",
+                                       "san": "Ne2",
+                                       "uci": "c3e2",
+                                       "ply": 19,
+                                       "side": "opponent",
+                                       "tier": "amateur",
+                                       "children": [
+                                        {
+                                         "fen": "r1b1k2r/1p1nbppp/pq1p1n2/4p1B1/3NPP2/3B4/PPP1N1PP/R2Q1RK1 w kq - 0 11",
+                                         "san": "e5",
+                                         "uci": "e6e5",
+                                         "ply": 20,
+                                         "side": "user",
+                                         "tier": "amateur",
+                                         "children": [],
+                                         "eval": -441,
+                                         "loss": 0
+                                        }
+                                       ],
+                                       "freq": 0.453,
+                                       "games": 598,
+                                       "eval": -418
+                                      }
+                                     ],
+                                     "eval": -422,
+                                     "loss": 0,
+                                     "note": {
+                                      "ar": "الوزير يهاجم حصان d4، وهو مثبّت أمام ملكه بعد f4، ولا شيء يحميه.",
+                                      "fr": "La dame attaque le cavalier d4 : après f4, il est cloué devant son roi, et rien ne le protège."
+                                     }
+                                    }
+                                   ],
+                                   "freq": 0.238,
+                                   "games": 7813,
+                                   "eval": -399,
+                                   "tags": [
+                                    "trap"
+                                   ]
+                                  }
+                                 ],
+                                 "eval": 11,
+                                 "loss": 0,
+                                 "alts": [
+                                  "Qc7",
+                                  "h6",
+                                  "Qb6",
+                                  "Qa5",
+                                  "b5"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.622,
+                               "games": 5027,
+                               "eval": 17
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NP3/2NB4/PPPQ1PPP/R3K2R b KQkq - 3 8",
+                               "san": "Qd2",
+                               "uci": "d1d2",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2ppn2/6B1/3NP3/2NB4/PPPQ1PPP/R3K2R w KQkq - 4 9",
+                                 "san": "Be7",
+                                 "uci": "f8e7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": -10,
+                                 "loss": 0,
+                                 "alts": [
+                                  "h6",
+                                  "b5",
+                                  "Qc7",
+                                  "Qb6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.094,
+                               "games": 1940,
+                               "eval": -14
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NP3/2NB1Q2/PPP2PPP/R3K2R b KQkq - 3 8",
+                               "san": "Qf3",
+                               "uci": "d1f3",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2ppn2/6B1/3NP3/2NB1Q2/PPP2PPP/R3K2R w KQkq - 4 9",
+                                 "san": "Be7",
+                                 "uci": "f8e7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": 0,
+                                 "loss": 2,
+                                 "alts": [
+                                  "h6",
+                                  "Ne5",
+                                  "Qc7",
+                                  "Qb6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.069,
+                               "games": 1419,
+                               "eval": 0
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NPP2/2NB4/PPP3PP/R2QK2R b KQkq - 0 8",
+                               "san": "f4",
+                               "uci": "f2f4",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [],
+                               "freq": 0.068,
+                               "games": 1398,
+                               "tags": [
+                                "transposition"
+                               ]
+                              }
+                             ],
+                             "eval": 12,
+                             "loss": 10,
+                             "alts": [
+                              "Be7",
+                              "h6",
+                              "Bd7",
+                              "Qc7"
+                             ]
+                            }
+                           ],
+                           "freq": 0.207,
+                           "games": 66501,
+                           "eval": 0
+                          },
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2ppn2/6B1/3NPP2/2N5/PPP3PP/R2QKB1R b KQkq - 0 7",
+                           "san": "f4",
+                           "uci": "f2f4",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "novice",
+                           "children": [
+                            {
+                             "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NPP2/2N5/PPP3PP/R2QKB1R w KQkq - 1 8",
+                             "san": "Nbd7",
+                             "uci": "b8d7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "novice",
+                             "children": [
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NPP2/2N2Q2/PPP3PP/R3KB1R b KQkq - 2 8",
+                               "san": "Qf3",
+                               "uci": "d1f3",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "novice",
+                               "children": [
+                                {
+                                 "fen": "r1b1kb1r/1pqn1ppp/p2ppn2/6B1/3NPP2/2N2Q2/PPP3PP/R3KB1R w KQkq - 3 9",
+                                 "san": "Qc7",
+                                 "uci": "d8c7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "novice",
+                                 "children": [
+                                  {
+                                   "fen": "r1b1kb1r/1pqn1ppp/p2ppn2/6B1/3NPP2/2N2Q2/PPP3PP/2KR1B1R b kq - 4 9",
+                                   "san": "O-O-O",
+                                   "uci": "e1c1",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "novice",
+                                   "children": [
+                                    {
+                                     "fen": "r1b1kb1r/2qn1ppp/p2ppn2/1p4B1/3NPP2/2N2Q2/PPP3PP/2KR1B1R w kq - 0 10",
+                                     "san": "b5",
+                                     "uci": "b7b5",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "novice",
+                                     "children": [
+                                      {
+                                       "fen": "r1b1kb1r/2qn1ppp/p2ppn2/1p4B1/3NPPP1/2N2Q2/PPP4P/2KR1B1R b kq - 0 10",
+                                       "san": "g4",
+                                       "uci": "g2g4",
+                                       "ply": 19,
+                                       "side": "opponent",
+                                       "tier": "amateur",
+                                       "children": [
+                                        {
+                                         "fen": "r1b1kb1r/2qn1ppp/p2ppn2/6B1/1p1NPPP1/2N2Q2/PPP4P/2KR1B1R w kq - 0 11",
+                                         "san": "b4",
+                                         "uci": "b5b4",
+                                         "ply": 20,
+                                         "side": "user",
+                                         "tier": "amateur",
+                                         "children": [],
+                                         "eval": -37,
+                                         "loss": 0
+                                        }
+                                       ],
+                                       "freq": 0.219,
+                                       "games": 430,
+                                       "eval": -20
+                                      },
+                                      {
+                                       "fen": "r1b1kb1r/2qn1ppp/p2ppn2/1p2P1B1/3N1P2/2N2Q2/PPP3PP/2KR1B1R b kq - 0 10",
+                                       "san": "e5",
+                                       "uci": "e4e5",
+                                       "ply": 19,
+                                       "side": "opponent",
+                                       "tier": "amateur",
+                                       "children": [
+                                        {
+                                         "fen": "r3kb1r/1bqn1ppp/p2ppn2/1p2P1B1/3N1P2/2N2Q2/PPP3PP/2KR1B1R w kq - 1 11",
+                                         "san": "Bb7",
+                                         "uci": "c8b7",
+                                         "ply": 20,
+                                         "side": "user",
+                                         "tier": "amateur",
+                                         "children": [],
+                                         "eval": 0,
+                                         "loss": 0
+                                        }
+                                       ],
+                                       "freq": 0.214,
+                                       "games": 420,
+                                       "eval": 0
+                                      },
+                                      {
+                                       "fen": "r1b1kb1r/2qn1ppp/p2ppn2/1p4B1/3NPP2/2NB1Q2/PPP3PP/2KR3R b kq - 1 10",
+                                       "san": "Bd3",
+                                       "uci": "f1d3",
+                                       "ply": 19,
+                                       "side": "opponent",
+                                       "tier": "amateur",
+                                       "children": [
+                                        {
+                                         "fen": "r1b1k2r/2qnbppp/p2ppn2/1p4B1/3NPP2/2NB1Q2/PPP3PP/2KR3R w kq - 2 11",
+                                         "san": "Be7",
+                                         "uci": "f8e7",
+                                         "ply": 20,
+                                         "side": "user",
+                                         "tier": "amateur",
+                                         "children": [],
+                                         "eval": 0,
+                                         "loss": 0,
+                                         "alts": [
+                                          "Bb7"
+                                         ]
+                                        }
+                                       ],
+                                       "freq": 0.155,
+                                       "games": 303,
+                                       "eval": 2
+                                      }
+                                     ],
+                                     "eval": 13,
+                                     "loss": 0,
+                                     "alts": [
+                                      "Be7",
+                                      "h6"
+                                     ],
+                                     "note": {
+                                      "ar": "الأبيض بيّت في جهة الوزير، فتهاجم هناك فورًا بـ ...b5.",
+                                      "fr": "Les Blancs ont roqué côté dame : attaque tout de suite de ce côté avec …b5."
+                                     }
+                                    }
+                                   ],
+                                   "freq": 0.814,
+                                   "games": 512,
+                                   "eval": 12
+                                  }
+                                 ],
+                                 "eval": 24,
+                                 "loss": 0,
+                                 "alts": [
+                                  "Be7",
+                                  "h6"
+                                 ],
+                                 "note": {
+                                  "ar": "الوزير إلى c7 يراقب e5، ويضغط على العمود c.",
+                                  "fr": "La dame en c7 surveille e5 et met la pression sur la colonne c."
+                                 }
+                                }
+                               ],
+                               "freq": 0.377,
+                               "games": 1821,
+                               "eval": 15
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/2BNPP2/2N5/PPP3PP/R2QK2R b KQkq - 2 8",
+                               "san": "Bc4",
+                               "uci": "f1c4",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqkb1r/3n1ppp/p2ppn2/1p4B1/2BNPP2/2N5/PPP3PP/R2QK2R w KQkq - 0 9",
+                                 "san": "b5",
+                                 "uci": "b7b5",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [
+                                  {
+                                   "fen": "r1bqkb1r/3n1ppp/p2ppn2/1p4B1/3NPP2/1BN5/PPP3PP/R2QK2R b KQkq - 1 9",
+                                   "san": "Bb3",
+                                   "uci": "c4b3",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p4B1/3NPP2/1BN5/PPP3PP/R2QK2R w KQkq - 2 10",
+                                     "san": "Bb7",
+                                     "uci": "c8b7",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": -5,
+                                     "loss": 29,
+                                     "alts": [
+                                      "b4",
+                                      "Qb6",
+                                      "Qa5"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.675,
+                                   "games": 543,
+                                   "eval": -48
+                                  }
+                                 ],
+                                 "eval": 17,
+                                 "loss": 0,
+                                 "alts": [
+                                  "Qb6",
+                                  "h6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.118,
+                               "games": 2214,
+                               "eval": 17
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NPP2/2NB4/PPP3PP/R2QK2R b KQkq - 2 8",
+                               "san": "Bd3",
+                               "uci": "f1d3",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqkb1r/1p1n1pp1/p2ppn1p/6B1/3NPP2/2NB4/PPP3PP/R2QK2R w KQkq - 0 9",
+                                 "san": "h6",
+                                 "uci": "h7h6",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": -59,
+                                 "loss": 0,
+                                 "alts": [
+                                  "Qb6",
+                                  "Be7",
+                                  "b5"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.085,
+                               "games": 1596,
+                               "eval": -51
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/4P1B1/3N1P2/2N5/PPP3PP/R2QKB1R b KQkq - 0 8",
+                               "san": "e5",
+                               "uci": "e4e5",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqkb1r/1p1n1ppp/p3pn2/4p1B1/3N1P2/2N5/PPP3PP/R2QKB1R w KQkq - 0 9",
+                                 "san": "dxe5",
+                                 "uci": "d6e5",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [
+                                  {
+                                   "fen": "r1bqkb1r/1p1n1ppp/p3pn2/4P1B1/3N4/2N5/PPP3PP/R2QKB1R b KQkq - 0 9",
+                                   "san": "fxe5",
+                                   "uci": "f4e5",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bqkb1r/1p3ppp/p3pn2/4n1B1/3N4/2N5/PPP3PP/R2QKB1R w KQkq - 0 10",
+                                     "san": "Nxe5",
+                                     "uci": "d7e5",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": -204,
+                                     "loss": 0
+                                    }
+                                   ],
+                                   "freq": 0.934,
+                                   "games": 1282,
+                                   "eval": -218
+                                  }
+                                 ],
+                                 "eval": -229,
+                                 "loss": 0,
+                                 "note": {
+                                  "ar": "e5 كانت متسرّعة: خذ البيدق، ثم يأخذ حصانك e5.",
+                                  "fr": "e5 était trop pressé : prends le pion, puis ton cavalier reprendra en e5."
+                                 }
+                                }
+                               ],
+                               "freq": 0.079,
+                               "games": 1470,
+                               "eval": -210,
+                               "tags": [
+                                "trap"
+                               ]
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NPP2/2N5/PPP1Q1PP/R3KB1R b KQkq - 2 8",
+                               "san": "Qe2",
+                               "uci": "d1e2",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2ppn2/6B1/3NPP2/2N5/PPP1Q1PP/R3KB1R w KQkq - 3 9",
+                                 "san": "Be7",
+                                 "uci": "f8e7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": 55,
+                                 "loss": 15,
+                                 "alts": [
+                                  "Qc7",
+                                  "h6",
+                                  "e5"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.069,
+                               "games": 1284,
+                               "eval": 45
+                              }
+                             ],
+                             "eval": 42,
+                             "loss": 19,
+                             "alts": [
+                              "Qb6",
+                              "h6",
+                              "Be7",
+                              "b5"
+                             ],
+                             "note": {
+                              "ar": "الحصان إلى d7 يحمي حصان f6، ويراقب e5.",
+                              "fr": "Le cavalier en d7 protège le cavalier f6 et surveille e5."
+                             }
+                            }
+                           ],
+                           "freq": 0.171,
+                           "games": 54894,
+                           "eco": "B96 Sicilian Defense: Najdorf Variation",
+                           "eval": 10
+                          },
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2ppn2/6B1/2BNP3/2N5/PPP2PPP/R2QK2R b KQkq - 1 7",
+                           "san": "Bc4",
+                           "uci": "f1c4",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "novice",
+                           "children": [
+                            {
+                             "fen": "rnbqk2r/1p2bppp/p2ppn2/6B1/2BNP3/2N5/PPP2PPP/R2QK2R w KQkq - 2 8",
+                             "san": "Be7",
+                             "uci": "f8e7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "novice",
+                             "children": [
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2ppn2/6B1/2BNP3/2N5/PPP2PPP/R2Q1RK1 b kq - 3 8",
+                               "san": "O-O",
+                               "uci": "e1g1",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "novice",
+                               "children": [
+                                {
+                                 "fen": "rnbqk2r/4bppp/p2ppn2/1p4B1/2BNP3/2N5/PPP2PPP/R2Q1RK1 w kq - 0 9",
+                                 "san": "b5",
+                                 "uci": "b7b5",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "novice",
+                                 "children": [
+                                  {
+                                   "fen": "rnbqk2r/4bppp/p2ppn2/1p4B1/3NP3/1BN5/PPP2PPP/R2Q1RK1 b kq - 1 9",
+                                   "san": "Bb3",
+                                   "uci": "c4b3",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "novice",
+                                   "children": [
+                                    {
+                                     "fen": "rnb1k2r/2q1bppp/p2ppn2/1p4B1/3NP3/1BN5/PPP2PPP/R2Q1RK1 w kq - 2 10",
+                                     "san": "Qc7",
+                                     "uci": "d8c7",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "novice",
+                                     "children": [
+                                      {
+                                       "fen": "rnb1k2r/2q1bppp/p2ppn2/1p4B1/3NP3/PBN5/1PP2PPP/R2Q1RK1 b kq - 0 10",
+                                       "san": "a3",
+                                       "uci": "a2a3",
+                                       "ply": 19,
+                                       "side": "opponent",
+                                       "tier": "amateur",
+                                       "children": [
+                                        {
+                                         "fen": "rnb2rk1/2q1bppp/p2ppn2/1p4B1/3NP3/PBN5/1PP2PPP/R2Q1RK1 w - - 1 11",
+                                         "san": "O-O",
+                                         "uci": "e8g8",
+                                         "ply": 20,
+                                         "side": "user",
+                                         "tier": "amateur",
+                                         "children": [],
+                                         "eval": -3,
+                                         "loss": 0,
+                                         "alts": [
+                                          "h6",
+                                          "Qc5",
+                                          "Ra7",
+                                          "Nc6",
+                                          "Bd7"
+                                         ]
+                                        }
+                                       ],
+                                       "freq": 0.273,
+                                       "games": 2112,
+                                       "eval": -5
+                                      }
+                                     ],
+                                     "eval": -6,
+                                     "loss": 11,
+                                     "alts": [
+                                      "O-O",
+                                      "h6",
+                                      "b4",
+                                      "Ra7"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.612,
+                                   "games": 10619,
+                                   "eval": -19
+                                  },
+                                  {
+                                   "fen": "rnbqk2r/4bppp/p2ppn2/1p4B1/3NP3/2NB4/PPP2PPP/R2Q1RK1 b kq - 1 9",
+                                   "san": "Bd3",
+                                   "uci": "c4d3",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "rnb1k2r/2q1bppp/p2ppn2/1p4B1/3NP3/2NB4/PPP2PPP/R2Q1RK1 w kq - 2 10",
+                                     "san": "Qc7",
+                                     "uci": "d8c7",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 8,
+                                     "loss": 29,
+                                     "alts": [
+                                      "h6",
+                                      "Bb7",
+                                      "O-O",
+                                      "Bd7",
+                                      "b4"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.286,
+                                   "games": 11402,
+                                   "eval": -17
+                                  }
+                                 ],
+                                 "eval": -18,
+                                 "loss": 0,
+                                 "alts": [
+                                  "h6",
+                                  "Qc7",
+                                  "O-O",
+                                  "Bd7",
+                                  "Nc6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.506,
+                               "games": 56224,
+                               "eval": -16
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2ppn2/6B1/2BNP3/2N5/PPPQ1PPP/R3K2R b KQkq - 3 8",
+                               "san": "Qd2",
+                               "uci": "d1d2",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "rnbqk2r/4bppp/p2ppn2/1p4B1/2BNP3/2N5/PPPQ1PPP/R3K2R w KQkq - 0 9",
+                                 "san": "b5",
+                                 "uci": "b7b5",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": -20,
+                                 "loss": 1,
+                                 "alts": [
+                                  "Qc7",
+                                  "O-O",
+                                  "h6",
+                                  "Bd7",
+                                  "Nc6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.112,
+                               "games": 29675,
+                               "eval": -10
+                              }
+                             ],
+                             "eval": -13,
+                             "loss": 0,
+                             "alts": [
+                              "b5",
+                              "h6",
+                              "Qc7",
+                              "Qb6"
+                             ]
+                            }
+                           ],
+                           "freq": 0.166,
+                           "games": 53316,
+                           "eval": -14
+                          },
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2ppn2/6B1/3NP3/2N2Q2/PPP2PPP/R3KB1R b KQkq - 1 7",
+                           "san": "Qf3",
+                           "uci": "d1f3",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "novice",
+                           "children": [
+                            {
+                             "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NP3/2N2Q2/PPP2PPP/R3KB1R w KQkq - 2 8",
+                             "san": "Nbd7",
+                             "uci": "b8d7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "novice",
+                             "children": [
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NP3/2N2Q2/PPP2PPP/2KR1B1R b kq - 3 8",
+                               "san": "O-O-O",
+                               "uci": "e1c1",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "novice",
+                               "children": [
+                                {
+                                 "fen": "r1b1kb1r/1pqn1ppp/p2ppn2/6B1/3NP3/2N2Q2/PPP2PPP/2KR1B1R w kq - 4 9",
+                                 "san": "Qc7",
+                                 "uci": "d8c7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "novice",
+                                 "children": [],
+                                 "eval": 0,
+                                 "loss": 0,
+                                 "alts": [
+                                  "h6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.548,
+                               "games": 1493,
+                               "eval": 13
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NP3/2NB1Q2/PPP2PPP/R3K2R b KQkq - 3 8",
+                               "san": "Bd3",
+                               "uci": "f1d3",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [],
+                               "freq": 0.172,
+                               "games": 1049,
+                               "tags": [
+                                "transposition"
+                               ]
+                              }
+                             ],
+                             "eval": 14,
+                             "loss": 0,
+                             "alts": [
+                              "h6",
+                              "Bd7",
+                              "Be7",
+                              "Nc6"
+                             ]
+                            }
+                           ],
+                           "freq": 0.092,
+                           "games": 29497,
+                           "eval": 3
+                          },
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2ppn2/6B1/3NP3/2N5/PPPQ1PPP/R3KB1R b KQkq - 1 7",
+                           "san": "Qd2",
+                           "uci": "d1d2",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "novice",
+                           "children": [
+                            {
+                             "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NP3/2N5/PPPQ1PPP/R3KB1R w KQkq - 2 8",
+                             "san": "Nbd7",
+                             "uci": "b8d7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "novice",
+                             "children": [
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NP3/2N5/PPPQ1PPP/2KR1B1R b kq - 3 8",
+                               "san": "O-O-O",
+                               "uci": "e1c1",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "novice",
+                               "children": [
+                                {
+                                 "fen": "r1bqkb1r/3n1ppp/p2ppn2/1p4B1/3NP3/2N5/PPPQ1PPP/2KR1B1R w kq - 0 9",
+                                 "san": "b5",
+                                 "uci": "b7b5",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "novice",
+                                 "children": [],
+                                 "eval": 28,
+                                 "loss": 3,
+                                 "alts": [
+                                  "h6",
+                                  "Qc7",
+                                  "Be7",
+                                  "Nc5"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.67,
+                               "games": 1628,
+                               "eval": 22
+                              }
+                             ],
+                             "eval": 8,
+                             "loss": 12,
+                             "alts": [
+                              "h6",
+                              "b5",
+                              "Be7",
+                              "Qc7"
+                             ]
+                            }
+                           ],
+                           "freq": 0.087,
+                           "games": 27812,
+                           "eval": 5
+                          },
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2ppn2/6B1/3NP3/2N5/PPP1BPPP/R2QK2R b KQkq - 1 7",
+                           "san": "Be2",
+                           "uci": "f1e2",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "amateur",
+                           "children": [
+                            {
+                             "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NP3/2N5/PPP1BPPP/R2QK2R w KQkq - 2 8",
+                             "san": "Nbd7",
+                             "uci": "b8d7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "amateur",
+                             "children": [
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NP3/2N5/PPP1BPPP/R2Q1RK1 b kq - 3 8",
+                               "san": "O-O",
+                               "uci": "e1g1",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2ppn2/6B1/3NP3/2N5/PPP1BPPP/R2Q1RK1 w kq - 4 9",
+                                 "san": "Be7",
+                                 "uci": "f8e7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [
+                                  {
+                                   "fen": "r1bqk2r/1p1nbppp/p2ppn2/6B1/3NPP2/2N5/PPP1B1PP/R2Q1RK1 b kq - 0 9",
+                                   "san": "f4",
+                                   "uci": "f2f4",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bqk2r/3nbppp/p2ppn2/1p4B1/3NPP2/2N5/PPP1B1PP/R2Q1RK1 w kq - 0 10",
+                                     "san": "b5",
+                                     "uci": "b7b5",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 14,
+                                     "loss": 27,
+                                     "alts": [
+                                      "Qb6",
+                                      "O-O",
+                                      "h6",
+                                      "Qc7"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.234,
+                                   "games": 3450,
+                                   "eval": 0
+                                  }
+                                 ],
+                                 "eval": 15,
+                                 "loss": 5,
+                                 "alts": [
+                                  "Qc7",
+                                  "h6",
+                                  "Qb6",
+                                  "Nc5"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.677,
+                               "games": 5780,
+                               "eval": 13
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NP3/2N5/PPPQBPPP/R3K2R b KQkq - 3 8",
+                               "san": "Qd2",
+                               "uci": "d1d2",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqkb1r/3n1ppp/p2ppn2/1p4B1/3NP3/2N5/PPPQBPPP/R3K2R w KQkq - 0 9",
+                                 "san": "b5",
+                                 "uci": "b7b5",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": -1,
+                                 "loss": 0,
+                                 "alts": [
+                                  "h6",
+                                  "Qc7",
+                                  "Be7"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.15,
+                               "games": 1284,
+                               "eval": -2
+                              }
+                             ],
+                             "eval": 12,
+                             "loss": 9,
+                             "alts": [
+                              "Be7",
+                              "Bd7",
+                              "h6",
+                              "Qc7"
+                             ]
+                            }
+                           ],
+                           "freq": 0.091,
+                           "games": 80574,
+                           "eval": 2
+                          }
+                         ],
+                         "eval": 11,
+                         "loss": 0,
+                         "alts": [
+                          "Nbd7",
+                          "Nc6"
+                         ],
+                         "note": {
+                          "ar": "...e6 تراقب d5، وتفتح الطريق لفيلك نحو e7.",
+                          "fr": "…e6 contrôle d5 et ouvre la route de ton fou vers e7."
+                         }
+                        }
+                       ],
+                       "freq": 0.251,
+                       "games": 603666,
+                       "eco": "B94 Sicilian Defense: Najdorf Variation",
+                       "eval": 15
+                      },
+                      {
+                       "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 1 6",
+                       "san": "Bc4",
+                       "uci": "f1c4",
+                       "ply": 11,
+                       "side": "opponent",
+                       "tier": "novice",
+                       "children": [
+                        {
+                         "fen": "rnbqkb1r/1p3ppp/p2ppn2/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+                         "san": "e6",
+                         "uci": "e7e6",
+                         "ply": 12,
+                         "side": "user",
+                         "tier": "novice",
+                         "children": [
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2ppn2/8/2BNP3/2N5/PPP2PPP/R1BQ1RK1 b kq - 1 7",
+                           "san": "O-O",
+                           "uci": "e1g1",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "novice",
+                           "children": [
+                            {
+                             "fen": "rnbqk2r/1p2bppp/p2ppn2/8/2BNP3/2N5/PPP2PPP/R1BQ1RK1 w kq - 2 8",
+                             "san": "Be7",
+                             "uci": "f8e7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "novice",
+                             "children": [
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2ppn2/8/2BNP3/2N5/PPP2PPP/R1BQR1K1 b kq - 3 8",
+                               "san": "Re1",
+                               "uci": "f1e1",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "novice",
+                               "children": [
+                                {
+                                 "fen": "rnbqk2r/4bppp/p2ppn2/1p6/2BNP3/2N5/PPP2PPP/R1BQR1K1 w kq - 0 9",
+                                 "san": "b5",
+                                 "uci": "b7b5",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "novice",
+                                 "children": [
+                                  {
+                                   "fen": "rnbqk2r/4bppp/p2ppn2/1p6/3NP3/1BN5/PPP2PPP/R1BQR1K1 b kq - 1 9",
+                                   "san": "Bb3",
+                                   "uci": "c4b3",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "novice",
+                                   "children": [
+                                    {
+                                     "fen": "rnb1k2r/2q1bppp/p2ppn2/1p6/3NP3/1BN5/PPP2PPP/R1BQR1K1 w kq - 2 10",
+                                     "san": "Qc7",
+                                     "uci": "d8c7",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "novice",
+                                     "children": [],
+                                     "eval": 0,
+                                     "loss": 12,
+                                     "alts": [
+                                      "O-O",
+                                      "Bd7",
+                                      "b4",
+                                      "Ra7"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.645,
+                                   "games": 2227,
+                                   "eval": -23
+                                  },
+                                  {
+                                   "fen": "rnbqk2r/4bppp/p2ppn2/1p6/3NP3/2NB4/PPP2PPP/R1BQR1K1 b kq - 1 9",
+                                   "san": "Bd3",
+                                   "uci": "c4d3",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "rn1qk2r/1b2bppp/p2ppn2/1p6/3NP3/2NB4/PPP2PPP/R1BQR1K1 w kq - 2 10",
+                                     "san": "Bb7",
+                                     "uci": "c8b7",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 12,
+                                     "loss": 19,
+                                     "alts": [
+                                      "O-O",
+                                      "b4",
+                                      "Bd7",
+                                      "Qb6"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.26,
+                                   "games": 1695,
+                                   "eval": -3
+                                  }
+                                 ],
+                                 "eval": -2,
+                                 "loss": 4,
+                                 "alts": [
+                                  "Qc7",
+                                  "O-O",
+                                  "Bd7",
+                                  "h6",
+                                  "Nc6"
+                                 ],
+                                 "note": {
+                                  "ar": "...b5 تطارد الفيل، وتكسب مساحة في جهة الوزير.",
+                                  "fr": "…b5 chasse le fou et gagne de l’espace à l’aile dame."
+                                 }
+                                }
+                               ],
+                               "freq": 0.226,
+                               "games": 19673,
+                               "eval": -3
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2ppn2/6B1/2BNP3/2N5/PPP2PPP/R2Q1RK1 b kq - 3 8",
+                               "san": "Bg5",
+                               "uci": "c1g5",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "novice",
+                               "children": [],
+                               "freq": 0.219,
+                               "games": 19053,
+                               "tags": [
+                                "transposition"
+                               ]
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2ppn2/8/2BNPP2/2N5/PPP3PP/R1BQ1RK1 b kq - 0 8",
+                               "san": "f4",
+                               "uci": "f2f4",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2ppn2/8/2BNPP2/2N5/PPP3PP/R1BQ1RK1 w kq - 1 9",
+                                 "san": "Nbd7",
+                                 "uci": "b8d7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": 19,
+                                 "loss": 30,
+                                 "alts": [
+                                  "b5",
+                                  "Qc7",
+                                  "O-O",
+                                  "Nc6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.158,
+                               "games": 33870,
+                               "eval": -16
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2ppn2/8/2BNP3/2N1B3/PPP2PPP/R2Q1RK1 b kq - 3 8",
+                               "san": "Be3",
+                               "uci": "c1e3",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "rnbqk2r/4bppp/p2ppn2/1p6/2BNP3/2N1B3/PPP2PPP/R2Q1RK1 w kq - 0 9",
+                                 "san": "b5",
+                                 "uci": "b7b5",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [
+                                  {
+                                   "fen": "rnbqk2r/4bppp/p2ppn2/1p6/3NP3/1BN1B3/PPP2PPP/R2Q1RK1 b kq - 1 9",
+                                   "san": "Bb3",
+                                   "uci": "c4b3",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "rnb1k2r/2q1bppp/p2ppn2/1p6/3NP3/1BN1B3/PPP2PPP/R2Q1RK1 w kq - 2 10",
+                                     "san": "Qc7",
+                                     "uci": "d8c7",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": -4,
+                                     "loss": 2,
+                                     "alts": [
+                                      "O-O",
+                                      "b4",
+                                      "Bd7",
+                                      "Qd7"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.623,
+                                   "games": 4969,
+                                   "eval": -10
+                                  }
+                                 ],
+                                 "eval": -11,
+                                 "loss": 0,
+                                 "alts": [
+                                  "Nc6",
+                                  "Qc7",
+                                  "O-O",
+                                  "Bd7"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.11,
+                               "games": 23587,
+                               "eval": -2
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2ppn2/8/P1BNP3/2N5/1PP2PPP/R1BQ1RK1 b kq - 0 8",
+                               "san": "a4",
+                               "uci": "a2a4",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "rnb1k2r/1pq1bppp/p2ppn2/8/P1BNP3/2N5/1PP2PPP/R1BQ1RK1 w kq - 1 9",
+                                 "san": "Qc7",
+                                 "uci": "d8c7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": 11,
+                                 "loss": 3,
+                                 "alts": [
+                                  "O-O",
+                                  "Nc6",
+                                  "Bd7",
+                                  "h6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.047,
+                               "games": 10011,
+                               "eval": 9
+                              }
+                             ],
+                             "eval": 11,
+                             "loss": 2,
+                             "alts": [
+                              "b5",
+                              "Qc7",
+                              "Bd7",
+                              "Nc6"
+                             ]
+                            }
+                           ],
+                           "freq": 0.407,
+                           "games": 131027,
+                           "eval": 6
+                          },
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2ppn2/6B1/2BNP3/2N5/PPP2PPP/R2QK2R b KQkq - 1 7",
+                           "san": "Bg5",
+                           "uci": "c1g5",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "novice",
+                           "children": [],
+                           "freq": 0.268,
+                           "games": 86335,
+                           "tags": [
+                            "transposition"
+                           ]
+                          },
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2ppn2/8/3NP3/1BN5/PPP2PPP/R1BQK2R b KQkq - 1 7",
+                           "san": "Bb3",
+                           "uci": "c4b3",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "novice",
+                           "children": [
+                            {
+                             "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/8/3NP3/1BN5/PPP2PPP/R1BQK2R w KQkq - 2 8",
+                             "san": "Nbd7",
+                             "uci": "b8d7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "novice",
+                             "children": [
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/8/3NP3/1BN5/PPP2PPP/R1BQ1RK1 b kq - 3 8",
+                               "san": "O-O",
+                               "uci": "e1g1",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqkb1r/1p3ppp/p2ppn2/2n5/3NP3/1BN5/PPP2PPP/R1BQ1RK1 w kq - 4 9",
+                                 "san": "Nc5",
+                                 "uci": "d7c5",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": -11,
+                                 "loss": 0,
+                                 "alts": [
+                                  "b5",
+                                  "h6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.391,
+                               "games": 2389,
+                               "eval": -13
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NP3/1BN5/PPP2PPP/R2QK2R b KQkq - 3 8",
+                               "san": "Bg5",
+                               "uci": "c1g5",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqkb1r/1p3ppp/p2ppn2/2n3B1/3NP3/1BN5/PPP2PPP/R2QK2R w KQkq - 4 9",
+                                 "san": "Nc5",
+                                 "uci": "d7c5",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": -14,
+                                 "loss": 0,
+                                 "alts": [
+                                  "h6",
+                                  "Qa5",
+                                  "Qb6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.195,
+                               "games": 1192,
+                               "eval": -16
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/8/3NP3/1BN1B3/PPP2PPP/R2QK2R b KQkq - 3 8",
+                               "san": "Be3",
+                               "uci": "c1e3",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1b1kb1r/1pqn1ppp/p2ppn2/8/3NP3/1BN1B3/PPP2PPP/R2QK2R w KQkq - 4 9",
+                                 "san": "Qc7",
+                                 "uci": "d8c7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": 19,
+                                 "loss": 13,
+                                 "alts": [
+                                  "Nc5",
+                                  "Qa5",
+                                  "h6",
+                                  "h5"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.176,
+                               "games": 1074,
+                               "eval": 25
+                              }
+                             ],
+                             "eval": 11,
+                             "loss": 3,
+                             "alts": [
+                              "b5",
+                              "Nc6",
+                              "Be7",
+                              "Qc7"
+                             ]
+                            }
+                           ],
+                           "freq": 0.075,
+                           "games": 24012,
+                           "eval": 10
+                          },
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2ppn2/8/2BNP3/2N1B3/PPP2PPP/R2QK2R b KQkq - 1 7",
+                           "san": "Be3",
+                           "uci": "c1e3",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "amateur",
+                           "children": [
+                            {
+                             "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/8/2BNP3/2N1B3/PPP2PPP/R2QK2R w KQkq - 2 8",
+                             "san": "Nbd7",
+                             "uci": "b8d7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "amateur",
+                             "children": [
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/8/2BNP3/2N1B3/PPP2PPP/R2Q1RK1 b kq - 3 8",
+                               "san": "O-O",
+                               "uci": "e1g1",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1b1kb1r/1pqn1ppp/p2ppn2/8/2BNP3/2N1B3/PPP2PPP/R2Q1RK1 w kq - 4 9",
+                                 "san": "Qc7",
+                                 "uci": "d8c7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": 47,
+                                 "loss": 3,
+                                 "alts": [
+                                  "Ne5",
+                                  "Nc5"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.304,
+                               "games": 1812,
+                               "eval": 35
+                              }
+                             ],
+                             "eval": 32,
+                             "loss": 30,
+                             "alts": [
+                              "b5",
+                              "Be7",
+                              "Qc7",
+                              "Nc6",
+                              "h5"
+                             ]
+                            }
+                           ],
+                           "freq": 0.063,
+                           "games": 49520,
+                           "eval": 7
+                          }
+                         ],
+                         "eval": 24,
+                         "loss": 0,
+                         "alts": [
+                          "Qc7",
+                          "b5",
+                          "Bd7",
+                          "Nc6",
+                          "Nbd7",
+                          "e5",
+                          "g6"
+                         ],
+                         "note": {
+                          "ar": "...e6 تحجب فيل c4 عن f7، وتراقب d5.",
+                          "fr": "…e6 coupe la route du fou c4 vers f7 et contrôle d5."
+                         }
+                        }
+                       ],
+                       "freq": 0.189,
+                       "games": 454651,
+                       "eco": "B90 Sicilian Defense: Najdorf Variation, Lipnitsky Attack",
+                       "eval": 13
+                      },
+                      {
+                       "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 1 6",
+                       "san": "Be3",
+                       "uci": "c1e3",
+                       "ply": 11,
+                       "side": "opponent",
+                       "tier": "novice",
+                       "children": [
+                        {
+                         "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+                         "san": "e5",
+                         "uci": "e7e5",
+                         "ply": 12,
+                         "side": "user",
+                         "tier": "novice",
+                         "children": [
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R b KQkq - 1 7",
+                           "san": "Nb3",
+                           "uci": "d4b3",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "novice",
+                           "children": [
+                            {
+                             "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R w KQkq - 2 8",
+                             "san": "Be7",
+                             "uci": "f8e7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "novice",
+                             "children": [
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R b KQkq - 0 8",
+                               "san": "f3",
+                               "uci": "f2f3",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "novice",
+                               "children": [
+                                {
+                                 "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R w KQ - 1 9",
+                                 "san": "O-O",
+                                 "uci": "e8g8",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "novice",
+                                 "children": [
+                                  {
+                                   "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R b KQ - 2 9",
+                                   "san": "Qd2",
+                                   "uci": "d1d2",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "novice",
+                                   "children": [
+                                    {
+                                     "fen": "rnbq1rk1/4bppp/p2p1n2/1p2p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R w KQ - 0 10",
+                                     "san": "b5",
+                                     "uci": "b7b5",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "novice",
+                                     "children": [
+                                      {
+                                       "fen": "rnbq1rk1/4bppp/p2p1n2/1p2p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R b - - 1 10",
+                                       "san": "O-O-O",
+                                       "uci": "e1c1",
+                                       "ply": 19,
+                                       "side": "opponent",
+                                       "tier": "amateur",
+                                       "children": [
+                                        {
+                                         "fen": "r1bq1rk1/3nbppp/p2p1n2/1p2p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R w - - 2 11",
+                                         "san": "Nbd7",
+                                         "uci": "b8d7",
+                                         "ply": 20,
+                                         "side": "user",
+                                         "tier": "amateur",
+                                         "children": [
+                                          {
+                                           "fen": "r1bq1rk1/3nbppp/p2p1n2/1p2p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 11",
+                                           "san": "g4",
+                                           "uci": "g2g4",
+                                           "ply": 21,
+                                           "side": "opponent",
+                                           "tier": "amateur",
+                                           "children": [
+                                            {
+                                             "fen": "r1bq1rk1/3nbppp/p2p1n2/4p3/1p2P1P1/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 12",
+                                             "san": "b4",
+                                             "uci": "b5b4",
+                                             "ply": 22,
+                                             "side": "user",
+                                             "tier": "amateur",
+                                             "children": [],
+                                             "eval": 68,
+                                             "loss": 0,
+                                             "alts": [
+                                              "Nb6"
+                                             ]
+                                            }
+                                           ],
+                                           "freq": 0.58,
+                                           "games": 1589,
+                                           "eval": 64
+                                          }
+                                         ],
+                                         "eval": 82,
+                                         "loss": 14,
+                                         "alts": [
+                                          "Bd7",
+                                          "Qc7",
+                                          "Be6",
+                                          "Bb7",
+                                          "Qe8",
+                                          "Nc6"
+                                         ]
+                                        }
+                                       ],
+                                       "freq": 0.659,
+                                       "games": 4998,
+                                       "eval": 56
+                                      },
+                                      {
+                                       "fen": "rnbq1rk1/4bppp/p2p1n2/1p2p3/4P1P1/1NN1BP2/PPPQ3P/R3KB1R b KQ - 0 10",
+                                       "san": "g4",
+                                       "uci": "g2g4",
+                                       "ply": 19,
+                                       "side": "opponent",
+                                       "tier": "amateur",
+                                       "children": [
+                                        {
+                                         "fen": "rn1q1rk1/4bppp/p2pbn2/1p2p3/4P1P1/1NN1BP2/PPPQ3P/R3KB1R w KQ - 1 11",
+                                         "san": "Be6",
+                                         "uci": "c8e6",
+                                         "ply": 20,
+                                         "side": "user",
+                                         "tier": "amateur",
+                                         "children": [],
+                                         "eval": 39,
+                                         "loss": 0,
+                                         "alts": [
+                                          "d5",
+                                          "b4"
+                                         ]
+                                        }
+                                       ],
+                                       "freq": 0.132,
+                                       "games": 1000,
+                                       "eval": 42
+                                      }
+                                     ],
+                                     "eval": 51,
+                                     "loss": 18,
+                                     "alts": [
+                                      "Be6",
+                                      "Qc7",
+                                      "Nbd7"
+                                     ],
+                                     "note": {
+                                      "ar": "الأبيض سيبيّت في جهة الوزير: ...b5 تبدأ هجومك هناك.",
+                                      "fr": "Les Blancs vont roquer côté dame : …b5 lance ton attaque de ce côté."
+                                     }
+                                    }
+                                   ],
+                                   "freq": 0.732,
+                                   "games": 6066,
+                                   "eval": 34
+                                  }
+                                 ],
+                                 "eval": 24,
+                                 "loss": 0,
+                                 "alts": [
+                                  "Be6",
+                                  "h5",
+                                  "h6",
+                                  "Bd7",
+                                  "Nc6"
+                                 ],
+                                 "note": {
+                                  "ar": "بيّت أولًا، ثم ابدأ هجومك بـ ...b5.",
+                                  "fr": "Roque d’abord, puis lance ton attaque avec …b5."
+                                 }
+                                }
+                               ],
+                               "freq": 0.295,
+                               "games": 7799,
+                               "eco": "B90 Sicilian Defense: Najdorf Variation, English Attack",
+                               "eval": 27
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/1NN1B3/PPPQ1PPP/R3KB1R b KQkq - 3 8",
+                               "san": "Qd2",
+                               "uci": "d1d2",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "novice",
+                               "children": [
+                                {
+                                 "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN1B3/PPPQ1PPP/R3KB1R w KQ - 4 9",
+                                 "san": "O-O",
+                                 "uci": "e8g8",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "novice",
+                                 "children": [
+                                  {
+                                   "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN1B3/PPPQ1PPP/2KR1B1R b - - 5 9",
+                                   "san": "O-O-O",
+                                   "uci": "e1c1",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "novice",
+                                   "children": [
+                                    {
+                                     "fen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1B3/PPPQ1PPP/2KR1B1R w - - 6 10",
+                                     "san": "Be6",
+                                     "uci": "c8e6",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "novice",
+                                     "children": [
+                                      {
+                                       "fen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R b - - 0 10",
+                                       "san": "f3",
+                                       "uci": "f2f3",
+                                       "ply": 19,
+                                       "side": "opponent",
+                                       "tier": "amateur",
+                                       "children": [
+                                        {
+                                         "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R w - - 1 11",
+                                         "san": "Nbd7",
+                                         "uci": "b8d7",
+                                         "ply": 20,
+                                         "side": "user",
+                                         "tier": "amateur",
+                                         "children": [
+                                          {
+                                           "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 11",
+                                           "san": "g4",
+                                           "uci": "g2g4",
+                                           "ply": 21,
+                                           "side": "opponent",
+                                           "tier": "amateur",
+                                           "children": [
+                                            {
+                                             "fen": "r2q1rk1/3nbppp/p2pbn2/1p2p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 12",
+                                             "san": "b5",
+                                             "uci": "b7b5",
+                                             "ply": 22,
+                                             "side": "user",
+                                             "tier": "amateur",
+                                             "children": [],
+                                             "eval": 38,
+                                             "loss": 0,
+                                             "alts": [
+                                              "Qc7",
+                                              "Rc8",
+                                              "Kh8"
+                                             ]
+                                            }
+                                           ],
+                                           "freq": 0.678,
+                                           "games": 11597,
+                                           "eval": 34
+                                          }
+                                         ],
+                                         "eval": 40,
+                                         "loss": 0,
+                                         "alts": [
+                                          "Qc7",
+                                          "b5",
+                                          "h5"
+                                         ]
+                                        }
+                                       ],
+                                       "freq": 0.424,
+                                       "games": 2354,
+                                       "eval": 28
+                                      }
+                                     ],
+                                     "eval": 32,
+                                     "loss": 7,
+                                     "alts": [
+                                      "Ng4",
+                                      "Nbd7",
+                                      "Qc7",
+                                      "b5"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.631,
+                                   "games": 1914,
+                                   "eval": 29
+                                  },
+                                  {
+                                   "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R b KQ - 0 9",
+                                   "san": "f3",
+                                   "uci": "f2f3",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [],
+                                   "freq": 0.263,
+                                   "games": 2038,
+                                   "tags": [
+                                    "transposition"
+                                   ]
+                                  }
+                                 ],
+                                 "eval": 32,
+                                 "loss": 30,
+                                 "alts": [
+                                  "Ng4",
+                                  "Be6",
+                                  "h5",
+                                  "h6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.234,
+                               "games": 6167,
+                               "eval": 6
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/1NN1B3/PPP1BPPP/R2QK2R b KQkq - 3 8",
+                               "san": "Be2",
+                               "uci": "f1e2",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "novice",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p2bppp/p1np1n2/4p3/4P3/1NN1B3/PPP1BPPP/R2QK2R w KQkq - 4 9",
+                                 "san": "Nc6",
+                                 "uci": "b8c6",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "novice",
+                                 "children": [
+                                  {
+                                   "fen": "r1bqk2r/1p2bppp/p1np1n2/4p3/4P3/1NN1B3/PPP1BPPP/R2Q1RK1 b kq - 5 9",
+                                   "san": "O-O",
+                                   "uci": "e1g1",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bq1rk1/1p2bppp/p1np1n2/4p3/4P3/1NN1B3/PPP1BPPP/R2Q1RK1 w - - 6 10",
+                                     "san": "O-O",
+                                     "uci": "e8g8",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 33,
+                                     "loss": 0,
+                                     "alts": [
+                                      "Be6",
+                                      "Na5",
+                                      "Rb8",
+                                      "h6"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.391,
+                                   "games": 6765,
+                                   "eval": 37
+                                  },
+                                  {
+                                   "fen": "r1bqk2r/1p2bppp/p1np1n2/4p3/4P3/1NN1B3/PPPQBPPP/R3K2R b KQkq - 5 9",
+                                   "san": "Qd2",
+                                   "uci": "d1d2",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bq1rk1/1p2bppp/p1np1n2/4p3/4P3/1NN1B3/PPPQBPPP/R3K2R w KQ - 6 10",
+                                     "san": "O-O",
+                                     "uci": "e8g8",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 23,
+                                     "loss": 4,
+                                     "alts": [
+                                      "Be6",
+                                      "Nxe4",
+                                      "a5",
+                                      "Ng4"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.284,
+                                   "games": 4918,
+                                   "eval": 26
+                                  }
+                                 ],
+                                 "eval": 45,
+                                 "loss": 19,
+                                 "alts": [
+                                  "Be6",
+                                  "h6",
+                                  "O-O",
+                                  "h5",
+                                  "Nbd7"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.18,
+                               "games": 4750,
+                               "eval": 22
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/2B1P3/1NN1B3/PPP2PPP/R2QK2R b KQkq - 3 8",
+                               "san": "Bc4",
+                               "uci": "f1c4",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "rnb1k2r/1pq1bppp/p2p1n2/4p3/2B1P3/1NN1B3/PPP2PPP/R2QK2R w KQkq - 4 9",
+                                 "san": "Qc7",
+                                 "uci": "d8c7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": 19,
+                                 "loss": 13,
+                                 "alts": [
+                                  "O-O",
+                                  "Nc6",
+                                  "h6",
+                                  "Bg4"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.079,
+                               "games": 6892,
+                               "eval": 15
+                              }
+                             ],
+                             "eval": 32,
+                             "loss": 1,
+                             "alts": [
+                              "Be6",
+                              "Qc7",
+                              "h5",
+                              "h6",
+                              "Nc6"
+                             ]
+                            }
+                           ],
+                           "freq": 0.483,
+                           "games": 69500,
+                           "eval": 35
+                          },
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/2N1BN2/PPP2PPP/R2QKB1R b KQkq - 1 7",
+                           "san": "Nf3",
+                           "uci": "d4f3",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "novice",
+                           "children": [
+                            {
+                             "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/2N1BN2/PPP2PPP/R2QKB1R w KQkq - 2 8",
+                             "san": "Be7",
+                             "uci": "f8e7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "novice",
+                             "children": [
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/2B1P3/2N1BN2/PPP2PPP/R2QK2R b KQkq - 3 8",
+                               "san": "Bc4",
+                               "uci": "f1c4",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "novice",
+                               "children": [
+                                {
+                                 "fen": "rnb1k2r/1pq1bppp/p2p1n2/4p3/2B1P3/2N1BN2/PPP2PPP/R2QK2R w KQkq - 4 9",
+                                 "san": "Qc7",
+                                 "uci": "d8c7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "novice",
+                                 "children": [
+                                  {
+                                   "fen": "rnb1k2r/1pq1bppp/p2p1n2/4p3/4P3/1BN1BN2/PPP2PPP/R2QK2R b KQkq - 5 9",
+                                   "san": "Bb3",
+                                   "uci": "c4b3",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1b1k2r/1pqnbppp/p2p1n2/4p3/4P3/1BN1BN2/PPP2PPP/R2QK2R w KQkq - 6 10",
+                                     "san": "Nbd7",
+                                     "uci": "b8d7",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 41,
+                                     "loss": 16,
+                                     "alts": [
+                                      "Be6",
+                                      "O-O",
+                                      "h6",
+                                      "Nc6"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.671,
+                                   "games": 768,
+                                   "eval": 26
+                                  }
+                                 ],
+                                 "eval": 14,
+                                 "loss": 6,
+                                 "alts": [
+                                  "O-O",
+                                  "Be6",
+                                  "h6",
+                                  "Nc6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.392,
+                               "games": 9115,
+                               "eval": 14
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/2NBBN2/PPP2PPP/R2QK2R b KQkq - 3 8",
+                               "san": "Bd3",
+                               "uci": "f1d3",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p3/4P3/2NBBN2/PPP2PPP/R2QK2R w KQkq - 4 9",
+                                 "san": "Nbd7",
+                                 "uci": "b8d7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [
+                                  {
+                                   "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p3/4P3/2NBBN2/PPP2PPP/R2Q1RK1 b kq - 5 9",
+                                   "san": "O-O",
+                                   "uci": "e1g1",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bqk2r/3nbppp/p2p1n2/1p2p3/4P3/2NBBN2/PPP2PPP/R2Q1RK1 w kq - 0 10",
+                                     "san": "b5",
+                                     "uci": "b7b5",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 11,
+                                     "loss": 1,
+                                     "alts": [
+                                      "O-O",
+                                      "Qc7",
+                                      "Ng4",
+                                      "h6"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.436,
+                                   "games": 635,
+                                   "eval": 6
+                                  }
+                                 ],
+                                 "eval": 17,
+                                 "loss": 23,
+                                 "alts": [
+                                  "b5",
+                                  "O-O",
+                                  "Be6",
+                                  "Nc6",
+                                  "Qc7",
+                                  "Bg4",
+                                  "h6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.171,
+                               "games": 9891,
+                               "eval": -9
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/2N1BN2/PPP1BPPP/R2QK2R b KQkq - 3 8",
+                               "san": "Be2",
+                               "uci": "f1e2",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p2bppp/p1np1n2/4p3/4P3/2N1BN2/PPP1BPPP/R2QK2R w KQkq - 4 9",
+                                 "san": "Nc6",
+                                 "uci": "b8c6",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [
+                                  {
+                                   "fen": "r1bqk2r/1p2bppp/p1np1n2/4p3/4P3/2N1BN2/PPP1BPPP/R2Q1RK1 b kq - 5 9",
+                                   "san": "O-O",
+                                   "uci": "e1g1",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bq1rk1/1p2bppp/p1np1n2/4p3/4P3/2N1BN2/PPP1BPPP/R2Q1RK1 w - - 6 10",
+                                     "san": "O-O",
+                                     "uci": "e8g8",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 9,
+                                     "loss": 0,
+                                     "alts": [
+                                      "Be6",
+                                      "Rb8",
+                                      "Bg4",
+                                      "Ng4"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.548,
+                                   "games": 3323,
+                                   "eval": 14
+                                  }
+                                 ],
+                                 "eval": 26,
+                                 "loss": 29,
+                                 "alts": [
+                                  "Be6",
+                                  "O-O",
+                                  "Ng4",
+                                  "h6",
+                                  "Nbd7"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.141,
+                               "games": 8156,
+                               "eval": -2
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/2N1BN2/PPPQ1PPP/R3KB1R b KQkq - 3 8",
+                               "san": "Qd2",
+                               "uci": "d1d2",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p3/4P3/2N1BN2/PPPQ1PPP/R3KB1R w KQkq - 4 9",
+                                 "san": "Nbd7",
+                                 "uci": "b8d7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": 11,
+                                 "loss": 24,
+                                 "alts": [
+                                  "O-O",
+                                  "Qc7",
+                                  "Be6",
+                                  "Nc6",
+                                  "h6",
+                                  "b5",
+                                  "Ng4"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.135,
+                               "games": 7828,
+                               "eval": 5
+                              }
+                             ],
+                             "eval": 12,
+                             "loss": 0,
+                             "alts": [
+                              "Nc6",
+                              "Qc7",
+                              "Be6",
+                              "Nbd7",
+                              "Bg4"
+                             ]
+                            }
+                           ],
+                           "freq": 0.358,
+                           "games": 51567,
+                           "eval": 15
+                          }
+                         ],
+                         "eval": 31,
+                         "loss": 0,
+                         "alts": [
+                          "Ng4",
+                          "Nc6",
+                          "e6",
+                          "Qc7",
+                          "g6"
+                         ],
+                         "note": {
+                          "ar": "...e5 تطرد حصان d4، وتأخذ مساحة. ومن الآن راقب المربع d5 جيدًا.",
+                          "fr": "…e5 chasse le cavalier d4 et prend de l’espace. À partir de maintenant, surveille bien la case d5."
+                         }
+                        }
+                       ],
+                       "freq": 0.146,
+                       "games": 350516,
+                       "eco": "B90 Sicilian Defense: Najdorf Variation, English Attack",
+                       "eval": 28
+                      },
+                      {
+                       "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2NB4/PPP2PPP/R1BQK2R b KQkq - 1 6",
+                       "san": "Bd3",
+                       "uci": "f1d3",
+                       "ply": 11,
+                       "side": "opponent",
+                       "tier": "novice",
+                       "children": [
+                        {
+                         "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/3NP3/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 7",
+                         "san": "e5",
+                         "uci": "e7e5",
+                         "ply": 12,
+                         "side": "user",
+                         "tier": "novice",
+                         "children": [
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 1 7",
+                           "san": "Nf3",
+                           "uci": "d4f3",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "novice",
+                           "children": [
+                            {
+                             "fen": "r1bqkb1r/1p1n1ppp/p2p1n2/4p3/4P3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 2 8",
+                             "san": "Nbd7",
+                             "uci": "b8d7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "novice",
+                             "children": [
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2p1n2/4p3/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 3 8",
+                               "san": "O-O",
+                               "uci": "e1g1",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "novice",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p3/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 4 9",
+                                 "san": "Be7",
+                                 "uci": "f8e7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "novice",
+                                 "children": [
+                                  {
+                                   "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p1B1/4P3/2NB1N2/PPP2PPP/R2Q1RK1 b kq - 5 9",
+                                   "san": "Bg5",
+                                   "uci": "c1g5",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bqk2r/3nbppp/p2p1n2/1p2p1B1/4P3/2NB1N2/PPP2PPP/R2Q1RK1 w kq - 0 10",
+                                     "san": "b5",
+                                     "uci": "b7b5",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 6,
+                                     "loss": 6,
+                                     "alts": [
+                                      "h6",
+                                      "O-O",
+                                      "Qc7",
+                                      "Qb6"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.205,
+                                   "games": 566,
+                                   "eval": -6
+                                  },
+                                  {
+                                   "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p3/4P3/2NB1N1P/PPP2PP1/R1BQ1RK1 b kq - 0 9",
+                                   "san": "h3",
+                                   "uci": "h2h3",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bqk2r/3nbppp/p2p1n2/1p2p3/4P3/2NB1N1P/PPP2PP1/R1BQ1RK1 w kq - 0 10",
+                                     "san": "b5",
+                                     "uci": "b7b5",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 18,
+                                     "loss": 5,
+                                     "alts": [
+                                      "O-O",
+                                      "Nc5",
+                                      "h6",
+                                      "Qc7"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.177,
+                                   "games": 490,
+                                   "eval": 10
+                                  },
+                                  {
+                                   "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p3/4P3/2NBBN2/PPP2PPP/R2Q1RK1 b kq - 5 9",
+                                   "san": "Be3",
+                                   "uci": "c1e3",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [],
+                                   "freq": 0.16,
+                                   "games": 442,
+                                   "tags": [
+                                    "transposition"
+                                   ]
+                                  },
+                                  {
+                                   "fen": "r1bqk2r/1p1nbppp/p2p1n2/3Np3/4P3/3B1N2/PPP2PPP/R1BQ1RK1 b kq - 5 9",
+                                   "san": "Nd5",
+                                   "uci": "c3d5",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bqk2r/1p1nbppp/p2p4/3np3/4P3/3B1N2/PPP2PPP/R1BQ1RK1 w kq - 0 10",
+                                     "san": "Nxd5",
+                                     "uci": "f6d5",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": -44,
+                                     "loss": 0,
+                                     "alts": [
+                                      "Nc5",
+                                      "O-O"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.148,
+                                   "games": 408,
+                                   "eval": -46
+                                  }
+                                 ],
+                                 "eval": 20,
+                                 "loss": 0,
+                                 "alts": [
+                                  "Nc5",
+                                  "Qc7",
+                                  "h6",
+                                  "Rb8",
+                                  "b5"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.519,
+                               "games": 1001,
+                               "eval": 15
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2p1n2/4p1B1/4P3/2NB1N2/PPP2PPP/R2QK2R b KQkq - 3 8",
+                               "san": "Bg5",
+                               "uci": "c1g5",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "novice",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p1B1/4P3/2NB1N2/PPP2PPP/R2QK2R w KQkq - 4 9",
+                                 "san": "Be7",
+                                 "uci": "f8e7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "novice",
+                                 "children": [
+                                  {
+                                   "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p1B1/4P3/2NB1N2/PPP2PPP/R2Q1RK1 b kq - 5 9",
+                                   "san": "O-O",
+                                   "uci": "e1g1",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [],
+                                   "freq": 0.523,
+                                   "games": 2239,
+                                   "tags": [
+                                    "transposition"
+                                   ]
+                                  }
+                                 ],
+                                 "eval": -7,
+                                 "loss": 5,
+                                 "alts": [
+                                  "h6",
+                                  "Qb6",
+                                  "Qc7",
+                                  "Rb8"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.232,
+                               "games": 447,
+                               "eval": -3
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2p1n2/4p3/4P3/2NBBN2/PPP2PPP/R2QK2R b KQkq - 3 8",
+                               "san": "Be3",
+                               "uci": "c1e3",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p3/4P3/2NBBN2/PPP2PPP/R2QK2R w KQkq - 4 9",
+                                 "san": "Be7",
+                                 "uci": "f8e7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": 8,
+                                 "loss": 1,
+                                 "alts": [
+                                  "b5",
+                                  "Qc7",
+                                  "Ng4",
+                                  "h6"
+                                 ],
+                                 "tags": [
+                                  "transposition"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.09,
+                               "games": 312,
+                               "eval": 10
+                              }
+                             ],
+                             "eval": 26,
+                             "loss": 22,
+                             "alts": [
+                              "Be7",
+                              "Qc7",
+                              "Bg4",
+                              "h6",
+                              "Nc6",
+                              "Be6",
+                              "b5"
+                             ]
+                            }
+                           ],
+                           "freq": 0.569,
+                           "games": 81083,
+                           "eval": 4
+                          },
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2p1n2/4pN2/4P3/2NB4/PPP2PPP/R1BQK2R b KQkq - 1 7",
+                           "san": "Nf5",
+                           "uci": "d4f5",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "novice",
+                           "children": [
+                            {
+                             "fen": "rn1qkb1r/1p3ppp/p2p1n2/4pb2/4P3/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 8",
+                             "san": "Bxf5",
+                             "uci": "c8f5",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "novice",
+                             "children": [
+                              {
+                               "fen": "rn1qkb1r/1p3ppp/p2p1n2/4pP2/8/2NB4/PPP2PPP/R1BQK2R b KQkq - 0 8",
+                               "san": "exf5",
+                               "uci": "e4f5",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "novice",
+                               "children": [
+                                {
+                                 "fen": "rn2kb1r/1pq2ppp/p2p1n2/4pP2/8/2NB4/PPP2PPP/R1BQK2R w KQkq - 1 9",
+                                 "san": "Qc7",
+                                 "uci": "d8c7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "novice",
+                                 "children": [],
+                                 "eval": 20,
+                                 "loss": 27,
+                                 "alts": [
+                                  "d5",
+                                  "Qa5",
+                                  "Be7",
+                                  "Nc6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.997,
+                               "games": 16060,
+                               "eval": -7
+                              }
+                             ],
+                             "eval": 0,
+                             "loss": 0,
+                             "alts": [
+                              "Be6",
+                              "g6"
+                             ],
+                             "note": {
+                              "ar": "خذ الحصان: كان قويًا جدًا في f5، قريبًا من ملكك.",
+                              "fr": "Prends le cavalier : il était très fort en f5, tout près de ton roi."
+                             }
+                            }
+                           ],
+                           "freq": 0.204,
+                           "games": 29077,
+                           "eval": 0
+                          },
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/1NNB4/PPP2PPP/R1BQK2R b KQkq - 1 7",
+                           "san": "Nb3",
+                           "uci": "d4b3",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "amateur",
+                           "children": [
+                            {
+                             "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/1NNB4/PPP2PPP/R1BQK2R w KQkq - 2 8",
+                             "san": "Be7",
+                             "uci": "f8e7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "amateur",
+                             "children": [
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/1NNB4/PPP2PPP/R1BQ1RK1 b kq - 3 8",
+                               "san": "O-O",
+                               "uci": "e1g1",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p2bppp/p1np1n2/4p3/4P3/1NNB4/PPP2PPP/R1BQ1RK1 w kq - 4 9",
+                                 "san": "Nc6",
+                                 "uci": "b8c6",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [
+                                  {
+                                   "fen": "r1bqk2r/1p2bppp/p1np1n2/4p3/4PP2/1NNB4/PPP3PP/R1BQ1RK1 b kq - 0 9",
+                                   "san": "f4",
+                                   "uci": "f2f4",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bq1rk1/1p2bppp/p1np1n2/4p3/4PP2/1NNB4/PPP3PP/R1BQ1RK1 w - - 1 10",
+                                     "san": "O-O",
+                                     "uci": "e8g8",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 6,
+                                     "loss": 0,
+                                     "alts": [
+                                      "Nb4",
+                                      "exf4",
+                                      "a5",
+                                      "Bd7"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.31,
+                                   "games": 1615,
+                                   "eval": 10
+                                  }
+                                 ],
+                                 "eval": 20,
+                                 "loss": 13,
+                                 "alts": [
+                                  "O-O",
+                                  "h6",
+                                  "Be6",
+                                  "Bd7",
+                                  "b5"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.497,
+                               "games": 13987,
+                               "eval": 10
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/1NNBB3/PPP2PPP/R2QK2R b KQkq - 3 8",
+                               "san": "Be3",
+                               "uci": "c1e3",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p3/4P3/1NNBB3/PPP2PPP/R2QK2R w KQkq - 4 9",
+                                 "san": "Nbd7",
+                                 "uci": "b8d7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": 34,
+                                 "loss": 27,
+                                 "alts": [
+                                  "Be6",
+                                  "Nc6",
+                                  "O-O",
+                                  "Ng4",
+                                  "b5",
+                                  "h6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.168,
+                               "games": 4722,
+                               "eval": 9
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p1B1/4P3/1NNB4/PPP2PPP/R2QK2R b KQkq - 3 8",
+                               "san": "Bg5",
+                               "uci": "c1g5",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p2bppp/p1np1n2/4p1B1/4P3/1NNB4/PPP2PPP/R2QK2R w KQkq - 4 9",
+                                 "san": "Nc6",
+                                 "uci": "b8c6",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": -8,
+                                 "loss": 1,
+                                 "alts": [
+                                  "Be6",
+                                  "O-O",
+                                  "h6",
+                                  "Nxe4",
+                                  "Nbd7"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.127,
+                               "games": 3567,
+                               "eval": -10
+                              }
+                             ],
+                             "eval": 4,
+                             "loss": 0,
+                             "alts": [
+                              "h6",
+                              "Nc6",
+                              "Be6",
+                              "Bd7"
+                             ]
+                            }
+                           ],
+                           "freq": 0.201,
+                           "games": 65694,
+                           "eval": 9
+                          }
+                         ],
+                         "eval": 15,
+                         "loss": 0,
+                         "alts": [
+                          "g6",
+                          "Nbd7",
+                          "Nc6",
+                          "e6",
+                          "b5"
+                         ],
+                         "note": {
+                          "ar": "...e5 تطرد الحصان، وتأخذ مساحة في المركز.",
+                          "fr": "…e5 chasse le cavalier et prend de l’espace au centre."
+                         }
+                        }
+                       ],
+                       "freq": 0.139,
+                       "games": 334216,
+                       "eco": "B90 Sicilian Defense: Najdorf Variation, Yates Variation",
+                       "eval": 26
+                      },
+                      {
+                       "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP1BPPP/R1BQK2R b KQkq - 1 6",
+                       "san": "Be2",
+                       "uci": "f1e2",
+                       "ply": 11,
+                       "side": "opponent",
+                       "tier": "amateur",
+                       "children": [
+                        {
+                         "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/3NP3/2N5/PPP1BPPP/R1BQK2R w KQkq - 0 7",
+                         "san": "e5",
+                         "uci": "e7e5",
+                         "ply": 12,
+                         "side": "user",
+                         "tier": "amateur",
+                         "children": [
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQK2R b KQkq - 1 7",
+                           "san": "Nb3",
+                           "uci": "d4b3",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "amateur",
+                           "children": [
+                            {
+                             "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQK2R w KQkq - 2 8",
+                             "san": "Be7",
+                             "uci": "f8e7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "amateur",
+                             "children": [
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQ1RK1 b kq - 3 8",
+                               "san": "O-O",
+                               "uci": "e1g1",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p2bppp/p1np1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQ1RK1 w kq - 4 9",
+                                 "san": "Nc6",
+                                 "uci": "b8c6",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [
+                                  {
+                                   "fen": "r1bqk2r/1p2bppp/p1np1n2/4p3/4P3/1NN1B3/PPP1BPPP/R2Q1RK1 b kq - 5 9",
+                                   "san": "Be3",
+                                   "uci": "c1e3",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [],
+                                   "freq": 0.274,
+                                   "games": 2449,
+                                   "tags": [
+                                    "transposition"
+                                   ]
+                                  },
+                                  {
+                                   "fen": "r1bqk2r/1p2bppp/p1np1n2/4p3/4PP2/1NN5/PPP1B1PP/R1BQ1RK1 b kq - 0 9",
+                                   "san": "f4",
+                                   "uci": "f2f4",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bq1rk1/1p2bppp/p1np1n2/4p3/4PP2/1NN5/PPP1B1PP/R1BQ1RK1 w - - 1 10",
+                                     "san": "O-O",
+                                     "uci": "e8g8",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 4,
+                                     "loss": 0,
+                                     "alts": [
+                                      "Bd7",
+                                      "h6",
+                                      "Rb8",
+                                      "exf4"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.212,
+                                   "games": 1893,
+                                   "eval": 8
+                                  },
+                                  {
+                                   "fen": "r1bqk2r/1p2bppp/p1np1n2/4p1B1/4P3/1NN5/PPP1BPPP/R2Q1RK1 b kq - 5 9",
+                                   "san": "Bg5",
+                                   "uci": "c1g5",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bq1rk1/1p2bppp/p1np1n2/4p1B1/4P3/1NN5/PPP1BPPP/R2Q1RK1 w - - 6 10",
+                                     "san": "O-O",
+                                     "uci": "e8g8",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 3,
+                                     "loss": 0,
+                                     "alts": [
+                                      "Be6",
+                                      "Rb8",
+                                      "Nxe4",
+                                      "h6"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.155,
+                                   "games": 1388,
+                                   "eval": 7
+                                  }
+                                 ],
+                                 "eval": 33,
+                                 "loss": 15,
+                                 "alts": [
+                                  "Be6",
+                                  "O-O",
+                                  "h6",
+                                  "Bd7"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.449,
+                               "games": 25618,
+                               "eval": 28
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/1NN1B3/PPP1BPPP/R2QK2R b KQkq - 3 8",
+                               "san": "Be3",
+                               "uci": "c1e3",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [],
+                               "freq": 0.321,
+                               "games": 18282,
+                               "tags": [
+                                "transposition"
+                               ]
+                              },
+                              {
+                               "fen": "rnbqk2r/1p2bppp/p2p1n2/4p1B1/4P3/1NN5/PPP1BPPP/R2QK2R b KQkq - 3 8",
+                               "san": "Bg5",
+                               "uci": "c1g5",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p1B1/4P3/1NN5/PPP1BPPP/R2QK2R w KQkq - 4 9",
+                                 "san": "Nbd7",
+                                 "uci": "b8d7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [],
+                                 "eval": 31,
+                                 "loss": 25,
+                                 "alts": [
+                                  "Be6",
+                                  "O-O",
+                                  "Nc6"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.092,
+                               "games": 5217,
+                               "eval": 8
+                              }
+                             ],
+                             "eval": 26,
+                             "loss": 0,
+                             "alts": [
+                              "Be6",
+                              "Nc6",
+                              "h6",
+                              "Nbd7"
+                             ]
+                            }
+                           ],
+                           "freq": 0.52,
+                           "games": 128747,
+                           "eval": 25
+                          },
+                          {
+                           "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/2N2N2/PPP1BPPP/R1BQK2R b KQkq - 1 7",
+                           "san": "Nf3",
+                           "uci": "d4f3",
+                           "ply": 13,
+                           "side": "opponent",
+                           "tier": "amateur",
+                           "children": [
+                            {
+                             "fen": "r1bqkb1r/1p1n1ppp/p2p1n2/4p3/4P3/2N2N2/PPP1BPPP/R1BQK2R w KQkq - 2 8",
+                             "san": "Nbd7",
+                             "uci": "b8d7",
+                             "ply": 14,
+                             "side": "user",
+                             "tier": "amateur",
+                             "children": [
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2p1n2/4p3/4P3/2N2N2/PPP1BPPP/R1BQ1RK1 b kq - 3 8",
+                               "san": "O-O",
+                               "uci": "e1g1",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p3/4P3/2N2N2/PPP1BPPP/R1BQ1RK1 w kq - 4 9",
+                                 "san": "Be7",
+                                 "uci": "f8e7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [
+                                  {
+                                   "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p1B1/4P3/2N2N2/PPP1BPPP/R2Q1RK1 b kq - 5 9",
+                                   "san": "Bg5",
+                                   "uci": "c1g5",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bqk2r/3nbppp/p2p1n2/1p2p1B1/4P3/2N2N2/PPP1BPPP/R2Q1RK1 w kq - 0 10",
+                                     "san": "b5",
+                                     "uci": "b7b5",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 10,
+                                     "loss": 0,
+                                     "alts": [
+                                      "h6",
+                                      "O-O",
+                                      "Qb6",
+                                      "Qc7"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.242,
+                                   "games": 393,
+                                   "eval": 2
+                                  },
+                                  {
+                                   "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p3/4P3/2N2N1P/PPP1BPP1/R1BQ1RK1 b kq - 0 9",
+                                   "san": "h3",
+                                   "uci": "h2h3",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [
+                                    {
+                                     "fen": "r1bqk2r/3nbppp/p2p1n2/1p2p3/4P3/2N2N1P/PPP1BPP1/R1BQ1RK1 w kq - 0 10",
+                                     "san": "b5",
+                                     "uci": "b7b5",
+                                     "ply": 18,
+                                     "side": "user",
+                                     "tier": "amateur",
+                                     "children": [],
+                                     "eval": 3,
+                                     "loss": 0,
+                                     "alts": [
+                                      "O-O",
+                                      "Nc5",
+                                      "b6",
+                                      "Rb8"
+                                     ]
+                                    }
+                                   ],
+                                   "freq": 0.185,
+                                   "games": 300,
+                                   "eval": 14
+                                  }
+                                 ],
+                                 "eval": 25,
+                                 "loss": 0,
+                                 "alts": [
+                                  "Qc7",
+                                  "Nc5",
+                                  "b5",
+                                  "Rb8"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.583,
+                               "games": 956,
+                               "eval": 37
+                              },
+                              {
+                               "fen": "r1bqkb1r/1p1n1ppp/p2p1n2/4p1B1/4P3/2N2N2/PPP1BPPP/R2QK2R b KQkq - 3 8",
+                               "san": "Bg5",
+                               "uci": "c1g5",
+                               "ply": 15,
+                               "side": "opponent",
+                               "tier": "amateur",
+                               "children": [
+                                {
+                                 "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p1B1/4P3/2N2N2/PPP1BPPP/R2QK2R w KQkq - 4 9",
+                                 "san": "Be7",
+                                 "uci": "f8e7",
+                                 "ply": 16,
+                                 "side": "user",
+                                 "tier": "amateur",
+                                 "children": [
+                                  {
+                                   "fen": "r1bqk2r/1p1nbppp/p2p1n2/4p1B1/4P3/2N2N2/PPP1BPPP/R2Q1RK1 b kq - 5 9",
+                                   "san": "O-O",
+                                   "uci": "e1g1",
+                                   "ply": 17,
+                                   "side": "opponent",
+                                   "tier": "amateur",
+                                   "children": [],
+                                   "freq": 0.616,
+                                   "games": 1220,
+                                   "tags": [
+                                    "transposition"
+                                   ]
+                                  }
+                                 ],
+                                 "eval": 0,
+                                 "loss": 3,
+                                 "alts": [
+                                  "h6",
+                                  "Qb6",
+                                  "b5",
+                                  "Qc7"
+                                 ]
+                                }
+                               ],
+                               "freq": 0.211,
+                               "games": 346,
+                               "eval": 3
+                              }
+                             ],
+                             "eval": 37,
+                             "loss": 30,
+                             "alts": [
+                              "Be7",
+                              "h6",
+                              "Qc7",
+                              "Nc6",
+                              "Be6",
+                              "b5"
+                             ]
+                            }
+                           ],
+                           "freq": 0.363,
+                           "games": 89846,
+                           "eval": 5
+                          }
+                         ],
+                         "eval": 23,
+                         "loss": 0,
+                         "alts": [
+                          "Nc6",
+                          "h6",
+                          "e6",
+                          "Qc7",
+                          "g6"
+                         ]
+                        }
+                       ],
+                       "freq": 0.095,
+                       "games": 581484,
+                       "eco": "B92 Sicilian Defense: Najdorf Variation, Opocensky Variation",
+                       "eval": 22
+                      }
+                     ],
+                     "eval": 32,
+                     "loss": 3,
+                     "alts": [
+                      "Nc6",
+                      "g6",
+                      "h6",
+                      "Bd7"
+                     ],
+                     "note": {
+                      "ar": "نقلة نايدورف: تمنع القفز إلى b5، وتحضّر ...e5 أو ...b5.",
+                      "fr": "Le coup Najdorf : il empêche les sauts en b5 et prépare …e5 ou …b5."
+                     }
+                    }
+                   ],
+                   "eval": 36
+                  }
+                 ],
+                 "eval": 36,
+                 "loss": 13,
+                 "alts": [
+                  "Nc6",
+                  "e5",
+                  "a6",
+                  "Bd7"
+                 ],
+                 "note": {
+                  "ar": "الحصان يهاجم بيدق e4، فيضطر الأبيض إلى حمايته.",
+                  "fr": "Le cavalier attaque le pion e4 : les Blancs doivent le protéger."
+                 }
+                }
+               ],
+               "eval": 36
+              }
+             ],
+             "eval": 32,
+             "loss": 5,
+             "alts": [
+              "Nf6"
+             ],
+             "note": {
+              "ar": "خذ البيدق: الآن لك بيدقان في المركز (d وe) مقابل بيدق واحد للأبيض.",
+              "fr": "Prends le pion : tu as maintenant deux pions au centre (d et e) contre un seul pour les Blancs."
+             }
+            }
+           ],
+           "eval": 35
+          }
+         ],
+         "eval": 39,
+         "loss": 9,
+         "alts": [
+          "Nc6",
+          "e6",
+          "g6",
+          "a6"
+         ],
+         "note": {
+          "ar": "...d6 تمنع بيدق الأبيض من التقدّم إلى e5، وتفتح الطريق لفيلك في c8.",
+          "fr": "…d6 empêche le pion blanc d’avancer en e5 et ouvre la route à ton fou c8."
+         }
+        }
+       ],
+       "eval": 29
+      }
+     ],
+     "eval": 37,
+     "loss": 17,
+     "alts": [
+      "e5",
+      "c6",
+      "e6",
+      "d6"
+     ],
+     "note": {
+      "ar": "...c5 تراقب المربع d4 من الجانب، فلا يبني الأبيض مركزه بسهولة.",
+      "fr": "…c5 contrôle la case d4 par le côté : les Blancs ne construisent pas leur centre facilement."
+     }
+    }
+   ],
+   "eval": 32,
+   "note": {
+    "ar": "الأبيض بدأ بـ e4. ردّك: c5، الصقلية.",
+    "fr": "Les Blancs ont commencé par e4. Ta réponse : c5, la Sicilienne."
+   }
+  }
+ ]
+}

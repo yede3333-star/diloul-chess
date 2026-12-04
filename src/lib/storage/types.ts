@@ -62,6 +62,9 @@ export type Snapshot = {
 };
 
 /** A change to apply. Every part is optional; lists are upserted, never replaced. */
+/** One review of a card (SPEC §13 review_logs). Kept for signed-in players only (future FSRS tuning). */
+export type ReviewLog = { cardId: string; rating: 1 | 2 | 3 | 4; elapsedMs: number; reviewedAt: string };
+
 export type Patch = {
   profile?: Partial<Omit<Profile, "settings" | "linked">> & { settings?: Settings; linked?: LinkedAccounts };
   ranks?: Partial<Record<Area, number>>;
@@ -70,6 +73,8 @@ export type Patch = {
   puzzles?: PuzzleStats;
   /** Actions to ADD to a day. */
   activity?: Record<string, number>;
+  /** Review logs to append (Supabase only; not part of the snapshot, guests do not keep them). */
+  logs?: ReviewLog[];
 };
 
 export function emptySnapshot(): Snapshot {
